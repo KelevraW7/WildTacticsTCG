@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 17
   title: Lyra
-  art_full: {fileID: 8381510899401966809, guid: 7e9f8407405f50b4cbbc08f0a27a62d4,
-    type: 3}
-  art_board: {fileID: 9137793239983804732, guid: a284c83b53e94744fba599ee2f41e402,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 9a845b29024e56943b9504728308eddb, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

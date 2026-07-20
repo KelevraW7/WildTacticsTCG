@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: golpear
   title: GOLPEAR
-  icon: {fileID: 0}
+  icon: {fileID: 4770000406079917386, guid: 13c4a421f4aaff74196d2d353d89eb13, type: 3}

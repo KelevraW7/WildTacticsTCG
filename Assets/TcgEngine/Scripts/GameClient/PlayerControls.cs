@@ -155,23 +155,30 @@ namespace TcgEngine.Client
                         WarningText.ShowExhausted();
                     else
                     {
-                        Debug.Log("🗡️ Enviando ataque a GameClient");
+                        // Determinar ANTES de enviar si será primer golpe de GOLPEAR
+                        // (mismo criterio que el servidor en ResolveAttackHit)
+                        bool isFirstGolpear = card.abilities.Contains("wild_golpear")
+                                              && string.IsNullOrEmpty(gdata.golpear_pending_uid);
+                        bool opponentHasOtherTarget = false;
+                        if (isFirstGolpear)
+                        {
+                            Player opp = GameClient.Get().GetOpponentPlayer();
+                            if (opp != null)
+                                opponentHasOtherTarget = opp.cards_board.Exists(c => c.uid != target.uid);
+                        }
+                        bool willBeGolpearPending = isFirstGolpear && opponentHasOtherTarget;
+
+                        Debug.Log($"🗡️ Intentando atacar: {card.card_id} → {target.card_id} | GOLPEAR pendiente: {willBeGolpearPending}");
                         GameClient.Get().ApplyAttack(card, target);
-                        Debug.Log($"🗡️ Intentando atacar: {card.card_id} → {target.card_id}");
 
-                        Object.FindFirstObjectByType<MouseLineFX>()?.Hide();
-
-                        // GOLPEAR first attack: don't end turn, keep card selected for second attack
-                        Game gdataAfter = GameClient.Get().GetGameData();
-                        bool golpearFirstDone = !string.IsNullOrEmpty(gdataAfter.golpear_pending_uid)
-                                               && gdataAfter.golpear_pending_uid == card.uid;
-                        if (golpearFirstDone)
+                        if (willBeGolpearPending)
                         {
                             Debug.Log("⚔️ GOLPEAR: primer ataque completado, esperando segundo objetivo");
-                            // Keep the card selected so player can attack again
+                            // Mantenemos la carta seleccionada y la línea visible para el segundo ataque
                         }
                         else
                         {
+                            Object.FindFirstObjectByType<MouseLineFX>()?.Hide();
                             GameClient.Get().EndTurn();
                             UnselectAll();
                         }

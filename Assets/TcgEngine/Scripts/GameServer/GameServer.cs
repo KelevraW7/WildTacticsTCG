@@ -299,6 +299,12 @@ namespace TcgEngine.Server
                 Card card = player.GetCard(msg.card_uid);
                 if (card != null && card.player_id == player.player_id)
                     gameplay.PlayCard(card, msg.slot);
+                else
+                    Debug.LogWarning($"[ReceivePlayCard] Carta uid={msg.card_uid} ignorada: {(card == null ? "GetCard devolvió null" : $"pertenece a player_id={card.player_id}, no a {player.player_id}")}.");
+            }
+            else if (player != null && msg != null)
+            {
+                Debug.LogWarning($"[ReceivePlayCard] Mensaje ignorado para uid={msg.card_uid}: IsPlayerActionTurn={game_data.IsPlayerActionTurn(player)} IsResolving={gameplay.IsResolving()}.");
             }
         }
 

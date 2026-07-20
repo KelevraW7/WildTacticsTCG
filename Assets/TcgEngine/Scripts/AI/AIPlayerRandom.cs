@@ -72,6 +72,24 @@ namespace TcgEngine.AI
         {
             yield return new WaitForSeconds(1f);
 
+            // Esperar a que se resuelvan todos los efectos de inicio de turno
+            yield return new WaitUntil(() => !gameplay.IsResolving());
+            yield return new WaitForSeconds(0.3f);
+
+            // Intentar jugar una carta de evento aleatoria antes de atacar
+            Game gdata  = gameplay.GetGameData();
+            Player self = gdata.GetPlayer(player_id);
+            if (self.cards_event_hand.Count > 0 && !gdata.has_attacked_this_turn)
+            {
+                Card ev = self.cards_event_hand[rand.Next(self.cards_event_hand.Count)];
+                TcgEngine.UI.AIEventModal.RequestShow(ev);
+                if (TcgEngine.UI.AIEventModal.IsShowing)
+                    yield return new WaitUntil(() => !TcgEngine.UI.AIEventModal.IsShowing);
+                yield return new WaitForSeconds(0.5f); // esperar fade-out del panel
+                gameplay.PlayCard(ev, Slot.None);
+                yield return new WaitForSeconds(0.5f);
+            }
+
             PlayCard();
 
             yield return new WaitForSeconds(0.5f);

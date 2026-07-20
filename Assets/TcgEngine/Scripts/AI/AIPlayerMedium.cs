@@ -19,6 +19,7 @@ namespace TcgEngine.AI
     {
         private bool is_playing   = false;
         private bool is_selecting = false;
+        private int  last_event_turn = -1; // evita jugar evento entre ataques de GOLPEAR
 
         private System.Random rand = new System.Random();
 
@@ -71,6 +72,30 @@ namespace TcgEngine.AI
         {
             yield return new WaitForSeconds(1f);
 
+            // Esperar a que se resuelvan todos los efectos de inicio de turno
+            // (VOLAR, escenarios elementales, recuperación de parálisis EMBESTIR, etc.)
+            yield return new WaitUntil(() => !gameplay.IsResolving());
+            yield return new WaitForSeconds(0.3f);
+
+            // Intentar jugar carta de evento — solo una vez por turno de juego
+            // (evita que GOLPEAR permita usar el evento entre sus dos ataques)
+            Game _gd = gameplay.GetGameData();
+            if (_gd.turn_count != last_event_turn)
+                last_event_turn = _gd.turn_count;
+            else
+                _gd = null; // marca: ya evaluamos este turno
+
+            Card ev = _gd != null ? FindEventCardToPlay() : null;
+            if (ev != null)
+            {
+                TcgEngine.UI.AIEventModal.RequestShow(ev);
+                if (TcgEngine.UI.AIEventModal.IsShowing)
+                    yield return new WaitUntil(() => !TcgEngine.UI.AIEventModal.IsShowing);
+                yield return new WaitForSeconds(0.5f); // esperar fade-out del panel
+                gameplay.PlayCard(ev, Slot.None);
+                yield return new WaitForSeconds(0.5f);
+            }
+
             // Una sola criatura ataca por turno, priorizando ventaja de tipo
             AttackWithTypeAdvantage();
 
@@ -78,6 +103,53 @@ namespace TcgEngine.AI
 
             EndTurn();
             is_playing = false;
+        }
+
+        // ── Lógica de cartas de evento ─────────────────────────────────────────────
+
+        private Card FindEventCardToPlay()
+        {
+            Game game_data  = gameplay.GetGameData();
+
+            // Solo antes del primer ataque del turno
+            if (game_data.has_attacked_this_turn) return null;
+
+            Player player   = game_data.GetPlayer(player_id);
+            Player opponent = game_data.GetOpponentPlayer(player_id);
+
+            foreach (Card card in player.cards_event_hand)
+            {
+                if (card?.CardData == null) continue;
+                if (ShouldPlayEventCard(card, player, opponent))
+                    return card;
+            }
+            return null;
+        }
+
+        private bool ShouldPlayEventCard(Card card, Player player, Player opponent)
+        {
+            switch (card.card_id)
+            {
+                case "ev_7": // VOLCÁN DESTRUCTOR — cura criaturas de fuego
+                    return CountTeamCards(player.cards_board, "fire") > CountTeamCards(opponent.cards_board, "fire");
+
+                case "ev_8": // MAREMOTO DESOLADOR — cura criaturas de agua
+                    return CountTeamCards(player.cards_board, "water") > CountTeamCards(opponent.cards_board, "water");
+
+                case "ev_9": // JUNGLA FRONDOSA — cura criaturas de planta
+                    return CountTeamCards(player.cards_board, "plant") > CountTeamCards(opponent.cards_board, "plant");
+
+                default:
+                    return false;
+        }
+        }
+
+        private int CountTeamCards(List<Card> cards, string team_id)
+        {
+            int count = 0;
+            foreach (Card c in cards)
+                if (c?.CardData?.team?.id?.ToLower() == team_id) count++;
+            return count;
         }
 
         // ── Ataque con ventaja de tipo ─────────────────────────────────────────────

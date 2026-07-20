@@ -20,10 +20,7 @@ namespace TcgEngine
         public override void DoEffect(GameLogic logic, AbilityData ability, Card caster, Card target)
         {
             int damage = GetDamage(logic.GameData, caster, ability.value);
-            if (bypass_shell)
-                logic.DamageCard(target, damage);   // no Shell check — ability damage pierces Shell
-            else
-                logic.DamageCard(caster, target, damage, true);
+            logic.DamageCard(caster, target, damage, true, bypass_shell);
         }
 
         private int GetDamage(Game data, Card caster, int value)

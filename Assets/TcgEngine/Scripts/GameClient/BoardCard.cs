@@ -23,6 +23,9 @@ namespace TcgEngine.Client
 
         public CanvasGroup StatusPanel;
         public Text StatusText;
+
+        [Header("Trait Icons")]
+        public Image[] trait_icon_images; // Hasta 6 slots, uno por habilidad
         public SpriteRenderer card_sprite;
         public Sprite reverse_sprite; // Sprite para carta boca abajo
         public CardFrameData reverse_frame; // Marco negro para carta boca abajo
@@ -39,6 +42,15 @@ namespace TcgEngine.Client
         public Text status_text;
 
         public BoardCardEquip equipment;
+        [Tooltip("Horizontal spacing (px) between equip badges when several are shown side by side")]
+        public float equip_slot_spacing = 44f;
+        private List<BoardCardEquip> equip_slots = new List<BoardCardEquip>();
+
+        [Header("Mastery")]
+        public MasteryTierIcon mastery_tier_icon;
+
+        [Header("Buff Indicator")]
+        public RectTransform buff_indicator;
 
         public AbilityButton[] buttons;
 
@@ -64,6 +76,8 @@ namespace TcgEngine.Client
         private float timer = 0f;
         private float status_alpha_target = 0f;
         private float delayed_damage_timer = 0f;
+        private float buff_float_timer = 0f;
+        private Vector2 buff_indicator_base_pos;
         private int prev_hp = 0;
 
         // Set in OnAbilityStartBC when an OnBeforeDefend+AbilityTriggerer ability fires.
@@ -87,7 +101,8 @@ namespace TcgEngine.Client
         {
             card_list.Add(this);
             card_ui = GetComponentInChildren<CardUI>();
-            Debug.Log("📌 card_ui asignado correctamente: " + (card_ui != null));
+            if (mastery_tier_icon == null)
+                mastery_tier_icon = GetComponentInChildren<MasteryTierIcon>(true);
             card_fx = GetComponent<BoardCardFX>();
             canvas = GetComponentInChildren<Canvas>();
             card_glow.color = new Color(card_glow.color.r, card_glow.color.g, card_glow.color.b, 0f);
@@ -96,10 +111,29 @@ namespace TcgEngine.Client
             SetupIllustrationMask();
 
             if (equipment != null)
+            {
+                // Clona el badge de equipamiento (Card.MaxEquipCount - 1) veces para poder
+                // mostrar hasta 5 items equipados a la vez, sin tener que duplicar el nodo
+                // "Equipment" a mano en el prefab.
                 equipment.Hide();
+                equip_slots.Add(equipment);
+                RectTransform template_rect = equipment.GetComponent<RectTransform>();
+                for (int i = 1; i < Card.MaxEquipCount; i++)
+                {
+                    BoardCardEquip clone = Instantiate(equipment, template_rect.parent);
+                    clone.Hide();
+                    equip_slots.Add(clone);
+                }
+            }
 
             if (status_group != null)
                 status_group.alpha = 0f;
+
+            if (buff_indicator != null)
+            {
+                buff_indicator_base_pos = buff_indicator.anchoredPosition;
+                buff_indicator.gameObject.SetActive(false);
+            }
         }
 
         void OnDestroy()
@@ -196,10 +230,13 @@ namespace TcgEngine.Client
 
         private void OnCardHealedEvent(Card card, int value)
         {
-            // Only show heal FX if the card is face-up (revealed)
             if (card != null && card.uid == card_uid && card.revealed)
             {
                 ShowHealFX(value);
+                // Si hay escenario activo con idle_fx definido, lanzarlo como partícula de curación
+                CardData scenario = GameClient.Get()?.GetGameData()?.GetScenarioData();
+                if (scenario?.idle_fx != null)
+                    FXTool.DoFX(scenario.idle_fx, transform.position);
             }
         }
 
@@ -228,6 +265,25 @@ namespace TcgEngine.Client
                 card_ui.SetCard(card);
                 card_ui.SetHP(prev_hp);
 
+                if (mastery_tier_icon != null)
+                {
+                    mastery_tier_icon.gameObject.SetActive(card.revealed);
+                    if (card.revealed)
+                    {
+                        int lvl = Authenticator.Get()?.UserData?.GetMasteryLevel(card.card_id) ?? 0;
+                        mastery_tier_icon.SetMastery(lvl);
+                    }
+                }
+
+                // Mantener StatusText con el nombre del trait (sobreescribe lo que CardUI pueda haber escrito)
+                if (StatusText != null && StatusText.enabled && card.CardData?.traits != null)
+                {
+                    var sb = new System.Text.StringBuilder();
+                    foreach (var t in card.CardData.traits)
+                        if (t != null) { if (sb.Length > 0) sb.Append(" · "); sb.Append(t.title); }
+                    StatusText.text = sb.ToString();
+                }
+
                 // Sync Attack/HP icons when the server flips card.revealed to true
                 // (e.g. NextStep() reveals face-down cards before ending a turn).
                 // BoardCard.SetCard() only runs on spawn/manual reveal, so we must
@@ -237,8 +293,7 @@ namespace TcgEngine.Client
                     prev_revealed = card.revealed;
                     if (AttackIcon != null) AttackIcon.SetActive(card.revealed);
                     if (HpIcon != null) HpIcon.SetActive(card.revealed);
-                    if (StatusPanel != null) StatusPanel.gameObject.SetActive(card.revealed);
-                    if (StatusText != null) StatusText.enabled = card.revealed;
+                    RefreshTraitIcons(card);
                 }
             }
 
@@ -253,7 +308,7 @@ namespace TcgEngine.Client
             float target_alpha = (IsFocus() || selected) ? 1f : 0f;
             if (destroyed || timer < 1f)
                 target_alpha = 0f;
-            if (equipment != null && equipment.IsFocus())
+            if (IsEquipFocus())
                 target_alpha = 0f;
 
             // 🟡 Color del glow: dorado si está seleccionada, azul/rojo si no
@@ -277,7 +332,7 @@ namespace TcgEngine.Client
                 ccolor = player.player_id == card.player_id ? glow_ally : glow_enemy;
 
                 target_alpha = (IsFocus()) ? 1f : 0f;
-                if (destroyed || timer < 1f || (equipment != null && equipment.IsFocus()))
+                if (destroyed || timer < 1f || IsEquipFocus())
                     target_alpha = 0f;
 
                 calpha = Mathf.MoveTowards(card_glow.color.a, target_alpha, 4f * Time.deltaTime);
@@ -296,6 +351,20 @@ namespace TcgEngine.Client
             else
                 card_sprite.color = Color.white;
             card_ui.hp.color = (destroyed || card.damage > 0) ? Color.yellow : Color.white;
+            if (card_ui.attack != null && card.CardData != null)
+                card_ui.attack.color = (card.GetAttack() != card.CardData.attack) ? Color.yellow : Color.white;
+
+            // Animación de muerte: encoger y desvanecer la carta al morir (no cuando vuelve a
+            // la mano/mazo, que ya tiene su propio movimiento). Sin esto la carta se quedaba
+            // visible a tamaño normal hasta que el GameObject se destruía del todo 1.3s después,
+            // por lo que la muerte no se notaba antes de que apareciera la carta de reemplazo.
+            if (destroyed && !back_to_hand)
+            {
+                float death_t = Mathf.Clamp01(timer / 0.6f);
+                transform.localScale = Vector3.one * (1f - death_t);
+                Color sc = card_sprite.color;
+                card_sprite.color = new Color(sc.r, sc.g, sc.b, 1f - death_t);
+            }
 
             // Armor
             int armor_val = card.GetStatusValue(StatusType.Armor);
@@ -338,11 +407,27 @@ namespace TcgEngine.Client
                 card_ui.frame_image.enabled = frame != null;
             }
 
-            // Equipment
-            if (equipment != null)
+            // Equipment — hasta 5 badges centrados en Pos Y 104: 1 equipado = badge centrado,
+            // 2 = pareja centrada, 3 = centro + uno a cada lado, y así sucesivamente.
+            int equip_count = Mathf.Min(card.equipped_uids.Count, equip_slots.Count);
+            for (int i = 0; i < equip_slots.Count; i++)
             {
-                Card equip = data.GetEquipCard(card.equipped_uid);
-                equipment.SetEquip(equip);
+                BoardCardEquip eslot = equip_slots[i];
+                if (eslot == null)
+                    continue;
+
+                if (i < equip_count)
+                {
+                    Card equip = data.GetEquipCard(card.equipped_uids[i]);
+                    eslot.SetEquip(equip);
+                    RectTransform erect = eslot.GetComponent<RectTransform>();
+                    float offset_x = (i - (equip_count - 1) / 2f) * equip_slot_spacing;
+                    erect.anchoredPosition = new Vector2(offset_x, erect.anchoredPosition.y);
+                }
+                else
+                {
+                    eslot.Hide();
+                }
             }
 
             // Ability buttons
@@ -367,9 +452,12 @@ namespace TcgEngine.Client
                     }
                 }
 
-                Card equip = data.GetEquipCard(card.equipped_uid);
-                if (equip != null)
+                foreach (string equip_uid in card.equipped_uids)
                 {
+                    Card equip = data.GetEquipCard(equip_uid);
+                    if (equip == null)
+                        continue;
+
                     List<AbilityData> equip_abilities = equip.GetAbilities();
                     foreach (AbilityData iability in equip_abilities)
                     {
@@ -384,6 +472,24 @@ namespace TcgEngine.Client
                             index++;
                         }
                     }
+                }
+            }
+
+            // Buff indicator — float animation
+            if (buff_indicator != null)
+            {
+                bool has_buff = !destroyed && card.revealed
+                    && ActiveEffectHelper.GetActiveEffects(data, card).Count > 0;
+                buff_indicator.gameObject.SetActive(has_buff);
+                if (has_buff)
+                {
+                    buff_float_timer += Time.deltaTime;
+                    float offset = Mathf.Sin(buff_float_timer * 2.5f) * 4f;
+                    buff_indicator.anchoredPosition = buff_indicator_base_pos + new Vector2(0f, offset);
+                }
+                else
+                {
+                    buff_float_timer = 0f;
                 }
             }
 
@@ -454,6 +560,8 @@ namespace TcgEngine.Client
 
             if (AttackIcon != null)
                 AttackIcon.SetActive(!hideUI);
+            if (mastery_tier_icon != null)
+                mastery_tier_icon.gameObject.SetActive(!hideUI);
 
             if (HpIcon != null)
                 HpIcon.SetActive(!hideUI);
@@ -463,6 +571,8 @@ namespace TcgEngine.Client
 
             if (StatusText != null)
                 StatusText.enabled = !hideUI;
+
+            RefreshTraitIcons(card);
 
             // 📌 Posicionar en el slot correspondiente
             if (card.slot.IsValid())
@@ -605,8 +715,11 @@ namespace TcgEngine.Client
                     status_text.text = ttxt + stxt;
             }
 
-            bool show_status = status_text != null && status_text.text.Length > 0;
-            status_alpha_target = show_status ? 1f : 0f;
+            // Mostrar si hay texto runtime O si el CardData tiene traits estáticos
+            // (Update() rellena StatusText con los traits estáticos cada frame)
+            bool has_runtime = status_text != null && status_text.text.Length > 0;
+            bool has_static  = card?.CardData?.traits != null && card.CardData.traits.Length > 0;
+            status_alpha_target = (has_runtime || has_static) ? 1f : 0f;
         }
 
         public string GetStatusText()
@@ -659,7 +772,12 @@ namespace TcgEngine.Client
 
         public bool IsEquipFocus()
         {
-            return equipment != null && equipment.IsFocus();
+            foreach (BoardCardEquip eslot in equip_slots)
+            {
+                if (eslot != null && eslot.IsFocus())
+                    return true;
+            }
+            return false;
         }
 
         public void OnMouseEnter()
@@ -746,13 +864,15 @@ namespace TcgEngine.Client
             return card;
         }
 
-        //Return equip card
+        //Return the currently-focused equip card (if any)
         public Card GetEquipCard()
         {
-            Game data = GameClient.Get().GetGameData();
-            Card card = GetCard();
-            Card equip = data?.GetEquipCard(card.equipped_uid);
-            return equip;
+            foreach (BoardCardEquip eslot in equip_slots)
+            {
+                if (eslot != null && eslot.IsFocus())
+                    return eslot.GetCard();
+            }
+            return null;
         }
 
         //Return either main or equip card based on which one is focused
@@ -828,12 +948,21 @@ namespace TcgEngine.Client
 
         public static BoardCard GetFocus()
         {
+            // El icono de equipamiento es parte de la UI (CanvasUI), así que si comprobáramos
+            // IsOverUI() primero, pasar el ratón por encima del propio icono lo bloquearía.
+            // Por eso se comprueba el foco de equipo antes del guard de IsOverUI().
+            foreach (BoardCard card in card_list)
+            {
+                if (card.IsEquipFocus())
+                    return card;
+            }
+
             if (GameUI.IsOverUI())
                 return null;
 
             foreach (BoardCard card in card_list)
             {
-                if (card.IsFocus() || card.IsEquipFocus())
+                if (card.IsFocus())
                     return card;
             }
             return null;
@@ -861,6 +990,20 @@ namespace TcgEngine.Client
         public static List<BoardCard> GetAll()
         {
             return card_list;
+        }
+
+        private void RefreshTraitIcons(Card card)
+        {
+            if (trait_icon_images == null) return;
+            TraitData[] traits = card.CardData?.traits;
+            for (int i = 0; i < trait_icon_images.Length; i++)
+            {
+                if (trait_icon_images[i] == null) continue;
+                bool has_trait = traits != null && i < traits.Length && traits[i] != null;
+                trait_icon_images[i].gameObject.SetActive(has_trait && card.revealed);
+                if (has_trait)
+                    trait_icon_images[i].sprite = traits[i].icon;
+            }
         }
 
         // Escala el SpriteRenderer para que su ancho = targetWidth, manteniendo proporciones.

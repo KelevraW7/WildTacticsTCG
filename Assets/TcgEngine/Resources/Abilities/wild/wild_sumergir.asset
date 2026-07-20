@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ce5f81e5cc37f547af6923758602c8c, type: 3}
   m_Name: wild_sumergir
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   id: wild_sumergir
   trigger: 10
   conditions_trigger: []
@@ -29,8 +29,10 @@ MonoBehaviour:
   board_fx: {fileID: 0}
   caster_fx: {fileID: 0}
   target_fx: {fileID: 0}
+  projectile_fx: {fileID: 0}
   cast_audio: {fileID: 0}
   target_audio: {fileID: 0}
   charge_target: 0
   title: Sumergir
-  desc: Al entrar en juego, obtiene un escudo que bloquea el primer daño recibido.
+  desc: Se protege del primer ataque
+  icon: {fileID: -6369261653721891520, guid: 17bfd733899eeed4ab30983a854f5b60, type: 3}

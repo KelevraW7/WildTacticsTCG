@@ -684,24 +684,23 @@ namespace TcgEngine.FX
                         FXTool.DoProjectileFX(iability.projectile_fx, GetFXSource(caster), bcard.transform, iability.GetDamage());
                         AudioTool.Get().PlaySFX("ability_effect", iability.target_audio);
 
-                        // VOLAR heal: mueve el FX al frente de la carta y añade feedback visual extra.
-                        // 1) Sorting order: todos los Renderers del FX por encima del sprite de la carta.
-                        // 2) Pulso de escala: la carta "late" brevemente (×1.12 → ×1.0 en 0.37s).
-                        // 3) Flash verde sobre el sprite de la carta durante 0.4s.
+                        // Siempre empujar el target_fx por delante del sprite de la carta
+                        if (fxGo != null && bcard.card_sprite != null)
+                        {
+                            int order = bcard.card_sprite.sortingOrder + 10;
+                            string layer = bcard.card_sprite.sortingLayerName;
+                            foreach (Renderer r in fxGo.GetComponentsInChildren<Renderer>(true))
+                            {
+                                r.sortingLayerName = layer;
+                                r.sortingOrder = order;
+                            }
+                        }
+
+                        // VOLAR heal: feedback visual extra.
+                        // 1) Pulso de escala: la carta "late" brevemente (×1.12 → ×1.0 en 0.37s).
+                        // 2) Flash verde sobre el sprite de la carta durante 0.4s.
                         if (isStartOfTurnSelfHeal)
                         {
-                            // Push FX renderers in front of the card sprite
-                            if (fxGo != null && bcard.card_sprite != null)
-                            {
-                                int order = bcard.card_sprite.sortingOrder + 10;
-                                string layer = bcard.card_sprite.sortingLayerName;
-                                foreach (Renderer r in fxGo.GetComponentsInChildren<Renderer>(true))
-                                {
-                                    r.sortingLayerName = layer;
-                                    r.sortingOrder = order;
-                                }
-                            }
-
                             // Heartbeat scale pulse
                             AnimFX healAnim = AnimFX.Create(bcard.gameObject);
                             healAnim.ScaleTo(1.12f, 0.15f);

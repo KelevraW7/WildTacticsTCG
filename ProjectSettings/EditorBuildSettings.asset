@@ -17,5 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/TcgEngine/Scenes/Menu/OpenPack.unity
     guid: dd0a2914a3401da438f8a990f15395d1
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: ed9cd337c60822142892a967c8d13c7e,
+      type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: e8a9dadd291dd144a9a579f26031dd63,
+      type: 2}
   m_UseUCBPForAssetBundles: 0

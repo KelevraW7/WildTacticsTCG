@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 30
   title: "Th\xE9odore"
-  art_full: {fileID: -7649232836425558088, guid: ba678c1120add7140aeaf9cd95921e13,
-    type: 3}
-  art_board: {fileID: 357544235353251135, guid: 5109a73ccc3072a4f8ff91c96adfb278,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: c4eba0b2cc4cc9047a3da2a2f35d62d3, type: 2}
   default_frame: {fileID: 11400000, guid: d60911259119c9041ab4799549f3bb9c, type: 2}

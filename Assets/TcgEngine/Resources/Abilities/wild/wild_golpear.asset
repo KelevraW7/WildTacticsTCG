@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ce5f81e5cc37f547af6923758602c8c, type: 3}
   m_Name: wild_golpear
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   id: wild_golpear
   trigger: 0
   conditions_trigger: []
@@ -28,8 +28,10 @@ MonoBehaviour:
   board_fx: {fileID: 0}
   caster_fx: {fileID: 0}
   target_fx: {fileID: 0}
+  projectile_fx: {fileID: 0}
   cast_audio: {fileID: 0}
   target_audio: {fileID: 0}
   charge_target: 0
   title: Golpear
-  desc: Puede atacar a dos criaturas diferentes en el mismo turno. El turno termina tras el segundo ataque.
+  desc: Ataca 2 veces/turno
+  icon: {fileID: 4770000406079917386, guid: 13c4a421f4aaff74196d2d353d89eb13, type: 3}

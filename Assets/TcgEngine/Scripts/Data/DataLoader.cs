@@ -31,7 +31,7 @@ namespace TcgEngine
         {
             //To make loading faster, add a path inside each Load() function, relative to Resources folder
             //For example CardData.Load("Cards");  to only load data inside the Resources/Cards folder
-            CardData.Load("Cards/WildTactics");
+            CardData.Load(new string[] { "Cards/WildTactics", "Cards/WildTactics_events" });
             TeamData.Load();
             RarityData.Load();
             TraitData.Load();
@@ -62,9 +62,9 @@ namespace TcgEngine
                 if (card_ids.Contains(card.id))
                     Debug.LogError("Dupplicate Card ID: " + card.id);
 
-                if (card.team == null)
+                if (card.team == null && card.type != CardType.Event && card.type != CardType.Scenario)
                     Debug.LogError(card.id + " team is null");
-                if (card.rarity == null)
+                if (card.rarity == null && card.type != CardType.Event && card.type != CardType.Scenario)
                     Debug.LogError(card.id + " rarity is null");
 
                 foreach (TraitData trait in card.traits)

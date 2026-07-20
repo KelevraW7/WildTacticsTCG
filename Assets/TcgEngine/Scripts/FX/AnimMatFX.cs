@@ -33,7 +33,9 @@ namespace TcgEngine.FX
             if (current == null && sequence.Count > 0)
             {
                 current = sequence.Dequeue();
-                start_val = target.GetFloat(current.target_name);
+                start_val = (current.type == AnimMatActionType.Float && target.HasProperty(current.target_name))
+                    ? target.GetFloat(current.target_name)
+                    : 0f;
                 current_val = start_val;
                 timer = 0f;
             }
@@ -46,6 +48,11 @@ namespace TcgEngine.FX
 
                     if (current.type == AnimMatActionType.Float)
                     {
+                        if (!target.HasProperty(current.target_name))
+                        {
+                            current = null;
+                            return;
+                        }
                         float dist = Mathf.Abs(current.target_value - start_val);
                         float speed = dist / Mathf.Max(current.duration, 0.01f);
                         current_val = Mathf.MoveTowards(current_val, current.target_value, speed * Time.deltaTime);

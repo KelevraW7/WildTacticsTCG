@@ -49,6 +49,7 @@ namespace TcgEngine
         public string title;
         [TextArea(5, 7)]
         public string desc;
+        public Sprite icon;
 
         public static List<AbilityData> ability_list = new List<AbilityData>();                             //Faster access in loops
         public static Dictionary<string, AbilityData> ability_dict = new Dictionary<string, AbilityData>(); //Faster access in Get(id)
@@ -386,12 +387,15 @@ namespace TcgEngine
                     if (target != null && AreTargetConditionsMet(data, caster, target))
                         targets.Add(target);
                 }
-                else if(caster.equipped_uid != null)
+                else if(caster.equipped_uids.Count > 0)
                 {
-                    //Get equipped card
-                    Card target = data.GetCard(caster.equipped_uid);
-                    if (target != null && AreTargetConditionsMet(data, caster, target))
-                        targets.Add(target);
+                    //Get equipped cards
+                    foreach (string equip_uid in caster.equipped_uids)
+                    {
+                        Card target = data.GetCard(equip_uid);
+                        if (target != null && AreTargetConditionsMet(data, caster, target))
+                            targets.Add(target);
+                    }
                 }
             }
 

@@ -13,7 +13,8 @@ namespace TcgEngine.AI
     {
         private AILogic ai_logic;
 
-        private bool is_playing = false;
+        private bool is_playing      = false;
+        private int  last_event_turn = -1; // evita jugar evento entre ataques de GOLPEAR
 
         public AIPlayerMM(GameLogic gameplay, int id, int level)
         {
@@ -42,6 +43,30 @@ namespace TcgEngine.AI
         {
             yield return new WaitForSeconds(1f);
 
+            // Esperar a que se resuelvan todos los efectos de inicio de turno
+            // (VOLAR, escenarios elementales, recuperación de parálisis EMBESTIR, etc.)
+            yield return new WaitUntil(() => !gameplay.IsResolving());
+            yield return new WaitForSeconds(0.3f);
+
+            // Evaluar y jugar carta de evento — solo una vez por turno de juego
+            // (evita que GOLPEAR permita usar el evento entre sus dos ataques)
+            Game _gd = gameplay.GetGameData();
+            if (_gd.turn_count != last_event_turn)
+                last_event_turn = _gd.turn_count;
+            else
+                _gd = null;
+
+            Card ev = _gd != null ? FindEventCardToPlay() : null;
+            if (ev != null)
+            {
+                TcgEngine.UI.AIEventModal.RequestShow(ev);
+                if (TcgEngine.UI.AIEventModal.IsShowing)
+                    yield return new WaitUntil(() => !TcgEngine.UI.AIEventModal.IsShowing);
+                yield return new WaitForSeconds(0.5f); // esperar fade-out del panel
+                gameplay.PlayCard(ev, Slot.None);
+                yield return new WaitForSeconds(0.5f);
+            }
+
             Game game_data = gameplay.GetGameData();
             ai_logic.RunAI(game_data);
 
@@ -55,9 +80,6 @@ namespace TcgEngine.AI
             if (best != null)
             {
                 Debug.Log("Execute AI Action: " + best.GetText(game_data) + "\n" + ai_logic.GetNodePath());
-                //foreach (NodeState node in ai_logic.GetFirst().childs)
-                //   Debug.Log(ai_logic.GetNodePath(node));
-
                 ExecuteAction(best);
             }
 
@@ -65,6 +87,70 @@ namespace TcgEngine.AI
 
             yield return new WaitForSeconds(0.5f);
             is_playing = false;
+        }
+
+        // ── Lógica de cartas de evento ─────────────────────────────────────────────
+
+        private Card FindEventCardToPlay()
+        {
+            Game game_data  = gameplay.GetGameData();
+            Player player   = game_data.GetPlayer(player_id);
+            Player opponent = game_data.GetOpponentPlayer(player_id);
+
+            foreach (Card card in player.cards_event_hand)
+            {
+                if (card?.CardData == null) continue;
+                if (ShouldPlayEventCard(card, player, opponent))
+                    return card;
+            }
+            return null;
+        }
+
+        private bool ShouldPlayEventCard(Card card, Player player, Player opponent)
+        {
+            switch (card.card_id)
+            {
+                case "ev_5": // BENDICIÓN DE LOS ANCESTROS — cura 2 HP a todas las criaturas propias
+                {
+                    int damaged = player.cards_board.FindAll(c => c.damage > 0).Count;
+                    bool critical = player.cards_board.Count == 1 && damaged == 1;
+                    return damaged >= 2 || critical;
+                }
+
+                case "ev_11": // ESPIONAJE MILITAR — roba carta de evento del rival
+                {
+                    // Jugar si el rival tiene al menos 1 carta de evento en mano
+                    return opponent.cards_event_hand.Count > 0;
+                }
+
+                case "ev_6": // MALDICIÓN DEL VACÍO — 2 daño a todas las criaturas enemigas
+                {
+                    int enemyCount = opponent.cards_board.Count;
+                    if (enemyCount >= 2) return true;
+                    if (enemyCount == 1 && opponent.cards_board[0].GetHP() <= 2) return true;
+                    return false;
+                }
+
+                case "ev_7": // VOLCÁN DESTRUCTOR — cura criaturas de fuego
+                    return CountTeamCards(player.cards_board, "fire") > CountTeamCards(opponent.cards_board, "fire");
+
+                case "ev_8": // MAREMOTO DESOLADOR — cura criaturas de agua
+                    return CountTeamCards(player.cards_board, "water") > CountTeamCards(opponent.cards_board, "water");
+
+                case "ev_9": // JUNGLA FRONDOSA — cura criaturas de planta
+                    return CountTeamCards(player.cards_board, "plant") > CountTeamCards(opponent.cards_board, "plant");
+
+                default:
+                    return false;
+            }
+        }
+
+        private int CountTeamCards(List<Card> cards, string team_id)
+        {
+            int count = 0;
+            foreach (Card c in cards)
+                if (c?.CardData?.team?.id?.ToLower() == team_id) count++;
+            return count;
         }
 
         private void Stop()

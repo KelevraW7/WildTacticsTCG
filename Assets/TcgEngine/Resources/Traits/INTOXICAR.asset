@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: intoxicar
   title: INTOXICAR
-  icon: {fileID: 0}
+  icon: {fileID: 3881359924779428031, guid: e105a98a392b45843a7e63a375891066, type: 3}

@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: destrozar
   title: DESTROZAR
-  icon: {fileID: 0}
+  icon: {fileID: 4005008255181439443, guid: e3763026278482046a92285af8e2a31b, type: 3}

@@ -6,18 +6,17 @@ using TcgEngine.Client;
 
 namespace TcgEngine.UI
 {
-    /// <summary>
-    /// Rellena el panel RivalInfo en la escena Game:
-    ///   - Avatar aleatorio (distinto al del jugador)
-    ///   - Nivel de la IA en función de la dificultad
-    ///   - Subtítulo "Fácil" / "Casual" / "Experto"
-    /// </summary>
     public class RivalInfoUI : MonoBehaviour
     {
         [Header("Referencias UI")]
         public Image avatar_image;
         public TextMeshProUGUI level_text;
         public TextMeshProUGUI subtitle_text;
+
+        [Header("Game Over")]
+        public Sprite avatar_dead;
+
+        private bool killed = false;
 
         void Start()
         {
@@ -33,6 +32,27 @@ namespace TcgEngine.UI
         void OnDestroy()
         {
             GameClient.Get().onGameStart -= OnGameStart;
+        }
+
+        void Update()
+        {
+            if (killed || !GameClient.Get().IsReady()) return;
+
+            Game data = GameClient.Get().GetGameData();
+            if (data.state != GameState.GameEnded) return;
+
+            // El current_player al finalizar es el ganador
+            Player winner = data.GetPlayer(data.current_player);
+            Player local  = GameClient.Get().GetPlayer();
+
+            // Si el ganador es el jugador local, el rival está derrotado
+            bool rival_lost = winner != null && local != null && winner.player_id == local.player_id;
+            if (!rival_lost) return;
+
+            if (avatar_image != null && avatar_dead != null)
+                avatar_image.sprite = avatar_dead;
+
+            killed = true;
         }
 
         private void SetupRivalAvatar()
@@ -58,27 +78,12 @@ namespace TcgEngine.UI
             string subtitle;
             int badge_level;
 
-            if (ai_level <= 0)
-            {
-                subtitle = "Fácil";
-                badge_level = 1;
-            }
-            else if (ai_level < 10)
-            {
-                subtitle = "Casual";
-                badge_level = Random.Range(3, 6);
-            }
-            else
-            {
-                subtitle = "Experto";
-                badge_level = Random.Range(7, 16);
-            }
+            if (ai_level <= 0)      { subtitle = "Fácil";   badge_level = 1; }
+            else if (ai_level < 10) { subtitle = "Casual";  badge_level = Random.Range(3, 6); }
+            else                    { subtitle = "Experto"; badge_level = Random.Range(7, 16); }
 
-            if (subtitle_text != null)
-                subtitle_text.text = subtitle;
-
-            if (level_text != null)
-                level_text.text = badge_level.ToString();
+            if (subtitle_text != null) subtitle_text.text = subtitle;
+            if (level_text    != null) level_text.text    = badge_level.ToString();
         }
     }
 }

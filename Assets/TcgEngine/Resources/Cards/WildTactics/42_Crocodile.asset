@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 42
   title: Kenzo
-  art_full: {fileID: -7998944681900490370, guid: c908675eb016fc44f9fd0c6d273728e0,
-    type: 3}
-  art_board: {fileID: -70467516154499374, guid: d1068c3dba501184d8c4b3ca26eb78ba,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 3a6f9cc0f31b4114fa9daa71dc29a6b4, type: 2}
   default_frame: {fileID: 11400000, guid: d8ed78f5711d62a419bbe40fb85edf52, type: 2}

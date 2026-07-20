@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 55
   title: Everflame
-  art_full: {fileID: -5115908945865237989, guid: e1e605d18100c004099bfce446b85e5f,
-    type: 3}
-  art_board: {fileID: 446412136400846317, guid: f1c8db759570b58479e64e8b74dc662c,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 7d8647c292f05c841b2cb8e890d8a7a9, type: 2}
   default_frame: {fileID: 11400000, guid: f40ddae404611a44da8b0a1512ec25bd, type: 2}

@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 33
   title: Julius
-  art_full: {fileID: -3395325542125057871, guid: 2e3a9a2d5348e554ab21c8fdd9a9a8ad,
-    type: 3}
-  art_board: {fileID: 8248381616486156423, guid: 47766f7e8c819c14d9b400340a9936cd,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 64a5905ba07f4144aac0c1889a6eb0ae, type: 2}
   default_frame: {fileID: 11400000, guid: d8ed78f5711d62a419bbe40fb85edf52, type: 2}

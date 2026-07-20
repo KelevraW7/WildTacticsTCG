@@ -26,7 +26,8 @@ namespace TcgEngine
         public int attack_ongoing = 0;
         public int hp_ongoing = 0;
 
-        public string equipped_uid = null;
+        public const int MaxEquipCount = 5;
+        public List<string> equipped_uids = new List<string>();
 
         public List<CardTrait> traits = new List<CardTrait>();
         public List<CardTrait> ongoing_traits = new List<CardTrait>();
@@ -80,7 +81,7 @@ namespace TcgEngine
         {
             ClearOngoing(); Refresh(); damage = 0; status.Clear();
             SetCard(CardData, VariantData); //Reset to initial stats
-            equipped_uid = null;
+            equipped_uids.Clear();
         }
 
         public virtual int GetAttack() { return Mathf.Max(attack + attack_ongoing, 0); }
@@ -581,7 +582,7 @@ namespace TcgEngine
             dest.attack_ongoing = source.attack_ongoing;
             dest.hp_ongoing = source.hp_ongoing;
 
-            dest.equipped_uid = source.equipped_uid;
+            dest.equipped_uids = new List<string>(source.equipped_uids);
 
             CardTrait.CloneList(source.traits, dest.traits);
             CardTrait.CloneList(source.ongoing_traits, dest.ongoing_traits);

@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 11
   title: Ragnar
-  art_full: {fileID: -2398579128163856453, guid: a4ea363aea6990d49bbc4fabf1f94966,
-    type: 3}
-  art_board: {fileID: 4455346378933569524, guid: 6ec78a983c4bdc14fa06294955d8efe0,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 7158bbfaeb2d5f04481a62c2402e545e, type: 2}
   default_frame: {fileID: 11400000, guid: d60911259119c9041ab4799549f3bb9c, type: 2}

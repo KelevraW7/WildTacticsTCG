@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 53
   title: Judas
-  art_full: {fileID: 8170027030859482207, guid: c4939892db853a244a675d407fa5b785,
-    type: 3}
-  art_board: {fileID: -736405349297983435, guid: cf52b0f007351474b9c2c9968e5a7aaf,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 5a78e84eca6a5904d80d5534c0d6bc91, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

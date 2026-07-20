@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 39
   title: Milo
-  art_full: {fileID: 1252155290232637072, guid: 82fa2a017cd4f154eb7a40686f0a900f,
-    type: 3}
-  art_board: {fileID: -5972026162178937221, guid: cc9e2f96dc590154b8d98041a648c483,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 5d8af7e238f504048be7ae87a5e6220e, type: 2}
   default_frame: {fileID: 11400000, guid: d60911259119c9041ab4799549f3bb9c, type: 2}

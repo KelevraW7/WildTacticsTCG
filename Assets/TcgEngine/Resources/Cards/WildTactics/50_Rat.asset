@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 50
   title: Sabrina
-  art_full: {fileID: -8671191446169042526, guid: 7fe92247b944d204897f2d71be73f3e1,
-    type: 3}
-  art_board: {fileID: 6694576674403147589, guid: b6dc6136d9c6c2041baf443533bc2772,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 56f16be773c15ea40a14fcc1328aabc9, type: 2}
   default_frame: {fileID: 11400000, guid: d8ed78f5711d62a419bbe40fb85edf52, type: 2}

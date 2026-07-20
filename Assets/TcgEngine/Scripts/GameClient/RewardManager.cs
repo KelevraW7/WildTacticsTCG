@@ -20,20 +20,45 @@ namespace TcgEngine.Client
     {
         private bool reward_gained = false;
 
+        // Desglose de XP de la última partida Solo — leído por EndGamePanel
+        public int  xp_breakdown_base       { get; private set; }
+        public int  xp_breakdown_creatures  { get; private set; }
+        public int  xp_breakdown_creatures_count { get; private set; }
+        public bool xp_breakdown_first_win  { get; private set; }
+        public int  xp_breakdown_multiplier { get; private set; }
+        public int  xp_breakdown_total      { get; private set; }
+        public int  xp_before               { get; private set; }  // XP antes de aplicar recompensa
+
         private static RewardManager instance;
 
         void Awake()
         {
+            if (instance != null && instance != this)
+            {
+                Debug.LogWarning("[RewardManager] Instancia duplicada detectada, destruyendo la nueva.");
+                Destroy(gameObject);
+                return;
+            }
             instance = this;
         }
 
         private void Start()
         {
             GameClient.Get().onGameEnd += OnGameEnd;
+            LogAuthIdentity("Start");
+        }
+
+        private static void LogAuthIdentity(string tag)
+        {
+            TcgNetwork net = TcgNetwork.Get();
+            Authenticator auth = Authenticator.Get();
+            UserData u = auth?.UserData;
+            Debug.Log($"[RewardManager] Identity@{tag} — TcgNetwork instanceId={net?.GetInstanceID()} Auth={auth?.GetType().Name}#{auth?.GetHashCode()} UserData={(u != null ? "OK xp=" + u.xp : "NULL")}");
         }
 
         void OnGameEnd(int winner)
         {
+            LogAuthIdentity("OnGameEnd-entry");
             int player_id = GameClient.Get().GetPlayerID();
 
             // ── Adventure reward (existing) ──────────────────────────────────────
@@ -53,9 +78,10 @@ namespace TcgEngine.Client
             // ── Solo wildcoins reward ─────────────────────────────────────────────
             if (GameClient.game_settings.game_type == GameType.Solo && !reward_gained)
             {
-                bool player_won   = (winner == player_id);
+                bool is_draw      = (winner == -1);
+                bool player_won   = !is_draw && (winner == player_id);
                 int  ai_level     = GameClient.ai_settings.ai_level;
-                int  coins_delta  = GetSoloWildcoins(ai_level, player_won);
+                int  coins_delta  = is_draw ? 0 : GetSoloWildcoins(ai_level, player_won);
 
                 // La partida terminó normalmente — limpiar flag de cierre forzado y guardar
                 PlayerPrefs.DeleteKey("wt_competitive_pending");
@@ -64,26 +90,46 @@ namespace TcgEngine.Client
                 // Actualizar estadísticas de partida
                 UpdateMatchStats(player_won, ai_level);
 
-                int xp_delta = GetSoloXP(ai_level, player_won);
+                // XP: en empate, punto intermedio entre victoria y derrota
+                int xp_base;
+                if (is_draw)
+                    xp_base = (GetSoloXP(ai_level, true) + GetSoloXP(ai_level, false)) / 2;
+                else
+                    xp_base = GetSoloXP(ai_level, player_won);
 
                 // Bonus criaturas supervivientes (solo en victoria)
                 int creatures_alive = 0;
+                int xp_creatures    = 0;
+                int xp_per_creature = ProgressionData.Get()?.xp_creature_alive ?? 3;
                 if (player_won)
                 {
                     creatures_alive = CountAliveCreatures(player_id);
-                    int xp_per_creature = ProgressionData.Get()?.xp_creature_alive ?? 3;
-                    xp_delta += creatures_alive * xp_per_creature;
+                    xp_creatures    = creatures_alive * xp_per_creature;
                 }
 
-                string result = player_won ? "Victoria" : "Derrota";
+                int xp_delta = xp_base + xp_creatures;
+
+                // Guardar desglose para EndGamePanel (se completa con multiplicador en GainSoloRewardsTest)
+                xp_breakdown_base            = xp_base;
+                xp_breakdown_creatures       = xp_creatures;
+                xp_breakdown_creatures_count = creatures_alive;
+                xp_breakdown_first_win       = false;
+                xp_breakdown_multiplier      = 1;
+                xp_breakdown_total           = xp_delta;
+
+                string result = is_draw ? "Empate" : (player_won ? "Victoria" : "Derrota");
                 Debug.Log($"[RewardManager] Solo {result} (ai_level {ai_level}): {(coins_delta >= 0 ? "+" : "")}{coins_delta} WC  |  +{xp_delta} XP  (criaturas vivas: {creatures_alive})");
 
                 if (coins_delta != 0 || xp_delta != 0)
                 {
-                    if (Authenticator.Get().IsTest())
+                    try
+                    {
                         GainSoloRewardsTest(coins_delta, xp_delta);
-                    else if (Authenticator.Get().IsApi())
-                        GainSoloRewardsTest(coins_delta, xp_delta);
+                    }
+                    catch (System.Exception e)
+                    {
+                        Debug.LogError($"[RewardManager] Excepcion al aplicar recompensa Solo (coins={coins_delta}, xp={xp_delta}): {e}");
+                    }
                 }
             }
         }
@@ -97,7 +143,18 @@ namespace TcgEngine.Client
         private async void UpdateMatchStats(bool player_won, int ai_level)
         {
             UserData udata = Authenticator.Get()?.UserData;
-            if (udata == null) return;
+            int retries = 0;
+            while (udata == null && retries < 30)
+            {
+                await Task.Yield();
+                udata = Authenticator.Get()?.UserData;
+                retries++;
+            }
+            if (udata == null)
+            {
+                Debug.LogError($"[RewardManager] UpdateMatchStats: UserData sigue siendo null tras {retries} reintentos, no se actualizan estadísticas.");
+                return;
+            }
 
             udata.matches++;
             bool is_competitive = ai_level >= 10;
@@ -208,8 +265,32 @@ namespace TcgEngine.Client
 
         private async void GainSoloRewardsTest(int coins_delta, int xp_delta)
         {
+            LogAuthIdentity("GainSoloRewardsTest-entry");
             UserData udata = Authenticator.Get().UserData;
-            if (udata == null) return;
+
+            // Puede llegar null si esta llamada se dispara de forma síncrona y anidada
+            // desde el propio tick del servidor local (p.ej. fin de turno automático que
+            // provoca Empate/Derrota) antes de que Authenticator termine de refrescarse.
+            // Reintentamos unos frames en vez de perder la recompensa silenciosamente.
+            int retries = 0;
+            while (udata == null && retries < 30)
+            {
+                await Task.Yield();
+                udata = Authenticator.Get().UserData;
+                retries++;
+            }
+
+            if (udata == null)
+            {
+                LogAuthIdentity("GainSoloRewardsTest-fail");
+                Debug.LogError($"[RewardManager] GainSoloRewardsTest: UserData sigue siendo null tras {retries} reintentos, no se aplica la recompensa.");
+                return;
+            }
+            if (retries > 0)
+                Debug.LogWarning($"[RewardManager] GainSoloRewardsTest: UserData tardó {retries} frame(s) en estar disponible.");
+
+            xp_before = udata.xp; // guardar antes de aplicar recompensa
+            Debug.Log($"[RewardManager] GainSoloRewardsTest inicio — usuario={Authenticator.Get().Username} xp_before={xp_before} coins_delta={coins_delta} xp_delta={xp_delta}");
 
             if (coins_delta != 0)
                 udata.coins = Mathf.Max(0, udata.coins + coins_delta);
@@ -221,13 +302,17 @@ namespace TcgEngine.Client
                 {
                     int multiplier = ProgressionData.Get()?.first_win_multiplier ?? 2;
                     Debug.Log($"[RewardManager] Primera victoria del día — XP x{multiplier}: {xp_delta} → {xp_delta * multiplier}");
-                    xp_delta *= multiplier;
+                    xp_breakdown_first_win  = true;
+                    xp_breakdown_multiplier = multiplier;
+                    xp_delta               *= multiplier;
+                    xp_breakdown_total      = xp_delta;
                 }
                 udata.xp += xp_delta;
             }
 
             reward_gained = true;
-            await Authenticator.Get().SaveUserData();
+            bool saved = await Authenticator.Get().SaveUserData();
+            Debug.Log($"[RewardManager] GainSoloRewardsTest fin — xp_after={udata.xp} guardado={saved}");
         }
 
         private async void GainRewardTest(LevelData level)

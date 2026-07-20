@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ce5f81e5cc37f547af6923758602c8c, type: 3}
   m_Name: wild_destrozar
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   id: wild_destrozar
   trigger: 2
   conditions_trigger: []
@@ -29,8 +29,10 @@ MonoBehaviour:
   board_fx: {fileID: 0}
   caster_fx: {fileID: 0}
   target_fx: {fileID: 0}
+  projectile_fx: {fileID: 0}
   cast_audio: {fileID: 0}
   target_audio: {fileID: 0}
   charge_target: 0
   title: Destrozar
-  desc: Siempre causa +1 de daño al atacar.
+  desc: "+1 da\xF1o al atacar"
+  icon: {fileID: 4005008255181439443, guid: e3763026278482046a92285af8e2a31b, type: 3}

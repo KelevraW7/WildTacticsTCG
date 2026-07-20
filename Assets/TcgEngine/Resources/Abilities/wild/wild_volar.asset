@@ -35,4 +35,5 @@ MonoBehaviour:
   target_audio: {fileID: 0}
   charge_target: 0
   title: Volar
-  desc: Al inicio de tu turno, recupera 1 de vida.
+  desc: "+1 PV al inicio de turno"
+  icon: {fileID: 136235668524483296, guid: f667496161fac5b4db633ffb62a3caea, type: 3}

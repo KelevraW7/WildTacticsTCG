@@ -28,6 +28,11 @@ namespace TcgEngine.UI
         public DeckSelector deck_selector;
         public DeckDisplay deck_preview;
 
+        [Header("Badge maestría (botón COLECCIÓN)")]
+        [Tooltip("GO hijo del botón COLECCIÓN que contiene el punto rojo + número.")]
+        public GameObject mastery_badge_go;
+        public TMP_Text   mastery_badge_text;
+
         [Header("Abandono pendiente (cierre forzado)")]
         [Tooltip("Panel que aparece al detectar que el jugador cerró el juego en mitad de una partida Competitiva.")]
         public UIPanel pending_abandon_panel;
@@ -72,7 +77,7 @@ namespace TcgEngine.UI
                 credits_txt.text = GameUI.FormatNumber(udata.coins) + " WC";
             }
 
-            bool matchmaking = GameClientMatchmaker.Get().IsMatchmaking();
+            bool matchmaking = GameClientMatchmaker.Get()?.IsMatchmaking() ?? false;
             if (loader.activeSelf != matchmaking)
                 loader.SetActive(matchmaking);
             if (MatchmakingPanel.Get().IsVisible() != matchmaking)
@@ -126,7 +131,19 @@ namespace TcgEngine.UI
 
                 // Detectar si el jugador cerró el juego a mitad de una partida Competitiva
                 CheckPendingAbandon();
+
+                RefreshMasteryBadge();
             }
+        }
+
+        public void RefreshMasteryBadge()
+        {
+            if (mastery_badge_go == null) return;
+            UserData udata = Authenticator.Get()?.UserData;
+            int count = PokedexPanel.CountUnclaimedMasteryRewards(udata);
+            mastery_badge_go.SetActive(count > 0);
+            if (mastery_badge_text != null)
+                mastery_badge_text.text = count.ToString();
         }
 
         /// <summary>

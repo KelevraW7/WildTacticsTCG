@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 6
   title: Orion
-  art_full: {fileID: 3925986092888359880, guid: e0b43520a4b34174cbc8321a0ad0ab4f,
-    type: 3}
-  art_board: {fileID: -4611711965548268969, guid: 520b2299188151345ac4b266be87c1fe,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 294333d7b73e4974a8bfd093a3e0d043, type: 2}
   default_frame: {fileID: 11400000, guid: d8ed78f5711d62a419bbe40fb85edf52, type: 2}

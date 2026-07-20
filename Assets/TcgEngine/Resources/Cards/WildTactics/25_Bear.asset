@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 25
   title: Cedric
-  art_full: {fileID: -5211604146245743853, guid: 0d9b84b8d51b894469261ef55b7717f2,
-    type: 3}
-  art_board: {fileID: 4305256531451409797, guid: b10c1652379ea584792358e7978c5e8c,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: d94fa7608798681459d185a7242046c3, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

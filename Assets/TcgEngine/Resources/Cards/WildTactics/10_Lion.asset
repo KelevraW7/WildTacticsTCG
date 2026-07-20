@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 10
   title: Dante
-  art_full: {fileID: -6238478747200689555, guid: 4d4a643d7e0d2b24e87ea056f8fed313,
-    type: 3}
-  art_board: {fileID: 3228473557970536715, guid: 66efb17c88bc8e843810c35b8fc16351,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 981288152a813d84fb87636b5677fd46, type: 2}
   default_frame: {fileID: 11400000, guid: d60911259119c9041ab4799549f3bb9c, type: 2}

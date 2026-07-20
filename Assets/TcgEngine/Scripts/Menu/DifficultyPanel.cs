@@ -94,7 +94,7 @@ namespace TcgEngine.UI
 
             if (reward_easy        != null) reward_easy.text        = "+10 WC";
             if (reward_casual      != null) reward_casual.text      = "+25 WC";
-            if (reward_competitive != null) reward_competitive.text = "+100 WC\n−50 WC";
+            if (reward_competitive != null) reward_competitive.text = "<color=#66E666>+100 WC</color>\n<color=#FF4D4D>−50 WC</color>";
         }
 
         private void ApplyColors()

@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 16
   title: Dorian
-  art_full: {fileID: 7626395336468247215, guid: 27d7f3ea69467ad4981cea79198401a8,
-    type: 3}
-  art_board: {fileID: -448768667091477446, guid: 16266047fcaeddc4d801d0cd9319dccb,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: bae6560d43f7638478da532e3f87b9a4, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

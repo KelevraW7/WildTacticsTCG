@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 45
   title: Malik
-  art_full: {fileID: 2878466272907338148, guid: c2f92a383c0124945b32f353656d9546,
-    type: 3}
-  art_board: {fileID: -3480793778380590247, guid: 2135613ad597cf5499534de63618b46f,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: f4989f118c466f941b15137124deeb37, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

@@ -89,12 +89,24 @@ namespace TcgEngine
 
         public static void Load(string folder = "")
         {
+            Load(new string[] { folder });
+        }
+
+        public static void Load(string[] folders)
+        {
             if (card_list.Count == 0)
             {
-                card_list.AddRange(Resources.LoadAll<CardData>(folder));
-
-                foreach (CardData card in card_list)
-                    card_dict.Add(card.id, card);
+                foreach (string folder in folders)
+                {
+                    foreach (CardData card in Resources.LoadAll<CardData>(folder))
+                    {
+                        if (!card_dict.ContainsKey(card.id))
+                        {
+                            card_list.Add(card);
+                            card_dict.Add(card.id, card);
+                        }
+                    }
+                }
             }
         }
 

@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 38
   title: Magnus
-  art_full: {fileID: -3013110046867743400, guid: 3591ceabfdef4ff4c85b732242f00f3c,
-    type: 3}
-  art_board: {fileID: 2296409679773713795, guid: 2ea1e826bbb21d740a0e3a2c68c61b6d,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 52f78e02de1e681458ae0c44dd9236ab, type: 2}
   default_frame: {fileID: 11400000, guid: d60911259119c9041ab4799549f3bb9c, type: 2}

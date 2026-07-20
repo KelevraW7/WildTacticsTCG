@@ -22,6 +22,7 @@ namespace TcgEngine
         public bool ready = false;     //Sent all player data, ready to play
 
         public int kill_count = 0;
+        public int events_drawn = 0;
 
         public Dictionary<string, Card> cards_all = new Dictionary<string, Card>(); //Dictionnary for quick access to any card by UID
 
@@ -32,8 +33,9 @@ namespace TcgEngine
         public List<Card> cards_discard = new List<Card>();        //Cards in the player's discard
         public List<Card> cards_secret = new List<Card>();         //Cards in the player's secret area
         public List<Card> cards_temp = new List<Card>();           //Temporary cards that have just been created, not assigned to any zone yet
-        public List<Card> cards_event_deck = new List<Card>();     //Event cards not yet drawn (hidden pool)
-        public List<Card> cards_event_hand = new List<Card>();     //Event cards available to play (face-up zone)
+        public List<Card> cards_event_deck    = new List<Card>();  //Event cards not yet drawn (hidden pool)
+        public List<Card> cards_event_hand    = new List<Card>();  //Event cards available to play (face-up zone)
+        public List<Card> cards_event_discard = new List<Card>();  //Event cards already played (used)
 
         public List<CardTrait> traits = new List<CardTrait>();              //Current persistant traits the cards has
         public List<CardTrait> ongoing_traits = new List<CardTrait>();      //Current ongoing traits the cards has
@@ -73,6 +75,7 @@ namespace TcgEngine
             cards_temp.Remove(card);
             cards_event_deck.Remove(card);
             cards_event_hand.Remove(card);
+            cards_event_discard.Remove(card);
             UnequipFromAllCards(card);
         }
 
@@ -80,8 +83,7 @@ namespace TcgEngine
         {
             foreach (Card card in cards_board)
             {
-                if (card.equipped_uid == equip.uid)
-                    card.equipped_uid = null;
+                card.equipped_uids.Remove(equip.uid);
             }
         }
 
@@ -161,7 +163,7 @@ namespace TcgEngine
         {
             foreach (Card card in cards_board)
             {
-                if (card != null && card.equipped_uid == equipment.uid)
+                if (card != null && card.equipped_uids.Contains(equipment.uid))
                     return card;
             }
             return null;
@@ -569,6 +571,7 @@ namespace TcgEngine
             Card.CloneListRef(dest.cards_all, source.cards_temp, dest.cards_temp);
             Card.CloneListRef(dest.cards_all, source.cards_event_deck, dest.cards_event_deck);
             Card.CloneListRef(dest.cards_all, source.cards_event_hand, dest.cards_event_hand);
+            Card.CloneListRef(dest.cards_all, source.cards_event_discard, dest.cards_event_discard);
 
             CardStatus.CloneList(source.status, dest.status);
             CardStatus.CloneList(source.ongoing_status, dest.ongoing_status);

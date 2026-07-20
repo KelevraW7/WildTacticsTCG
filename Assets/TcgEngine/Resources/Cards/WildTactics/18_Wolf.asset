@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 18
   title: Rowan
-  art_full: {fileID: 4218620430010262808, guid: a1a41901af49eac4d9abeb23243cfd65,
-    type: 3}
-  art_board: {fileID: 3103911024725581217, guid: 3dfc887936fe3cb41bf0dfa5ca265941,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 158cf03abf893b848aa59a70d24a95fa, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

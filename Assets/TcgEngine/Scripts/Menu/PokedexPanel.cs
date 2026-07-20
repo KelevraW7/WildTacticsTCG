@@ -39,6 +39,13 @@ namespace TcgEngine.UI
         public GameObject    factions_group;        // GameObject padre de los IconButtons de facción
         public IconButton[] team_filters;           // .value = TeamData.id
 
+        [Header("Filtro maestría")]
+        public GameObject mastery_filter_btn;       // Botón "Subida de nivel" — asignar en Inspector
+
+        [Header("Botones de pestaña")]
+        public Button btn_criaturas;
+        public Button btn_eventos;
+
         [Header("Contador")]
         public TextMeshProUGUI counter_text;        // "45 / 60"
 
@@ -51,14 +58,20 @@ namespace TcgEngine.UI
         public Button          btn_redeem;          // Botón "Canjear"
         public TextMeshProUGUI redeem_hint_text;    // "10 copias → +100 WildCoins"
 
+        [Header("Maestrías")]
+        public GameObject      maestrias_panel;     // Panel que envuelve badge + botón (bajo Redeem)
+        public MasteryIconUI   maestrias_badge;     // Instancia del prefab MasteryIcon (modo compacto)
+        public Button          btn_maestrias;       // Botón "Maestrías"
+
         // ── Constantes de canje ───────────────────────────────────────────
         private const int REDEEM_THRESHOLD    = 10;  // copias necesarias para canjear
         private const int REDEEM_COINS_NORMAL = 100; // WC por criatura normal
         private const int REDEEM_COINS_GOLDEN = 200; // WC por criatura dorada
 
         // ── Estado ────────────────────────────────────────────────────────
-        private bool     show_events = false;
-        private TeamData filter_team = null;
+        private bool     show_events            = false;
+        private TeamData filter_team            = null;
+        private bool     filter_mastery_pending = false;
 
         private CardData    selected_card    = null;
         private VariantData selected_variant = null;
@@ -89,15 +102,17 @@ namespace TcgEngine.UI
         public override void Show(bool instant = false)
         {
             base.Show(instant);
+            show_events            = false;
+            filter_mastery_pending = false;
             if (!spawned) SpawnCards();
             RefreshCards();
-            // Preview + canje vacíos al abrir
+            if (btn_criaturas != null) btn_criaturas.Select();
             if (preview_card != null)
                 preview_card.gameObject.SetActive(false);
             selected_card    = null;
             selected_variant = null;
-            if (redeem_panel != null)
-                redeem_panel.SetActive(false);
+            if (redeem_panel    != null) redeem_panel.SetActive(false);
+            if (maestrias_panel != null) maestrias_panel.SetActive(false);
         }
 
         private void LateUpdate()
@@ -173,15 +188,18 @@ namespace TcgEngine.UI
 
             int total = 0, unlocked_count = 0;
 
+            RefreshTabColors();
+
             foreach (CollectionCard cc in all_cards)
             {
                 CardData card        = cc.GetCard();
                 bool     is_creature = card.IsCharacter();
                 bool     is_event    = card.IsEvent();
 
-                bool tab_match  = show_events ? is_event : is_creature;
-                bool team_match = !is_creature || filter_team == null || card.team == filter_team;
-                bool visible    = tab_match && team_match;
+                bool tab_match     = show_events ? is_event : is_creature;
+                bool team_match    = !is_creature || filter_team == null || card.team == filter_team;
+                bool mastery_match = !filter_mastery_pending || HasUnclaimedMasteryReward(card, udata);
+                bool visible       = tab_match && team_match && mastery_match;
 
                 cc.gameObject.SetActive(visible);
                 if (!visible) continue;
@@ -195,6 +213,7 @@ namespace TcgEngine.UI
                     unlocked_count++;
                     cc.SetQuantity(qty);        // muestra 1, 2, 3… según copias
                     cc.SetLocked(false, null);
+                    cc.card_ui?.RefreshMastery();
                 }
                 else
                 {
@@ -204,7 +223,11 @@ namespace TcgEngine.UI
             }
 
             if (counter_text != null)
-                counter_text.text = $"{unlocked_count} / {total}";
+            {
+                counter_text.gameObject.SetActive(!filter_mastery_pending);
+                if (!filter_mastery_pending)
+                    counter_text.text = $"{unlocked_count} / {total}";
+            }
 
             update_grid       = true;
             update_grid_timer = 0f;
@@ -232,9 +255,12 @@ namespace TcgEngine.UI
             {
                 preview_card.gameObject.SetActive(true);
                 preview_card.SetCard(card, variant);
+                if (preview_card.card_text != null && card.IsEvent())
+                    preview_card.card_text.text = card.desc;
             }
 
             RefreshRedeemUI();
+            RefreshMaestrias();
         }
 
         // ── Canje de duplicados ───────────────────────────────────────────
@@ -270,7 +296,18 @@ namespace TcgEngine.UI
             }
 
             if (btn_redeem != null)
-                btn_redeem.interactable = qty >= REDEEM_THRESHOLD;
+            {
+                bool can_redeem = qty >= REDEEM_THRESHOLD;
+                btn_redeem.interactable = can_redeem;
+
+                Image btn_img = btn_redeem.GetComponent<Image>();
+                if (btn_img != null)
+                    btn_img.color = can_redeem ? Color.white : new Color(0.45f, 0.45f, 0.45f, 1f);
+
+                TextMeshProUGUI btn_label = btn_redeem.GetComponentInChildren<TextMeshProUGUI>();
+                if (btn_label != null)
+                    btn_label.color = can_redeem ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1f);
+            }
         }
 
         /// <summary>
@@ -324,17 +361,89 @@ namespace TcgEngine.UI
         public void OnClickEvents()
         {
             show_events = true;
-            filter_team = null;
+            filter_team            = null;
+            filter_mastery_pending = false;
             if (factions_group != null) factions_group.SetActive(false);
-            // Quitar selección de filtro de equipo
             if (team_filters.Length > 0)
                 IconButton.DeactivateAll(team_filters[0].group);
             RefreshCards();
         }
 
+        private void RefreshTabColors()
+        {
+            if (mastery_filter_btn != null)
+                mastery_filter_btn.SetActive(!show_events);
+        }
+
+        // ── Maestrías ─────────────────────────────────────────────────────
+
+        private void RefreshMaestrias()
+        {
+            if (maestrias_panel == null) return;
+
+            if (selected_card == null || !selected_card.IsCharacter())
+            {
+                maestrias_panel.SetActive(false);
+                return;
+            }
+
+            maestrias_panel.SetActive(true);
+
+            if (maestrias_badge != null)
+            {
+                UserData udata = Authenticator.Get()?.UserData;
+                int level = udata?.GetMasteryLevel(selected_card.id) ?? 0;
+                maestrias_badge.SetMastery(level);
+            }
+        }
+
+        public void OnClickMaestrias()
+        {
+            if (selected_card == null) return;
+            MasteryPanel.Get()?.ShowForCard(selected_card);
+        }
+
+        public void OnClickFilterMastery()
+        {
+            filter_mastery_pending = !filter_mastery_pending;
+            // Al activar el filtro, forzar vista Criaturas
+            if (filter_mastery_pending && show_events)
+                OnClickCreatures();
+            else
+                RefreshCards();
+        }
+
         public void OnClickBack()
         {
+            filter_mastery_pending = false;
             Hide();
+            MainMenu.Get()?.RefreshMasteryBadge();
+        }
+
+        // ── Helper maestría ───────────────────────────────────────────────
+
+        public static bool HasUnclaimedMasteryReward(CardData card, UserData udata)
+        {
+            if (udata == null || !card.IsCharacter()) return false;
+            int level = udata.GetMasteryLevel(card.id);
+            for (int i = 1; i <= level; i++)
+            {
+                if (!udata.HasReward($"mastery_{card.id}_{i}"))
+                    return true;
+            }
+            return false;
+        }
+
+        public static int CountUnclaimedMasteryRewards(UserData udata)
+        {
+            if (udata == null) return 0;
+            int count = 0;
+            foreach (CardData card in CardData.GetAll())
+            {
+                if (HasUnclaimedMasteryReward(card, udata))
+                    count++;
+            }
+            return count;
         }
     }
 }

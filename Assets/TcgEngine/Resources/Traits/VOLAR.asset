@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: volar
   title: VOLAR
-  icon: {fileID: 0}
+  icon: {fileID: 136235668524483296, guid: f667496161fac5b4db633ffb62a3caea, type: 3}

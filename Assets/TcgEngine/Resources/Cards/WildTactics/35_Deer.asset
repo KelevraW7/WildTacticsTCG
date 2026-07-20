@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 35
   title: Sylvain
-  art_full: {fileID: -6695438628362081743, guid: 95b5f5f0afe510547adb5420f5f0ad8c,
-    type: 3}
-  art_board: {fileID: -6250488502526175487, guid: d71fd30c74530b04bbc0f8a6837047de,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 09e70ed91d305bf40815c598f0754a48, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

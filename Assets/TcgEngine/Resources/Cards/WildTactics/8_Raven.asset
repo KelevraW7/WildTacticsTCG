@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 8
   title: Noah
-  art_full: {fileID: -7606915338667095189, guid: c9473ee74ee84fb48aab938a1f7abc14,
-    type: 3}
-  art_board: {fileID: 8807062252965226972, guid: fb74d6f7740772841a30afdde6841198,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: b91405f8ce7157844873a380bfee0fc5, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

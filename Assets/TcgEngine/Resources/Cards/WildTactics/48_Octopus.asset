@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 48
   title: Cyrus
-  art_full: {fileID: -5143837382868867436, guid: d42fb8121915b8c4ea7f1cd847ddd061,
-    type: 3}
-  art_board: {fileID: 4687771176001046557, guid: 5823f9c2f920d1c4da2846664c8695e4,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: d4c2e48329accc644af9f11fde7e20c2, type: 2}
   default_frame: {fileID: 11400000, guid: d60911259119c9041ab4799549f3bb9c, type: 2}

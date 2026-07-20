@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: shark_fire_base
   title: Base
-  illustration: {fileID: 4622673786169486362, guid: 4f734a386ba35a3449a49f25fba9f040,
+  illustration: {fileID: 7254705120882605850, guid: 2199d4a0433698a449f78fe5eab21364,
     type: 3}

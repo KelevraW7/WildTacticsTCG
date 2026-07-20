@@ -101,7 +101,7 @@ namespace TcgEngine.UI
 
                 slot.SetAvatar(adata);
                 bool owned = udata != null && udata.HasAvatar(adata.id);
-                slot.SetLocked(owned);
+                slot.SetLocked(owned, disable_button: false);
                 index++;
             }
         }
@@ -118,10 +118,11 @@ namespace TcgEngine.UI
 
             if (preview    != null) preview.SetAvatar(adata);
             if (name_text  != null) name_text.text  = FormatName(adata.id);
-            if (price_text != null) price_text.text = owned ? "Ya poseído" : $"{adata.unlock_amount} WC";
-            if (feedback_text != null) feedback_text.text = "";
+            if (price_text != null) price_text.text = owned ? "Comprado" : $"{adata.unlock_amount} WC";
             if (buy_section != null) buy_section.SetActive(true);
             if (btn_comprar != null) btn_comprar.interactable = !owned;
+            if (owned) ShowFeedback("¡Avatar desbloqueado!", success: true);
+            else if (feedback_text != null) feedback_text.text = "";
         }
 
         // ── Compra (Btn_Comprar → OnClickBuy) ────────────────────────────────
@@ -154,7 +155,7 @@ namespace TcgEngine.UI
             ShowFeedback("¡Avatar desbloqueado!", success: true);
             RefreshGrid();
 
-            if (price_text  != null) price_text.text = "Ya poseído";
+            if (price_text  != null) price_text.text = "Comprado";
             if (btn_comprar != null) btn_comprar.interactable = false;
         }
 

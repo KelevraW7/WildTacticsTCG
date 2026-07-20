@@ -65,6 +65,10 @@ namespace TcgEngine.Gameplay
         private bool is_golpear_first_hit = false;
         private List<(int playerId, Slot slot)> pending_card_draws = new List<(int, Slot)>();
 
+        // Empate por estancamiento: si pasan N turnos sin ningún kill, se declara empate
+        private int stale_turn_count = 0;
+        private const int STALE_TURN_LIMIT = 14; // 7 turnos por jugador
+
         public GameLogic(bool is_ai)
         {
             //is_instant ignores all gameplay delays and process everything immediately, needed for AI prediction
@@ -128,18 +132,19 @@ namespace TcgEngine.Gameplay
                 creaturePool = allCards.FindAll(c =>
                     c.type != CardType.Event &&
                     c.type != CardType.Scenario &&
+                    c.type != CardType.Equipment &&
                     udata.GetCardQuantity(c.id, variant_id, true) > 0);
 
                 if (creaturePool.Count == 0)
                 {
                     // Fallback: sin cartas desbloqueadas (no debería ocurrir con el pack inicial)
                     Debug.LogWarning("[WildAssignDecks] Pool de criaturas vacío — usando todas las cartas como fallback.");
-                    creaturePool = allCards.FindAll(c => c.type != CardType.Event && c.type != CardType.Scenario);
+                    creaturePool = allCards.FindAll(c => c.type != CardType.Event && c.type != CardType.Scenario && c.type != CardType.Equipment);
                 }
             }
             else
             {
-                creaturePool = allCards.FindAll(c => c.type != CardType.Event && c.type != CardType.Scenario);
+                creaturePool = allCards.FindAll(c => c.type != CardType.Event && c.type != CardType.Scenario && c.type != CardType.Equipment);
             }
 
             // ── Separar eventos y escenarios (pool global, sin filtro de propiedad) ────
@@ -195,19 +200,16 @@ namespace TcgEngine.Gameplay
                 int goldCount = selected.FindAll(c => c.team != null && c.team.id.ToLower() == "gold").Count;
                 Debug.Log($"🃏 Jugador {player.player_id}: {player.cards_deck.Count} criaturas ({goldCount} dorada/s)");
 
-                // ── Mazo de eventos: 10 cartas por jugador del pool global ──────────
-                List<CardData> availableEvents = new List<CardData>(eventPool);
-                ShuffleCardDataList(availableEvents);
-
-                int eventCount = Mathf.Min(10, availableEvents.Count);
-                for (int i = 0; i < eventCount; i++)
-                {
-                    Card ecard = Card.Create(availableEvents[i], VariantData.GetDefault(), player);
-                    player.cards_event_deck.Add(ecard);
-                }
-
-                Debug.Log($"🎴 Jugador {player.player_id}: {player.cards_event_deck.Count} cartas de evento en el mazo");
+                // El pool de eventos es compartido — se construye una vez fuera del bucle.
             }
+
+            // ── Pool de eventos COMPARTIDO (ambos jugadores consumen del mismo) ─────────
+            List<CardData> sharedEvents = new List<CardData>(eventPool);
+            ShuffleCardDataList(sharedEvents);
+            int sharedEventCount = Mathf.Min(Game.shared_events_max * 2, sharedEvents.Count);
+            for (int i = 0; i < sharedEventCount; i++)
+                game_data.shared_event_pool.Add(sharedEvents[i].id);
+            Debug.Log($"🎴 Pool de eventos compartido: {game_data.shared_event_pool.Count} cartas");
         }
 
         /// <summary>
@@ -241,14 +243,99 @@ namespace TcgEngine.Gameplay
             CardData scenario = game_data.GetScenarioData();
             if (scenario == null) return;
 
-            // Cada habilidad con el trigger correspondiente se procesa aquí.
-            // En esta versión base solo se hace log; los efectos concretos se implementarán
-            // carta a carta cuando el diseño de cada escenario esté finalizado.
-            foreach (AbilityData ability in scenario.abilities)
+            switch (scenario.id)
             {
-                if (ability == null || ability.trigger != trigger) continue;
-                Debug.Log($"🗺️ [Scenario] Trigger {trigger} → {ability.id}  (pendiente de implementación por escenario)");
-                // TODO: ResolveScenarioAbility(ability, scenario);
+                case "ev_7":
+                    TriggerScenario_Volcan(trigger);
+                    break;
+                case "ev_8":
+                    TriggerScenario_Maremoto(trigger);
+                    break;
+                case "ev_9":
+                    TriggerScenario_Jungla(trigger);
+                    break;
+            }
+        }
+
+        // ── ev_7: VOLCÁN DESTRUCTOR ────────────────────────────────────────────────
+        // Todas las criaturas de tipo fuego curan 1 HP al inicio de cada turno.
+        // Usa resolve_queue (igual que VOLAR) para que el efecto visual llegue
+        // DESPUÉS de que VOLAR ya haya curado a sus criaturas.
+        private void TriggerScenario_Volcan(AbilityTrigger trigger)
+        {
+            if (trigger != AbilityTrigger.StartOfTurn) return;
+
+            // Solo las criaturas del jugador activo recuperan en su turno
+            Player active = game_data.GetActivePlayer();
+            if (active == null) return;
+
+            foreach (Card card in active.cards_board)
+            {
+                if (card.CardData?.team?.id?.ToLower() != "fire") continue;
+                if (card.damage <= 0) continue;
+
+                Card c = card;
+                resolve_queue.SetDelay(1f);
+                resolve_queue.AddCallback(() =>
+                {
+                    if (c.damage <= 0) return;
+                    c.damage = Mathf.Max(0, c.damage - 1);
+                    onCardHealed?.Invoke(c, 1);
+                    Debug.Log($"🌋 [Volcán Destructor] {c.card_id} recupera 1 HP (turno {game_data.turn_count})");
+                    RefreshData();
+                });
+            }
+        }
+
+        // ── ev_8: MAREMOTO DESOLADOR ───────────────────────────────────────────────
+        private void TriggerScenario_Maremoto(AbilityTrigger trigger)
+        {
+            if (trigger != AbilityTrigger.StartOfTurn) return;
+
+            Player active = game_data.GetActivePlayer();
+            if (active == null) return;
+
+            foreach (Card card in active.cards_board)
+            {
+                if (card.CardData?.team?.id?.ToLower() != "water") continue;
+                if (card.damage <= 0) continue;
+
+                Card c = card;
+                resolve_queue.SetDelay(1f);
+                resolve_queue.AddCallback(() =>
+                {
+                    if (c.damage <= 0) return;
+                    c.damage = Mathf.Max(0, c.damage - 1);
+                    onCardHealed?.Invoke(c, 1);
+                    Debug.Log($"🌊 [Maremoto Desolador] {c.card_id} recupera 1 HP (turno {game_data.turn_count})");
+                    RefreshData();
+                });
+            }
+        }
+
+        // ── ev_9: JUNGLA FRONDOSA ──────────────────────────────────────────────────
+        private void TriggerScenario_Jungla(AbilityTrigger trigger)
+        {
+            if (trigger != AbilityTrigger.StartOfTurn) return;
+
+            Player active = game_data.GetActivePlayer();
+            if (active == null) return;
+
+            foreach (Card card in active.cards_board)
+            {
+                if (card.CardData?.team?.id?.ToLower() != "plant") continue;
+                if (card.damage <= 0) continue;
+
+                Card c = card;
+                resolve_queue.SetDelay(1f);
+                resolve_queue.AddCallback(() =>
+                {
+                    if (c.damage <= 0) return;
+                    c.damage = Mathf.Max(0, c.damage - 1);
+                    onCardHealed?.Invoke(c, 1);
+                    Debug.Log($"🌿 [Jungla Frondosa] {c.card_id} recupera 1 HP (turno {game_data.turn_count})");
+                    RefreshData();
+                });
             }
         }
 
@@ -300,6 +387,15 @@ namespace TcgEngine.Gameplay
             if (game_data.state == GameState.GameEnded)
                 return;
 
+            // Detección de empate por estancamiento
+            stale_turn_count++;
+            if (stale_turn_count >= STALE_TURN_LIMIT)
+            {
+                stale_turn_count = 0;
+                EndGame(-1);
+                return;
+            }
+
             // Reduce status durations at turn START so timed effects (e.g. Paralysed from EMBESTIR)
             // expire exactly when the next player's turn begins — after all attack animations finish —
             // rather than instantly when EndTurn is called mid-animation.
@@ -346,7 +442,14 @@ namespace TcgEngine.Gameplay
 
                 if (card.HasStatus(StatusType.Poisoned))
                 {
+                    bool was_on_board = game_data.IsOnBoard(card);
                     DamageCard(card, card.GetStatusValue(StatusType.Poisoned));
+                    if (was_on_board && !game_data.IsOnBoard(card))
+                    {
+                        Player poison_killer = game_data.GetOpponentPlayer(player.player_id);
+                        if (poison_killer != null && game_data.shared_event_pool.Count > 0)
+                            resolve_queue.AddCallback(() => DrawEventCard(poison_killer));
+                    }
                 }
             }
 
@@ -369,10 +472,12 @@ namespace TcgEngine.Gameplay
             TriggerPlayerSecrets(player, AbilityTrigger.StartOfTurn);
             TriggerScenarioAbility(AbilityTrigger.StartOfTurn);  // Efectos de escenario cada turno
 
+            // No abrir Main de forma sincrona: si queda un delay de resolve_queue pendiente
+            // (p.ej. el de TriggerScenario_Volcan/Maremoto/Jungla o RollRandomValue), abrir Main
+            // ya mismo dejaria fase=Main con IsResolving()==true, y el servidor rechazaria en
+            // silencio cualquier accion del jugador (ReceivePlayCard, etc.) hasta que el delay drene.
             resolve_queue.AddCallback(StartMainPhase);
             resolve_queue.ResolveAll(0.2f);
-
-            StartMainPhase();
         }
 
         public virtual void StartNextTurn()
@@ -447,9 +552,8 @@ namespace TcgEngine.Gameplay
                 }
             }
 
-            // ¿El jugador humano tiene cartas de evento disponibles?
-            // La IA no sabe jugar cartas de evento todavía, así que se excluye.
-            if (!player.is_ai && player.cards_event_hand.Count > 0)
+            // ¿El jugador tiene cartas de evento disponibles?
+            if (player.cards_event_hand.Count > 0)
                 return true;
 
             return false;
@@ -670,6 +774,18 @@ namespace TcgEngine.Gameplay
                 {
                     player.cards_secret.Add(card);
                 }
+                else if (icard.IsEvent())
+                {
+                    player.cards_event_discard.Add(card);
+                    card.slot = slot;
+                    if (icard.id == "ev_11")
+                        resolve_queue.AddCallback(() => StealEventCard(player));
+                    else if (icard.abilities.Length == 0)
+                    {
+                        game_data.active_scenario_id = icard.id;
+                        Debug.LogWarning($"[PlayCard] Escenario activado: {icard.id} (uid={card.uid}).");
+                    }
+                }
                 else
                 {
                     player.cards_discard.Add(card);
@@ -692,7 +808,16 @@ namespace TcgEngine.Gameplay
                 RefreshData();
 
                 onCardPlayed?.Invoke(card, slot);
-                resolve_queue.ResolveAll(0.3f);
+
+                // Las cartas de evento se juegan varias seguidas antes de atacar (arrastrar y soltar
+                // rápido). El delay de 0.3s de las cartas normales (para dar tiempo a la animación de
+                // colocación) deja IsResolving()==true justo despues, y el servidor rechaza en silencio
+                // cualquier PlayCard que llegue en esa ventana: la 2a carta de evento "rebota" a la mano
+                // sin motivo aparente. Sin delay aqui, ya que un evento no tiene animacion de colocacion.
+                if (icard.IsEvent())
+                    resolve_queue.ResolveAll();
+                else
+                    resolve_queue.ResolveAll(0.3f);
             }
         }
 
@@ -708,10 +833,13 @@ namespace TcgEngine.Gameplay
                 //card.RemoveStatus(StatusEffect.Stealth);
                 //player.AddHistory(GameAction.Move, card);
 
-                //Also move the equipment
-                Card equip = game_data.GetEquipCard(card.equipped_uid);
-                if (equip != null)
-                    equip.slot = slot;
+                //Also move all equipped items
+                foreach (string equip_uid in card.equipped_uids)
+                {
+                    Card equip = game_data.GetEquipCard(equip_uid);
+                    if (equip != null)
+                        equip.slot = slot;
+                }
 
                 UpdateOngoing();
                 RefreshData();
@@ -1064,27 +1192,35 @@ namespace TcgEngine.Gameplay
             {
                 if (!card.CardData.IsEquipment() && equipment.CardData.IsEquipment())
                 {
-                    UnequipAll(card); //Unequip previous cards, only 1 equip at a time
-
-                    Player player = game_data.GetPlayer(card.player_id);
-                    player.RemoveCardFromAllGroups(equipment);
-                    player.cards_equip.Add(equipment);
-                    card.equipped_uid = equipment.uid;
-                    equipment.slot = card.slot;
+                    if (card.equipped_uids.Count < Card.MaxEquipCount)
+                    {
+                        Player player = game_data.GetPlayer(card.player_id);
+                        player.RemoveCardFromAllGroups(equipment);
+                        player.cards_equip.Add(equipment);
+                        card.equipped_uids.Add(equipment.uid);
+                        equipment.slot = card.slot;
+                    }
+                    else
+                    {
+                        //Ya tiene el máximo de items equipados: descartar el equipo recién creado
+                        //en vez de dejarlo huérfano en la mano.
+                        DiscardCard(equipment);
+                    }
                 }
             }
         }
 
         public virtual void UnequipAll(Card card)
         {
-            if (card != null && card.equipped_uid != null)
+            if (card != null && card.equipped_uids.Count > 0)
             {
                 Player player = game_data.GetPlayer(card.player_id);
-                Card equip = player.GetEquipCard(card.equipped_uid);
-                if (equip != null)
+                List<string> equip_uids = new List<string>(card.equipped_uids);
+                foreach (string equip_uid in equip_uids)
                 {
-                    card.equipped_uid = null;
-                    DiscardCard(equip);
+                    Card equip = player.GetEquipCard(equip_uid);
+                    if (equip != null)
+                        DiscardCard(equip); //DiscardCard() removes the uid from card.equipped_uids
                 }
             }
         }
@@ -1142,7 +1278,7 @@ namespace TcgEngine.Gameplay
         }
 
         //Damage a card with attacker/caster
-        public virtual void DamageCard(Card attacker, Card target, int value, bool spell_damage = false)
+        public virtual void DamageCard(Card attacker, Card target, int value, bool spell_damage = false, bool bypass_shell = false)
         {
             if (attacker == null || target == null)
                 return;
@@ -1155,7 +1291,7 @@ namespace TcgEngine.Gameplay
 
             //Shell
             bool doublelife = target.HasStatus(StatusType.Shell);
-            if (doublelife && value > 0)
+            if (doublelife && value > 0 && !bypass_shell)
             {
                 target.RemoveStatus(StatusType.Shell);
                 return;
@@ -1188,7 +1324,7 @@ namespace TcgEngine.Gameplay
         //A card that kills another card
         public virtual void KillCard(Card attacker, Card target)
         {
-            if (attacker == null || target == null)
+            if (target == null)
                 return;
 
             if (!game_data.IsOnBoard(target) && !game_data.IsEquipped(target))
@@ -1197,37 +1333,82 @@ namespace TcgEngine.Gameplay
             if (target.HasStatus(StatusType.Invincibility))
                 return; //Cant be killed
 
-            Player pattacker = game_data.GetPlayer(attacker.player_id);
-            if (attacker.player_id != target.player_id)
+            // kill_count solo si un atacante rival lo mata directamente
+            if (attacker != null && attacker.player_id != target.player_id)
             {
+                Player pattacker = game_data.GetPlayer(attacker.player_id);
                 pattacker.kill_count++;
+            }
 
-                // WildTactics: al derrotar una criatura rival, el atacante roba
-                // 1 carta de evento de su propio mazo de eventos.
-                if (pattacker.cards_event_deck.Count > 0)
-                    resolve_queue.AddCallback(() => DrawEventCard(pattacker));
+            stale_turn_count = 0; // hay progreso, resetear contador de empate
+
+            // WildTactics: al morir cualquier criatura, el oponente de su dueño
+            // recibe 1 carta de evento (cubre combate directo y muertes por habilidad).
+            if (game_data.shared_event_pool.Count > 0)
+            {
+                Player opponent = game_data.GetOpponentPlayer(target.player_id);
+                resolve_queue.AddCallback(() => DrawEventCard(opponent));
             }
 
             DiscardCard(target);
 
-            TriggerCardAbilityType(AbilityTrigger.OnKill, attacker, target);
+            if (attacker != null)
+                TriggerCardAbilityType(AbilityTrigger.OnKill, attacker, target);
         }
 
         /// <summary>
-        /// Mueve la carta del tope del mazo de eventos del jugador a su mano de eventos.
+        /// Roba la carta del tope del pool compartido y la añade a la mano de eventos del jugador.
+        /// El Card se crea aquí para asignarle correctamente el player_id del que roba.
         /// </summary>
         protected virtual void DrawEventCard(Player player)
         {
-            if (player == null || player.cards_event_deck.Count == 0)
+            if (player == null || game_data.shared_event_pool.Count == 0)
                 return;
 
-            Card ecard = player.cards_event_deck[0];
-            player.cards_event_deck.RemoveAt(0);
+            if (player.events_drawn >= Game.shared_events_max)
+                return;
+
+            string card_id = game_data.shared_event_pool[0];
+            game_data.shared_event_pool.RemoveAt(0);
+            game_data.shared_events_drawn++;
+            player.events_drawn++;
+
+            CardData data = CardData.Get(card_id);
+            if (data == null)
+            {
+                Debug.LogWarning($"[DrawEventCard] CardData no encontrada para id: {card_id}");
+                return;
+            }
+
+            Card ecard = Card.Create(data, VariantData.GetDefault(), player);
             player.cards_event_hand.Add(ecard);
 
-            Debug.Log($"🎴 Jugador {player.player_id} roba carta de evento: {ecard.card_id}  " +
-                      $"(quedan {player.cards_event_deck.Count} en mazo)");
+            Debug.Log($"🎴 Jugador {player.player_id} roba carta de evento: {card_id}  " +
+                      $"({game_data.shared_events_drawn}/{Game.shared_events_max} robadas)");
 
+            RefreshData();
+        }
+
+        /// <summary>
+        /// ev_11 Espionaje militar: roba una carta de evento aleatoria de la mano del rival.
+        /// </summary>
+        protected virtual void StealEventCard(Player stealer)
+        {
+            Player victim = game_data.GetOpponentPlayer(stealer.player_id);
+            if (victim == null || victim.cards_event_hand.Count == 0)
+            {
+                Debug.Log("[ev_11] El rival no tiene cartas de evento para robar.");
+                return;
+            }
+
+            int index = UnityEngine.Random.Range(0, victim.cards_event_hand.Count);
+            Card stolen = victim.cards_event_hand[index];
+            victim.cards_event_hand.RemoveAt(index);
+            stolen.player_id = stealer.player_id;
+            stealer.cards_event_hand.Add(stolen);
+            stealer.cards_all[stolen.uid] = stolen; //Registrar en el diccionario del nuevo dueño: sin esto, Player.GetCard(uid) del ladrón nunca la encuentra y el servidor rechaza en silencio cualquier intento de jugarla (aunque se vea bien en la mano de eventos).
+
+            Debug.Log($"[ev_11] Jugador {stealer.player_id} roba '{stolen.card_id}' del jugador {victim.player_id}.");
             RefreshData();
         }
 
@@ -1256,7 +1437,7 @@ namespace TcgEngine.Gameplay
             //Remove from bearer
             Card bearer = player.GetBearerCard(card);
             if (bearer != null)
-                bearer.equipped_uid = null;
+                bearer.equipped_uids.Remove(card.uid);
 
             if (was_on_board)
             {
@@ -1272,7 +1453,15 @@ namespace TcgEngine.Gameplay
                 if (is_golpear_first_hit)
                     pending_card_draws.Add((player.player_id, freed_slot));
                 else
+                {
+                    // Pausa de 1s entre la muerte de la criatura y la aparición de su reemplazo
+                    // (para ambos jugadores), para dar tiempo a ver la animación de muerte antes
+                    // de que aparezca la nueva carta. Puramente un delay de tiempo, sin cardback
+                    // ni animación de volteo: la carta de reemplazo sigue entrando boca-arriba
+                    // de inmediato en cuanto termina la espera.
+                    resolve_queue.SetDelay(1f);
                     resolve_queue.AddCallback(() => DrawCardToBoard(player, freed_slot));
+                }
             }
 
             cards_to_clear.Add(card); //Will be Clear() in the next UpdateOngoing, so that simultaneous damage effects work
@@ -1343,9 +1532,12 @@ namespace TcgEngine.Gameplay
                 }
             }
 
-            Card equipped = game_data.GetEquipCard(caster.equipped_uid);
-            if (equipped != null)
-                TriggerCardAbilityType(type, equipped, triggerer);
+            foreach (string equip_uid in caster.equipped_uids)
+            {
+                Card equipped = game_data.GetEquipCard(equip_uid);
+                if (equipped != null)
+                    TriggerCardAbilityType(type, equipped, triggerer);
+            }
         }
 
         public virtual void TriggerOtherCardsAbilityType(AbilityTrigger type, Card triggerer)
@@ -1741,13 +1933,16 @@ namespace TcgEngine.Gameplay
                                 ability.DoOngoingEffects(this, card, target);
                             }
                         }
-                        else if (card.equipped_uid != null)
+                        else if (card.equipped_uids.Count > 0)
                         {
-                            //Get equipped card
-                            Card target = game_data.GetCard(card.equipped_uid);
-                            if (target != null && ability.AreTargetConditionsMet(game_data, card, target))
+                            //Get equipped cards
+                            foreach (string equip_uid in card.equipped_uids)
                             {
-                                ability.DoOngoingEffects(this, card, target);
+                                Card target = game_data.GetCard(equip_uid);
+                                if (target != null && ability.AreTargetConditionsMet(game_data, card, target))
+                                {
+                                    ability.DoOngoingEffects(this, card, target);
+                                }
                             }
                         }
                     }

@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 24
   title: Felix
-  art_full: {fileID: -6256299440580749055, guid: a2802c10057ea754496a8e104f10ddb9,
-    type: 3}
-  art_board: {fileID: -6763651441221861117, guid: 47ef25467d65b0c4eac335caaf7f3f4e,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 8ebe04cac0b592045b2b64271f8a8e8b, type: 2}
   default_frame: {fileID: 11400000, guid: d8ed78f5711d62a419bbe40fb85edf52, type: 2}

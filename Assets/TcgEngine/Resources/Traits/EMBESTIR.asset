@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: embestir
   title: EMBESTIR
-  icon: {fileID: 0}
+  icon: {fileID: 7220207263691212690, guid: 77bc758a838f9a1428d236c31f071b60, type: 3}

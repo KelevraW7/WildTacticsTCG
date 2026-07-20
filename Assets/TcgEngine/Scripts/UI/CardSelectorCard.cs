@@ -45,6 +45,27 @@ namespace TcgEngine.UI
             card_ui.SetCard(icard, card.VariantData);
         }
 
+        public void SetHidden(Sprite back_sprite)
+        {
+            this.card = null;
+
+            // Ocultar todo el CardUI de golpe para no dejar overlays residuales
+            if (card_ui != null)
+                card_ui.gameObject.SetActive(false);
+
+            // Imagen limpia del reverso, estirada al tamaño del slot
+            GameObject back_go = new GameObject("CardBack", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            back_go.transform.SetParent(transform, false);
+            RectTransform rt = back_go.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            UnityEngine.UI.Image img = back_go.GetComponent<UnityEngine.UI.Image>();
+            img.sprite         = back_sprite;
+            img.preserveAspect = true;
+            img.color          = Color.white;
+        }
+
         public void SetIndex(int index)
         {
             this.index = index;

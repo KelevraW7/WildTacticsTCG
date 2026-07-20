@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 13
   title: Caleb
-  art_full: {fileID: -6078392490056069737, guid: 2ca09ef800c2fca4ca5d236101813ea3,
-    type: 3}
-  art_board: {fileID: -3947162674785664321, guid: d2cd4cc2995c9b446b9de3768723edda,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: b513e5664dae4e1439cfb52583d64016, type: 2}
   default_frame: {fileID: 11400000, guid: d8ed78f5711d62a419bbe40fb85edf52, type: 2}

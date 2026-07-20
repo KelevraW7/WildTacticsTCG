@@ -157,13 +157,14 @@ namespace TcgEngine.Client
 
         //--------------------
 
-        public virtual void ConnectToAPI()
+        public virtual async void ConnectToAPI()
         {
             //Should already be logged in from the menu
             //If not connected, start in test mode (this means game scene was launched directly from Unity)
             if (!Authenticator.Get().IsSignedIn())
             {
                 Authenticator.Get().LoginTest("Player");
+                await Authenticator.Get().LoadUserData(); //LoginTest only sets the identity, UserData still needs to be loaded/created or it stays null all game (breaks solo rewards on Draw/Loss end-of-turn path)
 
                 // if (!player_settings.HasDeck())
                 // {
@@ -557,6 +558,7 @@ namespace TcgEngine.Client
             AbilityData ability = AbilityData.Get(msg.ability_id);
             Card caster = game_data.GetCard(msg.caster_uid);
             Card target = game_data.GetCard(msg.target_uid);
+
             onAbilityTargetCard?.Invoke(ability, caster, target);
         }
 

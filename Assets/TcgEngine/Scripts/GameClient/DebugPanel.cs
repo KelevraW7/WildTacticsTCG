@@ -12,7 +12,7 @@ namespace TcgEngine
     public class DebugPanel : MonoBehaviour
     {
         private bool   visible      = false;
-        private Rect   window_rect  = new Rect(20, 20, 260, 590);
+        private Rect   window_rect  = new Rect(20, 20, 260, 1020);
         private string debug_card_id = "";
 
         void Update()
@@ -37,9 +37,11 @@ namespace TcgEngine
             var udata = Authenticator.Get()?.UserData;
             string user  = Authenticator.Get()?.Username ?? "—";
             string coins = udata != null ? udata.coins.ToString() : "—";
+            string xp    = udata != null ? $"{udata.xp} XP (Nv.{udata.GetLevel()})" : "—";
 
             GUILayout.Label($"Usuario:  {user}");
             GUILayout.Label($"Wildcoins: {coins} WC");
+            GUILayout.Label($"XP: {xp}");
             GUILayout.Space(10);
 
             // ── Wildcoins ─────────────────────────────────────────────────────
@@ -56,6 +58,23 @@ namespace TcgEngine
 
             if (GUILayout.Button("+10.000 wildcoins"))
                 AddCoins(10000);
+
+            GUILayout.Space(10);
+
+            // ── XP ────────────────────────────────────────────────────────────
+            GUILayout.Label("── Experiencia ────────────────");
+
+            if (GUILayout.Button("Reset XP → 0"))
+                SetXP(0);
+
+            if (GUILayout.Button("+100 XP"))
+                AddXP(100);
+
+            if (GUILayout.Button("+500 XP"))
+                AddXP(500);
+
+            if (GUILayout.Button("+1.000 XP"))
+                AddXP(1000);
 
             GUILayout.Space(10);
 
@@ -89,6 +108,34 @@ namespace TcgEngine
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("+1 copia"))  AddOneCard();
             if (GUILayout.Button("-1 copia"))  RemoveOneCard();
+            GUILayout.EndHorizontal();
+
+            GUILayout.Space(10);
+
+            // ── Maestría ──────────────────────────────────────────────────────
+            GUILayout.Label("── XP Maestría (carta ID arriba) ──");
+
+            if (udata != null && !string.IsNullOrEmpty(debug_card_id))
+            {
+                float mxp  = udata.GetMasteryXp(debug_card_id);
+                int   mlvl = udata.GetMasteryLevel(debug_card_id);
+                GUILayout.Label($"Maestría: Nv.{mlvl} / {mxp:F0} XP");
+            }
+            else
+            {
+                GUILayout.Label("Maestría: — (introduce ID)");
+            }
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("+10 XP"))  AddMasteryXp(10f);
+            if (GUILayout.Button("+25 XP"))  AddMasteryXp(25f);
+            if (GUILayout.Button("+50 XP"))  AddMasteryXp(50f);
+            GUILayout.EndHorizontal();
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("+1 nivel")) AddMasteryXp(100f);
+            if (GUILayout.Button("+5 niveles")) AddMasteryXp(500f);
+            if (GUILayout.Button("Reset"))   ResetMastery();
             GUILayout.EndHorizontal();
 
             GUILayout.Space(10);
@@ -128,6 +175,24 @@ namespace TcgEngine
             Debug.Log($"[Debug] +{amount} coins → total {udata.coins}");
         }
 
+        private async void SetXP(int amount)
+        {
+            var udata = Authenticator.Get()?.UserData;
+            if (udata == null) { Debug.LogWarning("[Debug] No hay UserData cargado."); return; }
+            udata.xp = amount;
+            await Authenticator.Get().SaveUserData();
+            Debug.Log($"[Debug] XP → {amount}");
+        }
+
+        private async void AddXP(int amount)
+        {
+            var udata = Authenticator.Get()?.UserData;
+            if (udata == null) { Debug.LogWarning("[Debug] No hay UserData cargado."); return; }
+            udata.xp = Mathf.Max(0, udata.xp + amount);
+            await Authenticator.Get().SaveUserData();
+            Debug.Log($"[Debug] +{amount} XP → total {udata.xp} (Nv.{udata.GetLevel()})");
+        }
+
         private async void UnlockAll()
         {
             var udata = Authenticator.Get()?.UserData;
@@ -160,6 +225,30 @@ namespace TcgEngine
             await Authenticator.Get().SaveUserData();
             int qty = udata.GetCardQuantity(debug_card_id, variant, true);
             Debug.Log($"[Debug] -1 copia carta '{debug_card_id}' → cantidad: {qty}");
+        }
+
+        private async void AddMasteryXp(float amount)
+        {
+            var udata = Authenticator.Get()?.UserData;
+            if (udata == null || string.IsNullOrEmpty(debug_card_id))
+            { Debug.LogWarning("[Debug] ID vacío o UserData no cargado."); return; }
+
+            udata.AddMasteryXp(debug_card_id, amount);
+            await Authenticator.Get().SaveUserData();
+            Debug.Log($"[Debug] +{amount} XP maestría '{debug_card_id}' → Nv.{udata.GetMasteryLevel(debug_card_id)} / {udata.GetMasteryXp(debug_card_id):F0} XP");
+        }
+
+        private async void ResetMastery()
+        {
+            var udata = Authenticator.Get()?.UserData;
+            if (udata == null || string.IsNullOrEmpty(debug_card_id))
+            { Debug.LogWarning("[Debug] ID vacío o UserData no cargado."); return; }
+
+            // AddMasteryXp con valor negativo suficiente para llegar a 0
+            float current = udata.GetMasteryXp(debug_card_id);
+            if (current > 0f) udata.AddMasteryXp(debug_card_id, -current);
+            await Authenticator.Get().SaveUserData();
+            Debug.Log($"[Debug] Reset maestría '{debug_card_id}' → 0 XP");
         }
 
         private void ResetAccount()

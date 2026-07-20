@@ -49,6 +49,14 @@ namespace TcgEngine
         // Vacío = ningún escenario activo. Solo puede haber uno a la vez.
         public string active_scenario_id = "";
 
+        // Pool de eventos compartido entre ambos jugadores.
+        // Almacena card_ids; DrawEventCard crea el Card para el jugador que roba.
+        public List<string> shared_event_pool = new List<string>();
+
+        // Cartas de evento robadas en total del pool (ambos jugadores). Máximo: 7 por partida.
+        public int shared_events_drawn = 0;
+        public const int shared_events_max = 7;
+
         //Other reference arrays
         public HashSet<string> ability_played = new HashSet<string>();
         public HashSet<string> cards_attacked = new HashSet<string>();
@@ -121,9 +129,19 @@ namespace TcgEngine
             if (card.CardData != null && card.CardData.IsEvent())
             {
                 if (!player.HasCard(player.cards_event_hand, card))
+                {
+                    Debug.LogWarning($"[CanPlayCard] Evento {card.card_id} (uid={card.uid}) rechazado: no está en cards_event_hand del jugador {card.player_id} (count={player.cards_event_hand.Count}).");
                     return false; // No está en la mano de eventos
+                }
                 if (has_attacked_this_turn)
+                {
+                    Debug.LogWarning($"[CanPlayCard] Evento {card.card_id} (uid={card.uid}) rechazado: has_attacked_this_turn=true.");
                     return false; // Solo antes de atacar
+                }
+                // Eventos que se sueltan directamente sobre una carta (p.ej. equipar) deben
+                // soltarse sobre un objetivo válido, igual que un hechizo o equipamiento normal.
+                if (card.CardData.HasAbility(AbilityTrigger.OnPlay, AbilityTarget.PlayTarget))
+                    return IsPlayTargetValid(card, slot);
                 return true;
             }
             // ─────────────────────────────────────────────────────────────────────────
@@ -601,6 +619,12 @@ namespace TcgEngine
 
             dest.golpear_pending_uid = source.golpear_pending_uid;
             dest.golpear_first_target_uid = source.golpear_first_target_uid;
+
+            dest.active_scenario_id = source.active_scenario_id;
+
+            dest.shared_event_pool.Clear();
+            dest.shared_event_pool.AddRange(source.shared_event_pool);
+            dest.shared_events_drawn = source.shared_events_drawn;
         }
 
         public static void CloneHash(HashSet<string> source, HashSet<string> dest)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 namespace TcgEngine.UI
 {
@@ -54,6 +55,8 @@ namespace TcgEngine.UI
             Activate();
             onClick?.Invoke();
             onClickAny?.Invoke(this);
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(null);
         }
 
         public void Activate()

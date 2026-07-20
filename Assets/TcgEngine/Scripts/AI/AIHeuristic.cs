@@ -50,6 +50,10 @@ namespace TcgEngine.AI
         //Should return a value between -10000 and 10000 (unless its a win)
         public int CalculateHeuristic(Game data, NodeState node, Player aiplayer, Player oplayer)
         {
+            // FÁCIL: movimientos completamente aleatorios
+            if (ai_level <= 0)
+                return random_gen.Next(-500, 500);
+
             int score = 0;
 
             //Victories
@@ -131,6 +135,11 @@ namespace TcgEngine.AI
         //Make sure to return a positive value
 public int CalculateActionScore(Game data, AIAction order)
 {
+    // FÁCIL: acción aleatoria — el heurístico ya es aleatorio, pero esto asegura
+    // que el filtrado de acciones también sea azaroso y no corte por score real
+    if (ai_level <= 0)
+        return random_gen.Next(1, 500);
+
     if (order.type == GameAction.EndTurn)
         return 0; //Other orders are better
 
@@ -146,12 +155,40 @@ public int CalculateActionScore(Game data, AIAction order)
     {
         Card card = data.GetCard(order.card_uid);
         Card target = data.GetCard(order.target_uid);
-        int ascore = card.GetAttack() >= target.GetHP() ? 300 : 100; //Are you killing the card?
-        int oscore = target.GetAttack() >= card.GetHP() ? -200 : 0;  //Are you getting killed?
-        int tscore = HasTypeAdvantage(card, target)   ?  150          //Ventaja de tipo: atacar favorito
-                   : HasTypeAdvantage(target, card)   ? -100          //Desventaja: evitar si es posible
+
+        bool hasGolpear   = card.abilities.Contains("wild_golpear");
+        bool hasDestrozar = card.abilities.Contains("wild_destrozar");
+
+        // Ataque efectivo real: DESTROZAR +1 siempre, ventaja de tipo +1 contra ese objetivo
+        int typeBonus       = HasTypeAdvantage(card, target) ? 1 : 0;
+        int effectiveAttack = card.GetAttack() + (hasDestrozar ? 1 : 0) + typeBonus;
+
+        int ascore = effectiveAttack >= target.GetHP() ? 300 : 100; // ¿Mata al objetivo?
+        int oscore = target.GetAttack() >= card.GetHP() ? -200 : 0; // ¿Nos matan?
+        int tscore = HasTypeAdvantage(card, target)   ?  150         // Ventaja de tipo
+                   : HasTypeAdvantage(target, card)   ? -100         // Desventaja de tipo
                    : 0;
-        return ascore + oscore + tscore + target.GetAttack() * 5;
+
+        // GOLPEAR/DESTROZAR: bonuses de prioridad solo en CASUAL y EXPERTO
+        int golpearBonus   = 0;
+        int destrozarBonus = 0;
+        if (ai_level > 0)
+        {
+            // GOLPEAR: bonus alto si hay un segundo objetivo disponible para el doble ataque
+            if (hasGolpear && string.IsNullOrEmpty(data.golpear_pending_uid))
+            {
+                Player opp = data.GetOpponentPlayer(card.player_id);
+                int otherTargets = opp != null
+                    ? opp.cards_board.FindAll(c => c.uid != target.uid).Count
+                    : 0;
+                golpearBonus = otherTargets > 0 ? 130 : 30;
+            }
+
+            // DESTROZAR: bonus por daño extra garantizado independientemente del tipo
+            destrozarBonus = hasDestrozar ? 70 : 0;
+        }
+
+        return ascore + oscore + tscore + target.GetAttack() * 5 + golpearBonus + destrozarBonus;
     }
 
     if (order.type == GameAction.PlayCard)

@@ -114,9 +114,9 @@ namespace TcgEngine.Client
             yield return new WaitForSeconds(1f);
 
             if (win)
-                PlayerUI.Get(true).Kill();
+                PlayerUI.Get(true)?.Kill();
             if (!win && !tied)
-                PlayerUI.Get(false).Kill();
+                PlayerUI.Get(false)?.Kill();
 
             if (win && AssetData.Get().win_fx != null)
                 Instantiate(AssetData.Get().win_fx, Vector3.zero, Quaternion.identity);

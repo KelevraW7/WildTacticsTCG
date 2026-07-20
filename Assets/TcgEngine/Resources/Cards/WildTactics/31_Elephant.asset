@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 31
   title: Ezekiel
-  art_full: {fileID: 8589291045797268807, guid: cb4bc15a47a31a14ea1e83c207059289,
-    type: 3}
-  art_board: {fileID: -368867324026653080, guid: 9d9ad294a78d0604095b557706ddc5f7,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: f3f0455f4b5c7c74eac0c65beb38e4df, type: 2}
   default_frame: {fileID: 11400000, guid: d8ed78f5711d62a419bbe40fb85edf52, type: 2}

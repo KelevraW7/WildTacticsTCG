@@ -14,10 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 43
   title: Roxane
-  art_full: {fileID: -6834968588276354451, guid: 046dc4d11fcf3c447b7e3e7e5419af5f,
-    type: 3}
-  art_board: {fileID: -2570087779471701410, guid: 2597c6bf44853e0478cd9441a6256c6f,
-    type: 3}
+  art_full: {fileID: 0}
+  art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 5399fe294cf492e4baff933b84c287e8, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}

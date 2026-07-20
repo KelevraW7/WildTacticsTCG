@@ -12,6 +12,7 @@ namespace TcgEngine.UI
 
     public class StatusLine : MonoBehaviour
     {
+        public Image icon;
         public Text title;
         public Text desc;
 
@@ -33,6 +34,11 @@ namespace TcgEngine.UI
             {
                 title.text = ability.GetTitle();
                 desc.text = ability.GetDesc(icard);
+                if (icon != null)
+                {
+                    icon.sprite = ability.icon;
+                    icon.enabled = ability.icon != null;
+                }
                 gameObject.SetActive(true);
                 timer = 0f;
             }

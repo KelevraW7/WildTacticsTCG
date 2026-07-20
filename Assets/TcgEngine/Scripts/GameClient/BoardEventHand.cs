@@ -70,11 +70,15 @@ namespace TcgEngine.Client
             for (int i = displayed_cards.Count - 1; i >= 0; i--)
             {
                 EventHandCard ec = displayed_cards[i];
-                if (ec == null || player.GetEventHandCard(ec.CardUID) == null)
+                if (ec == null)
                 {
                     displayed_cards.RemoveAt(i);
-                    if (ec != null)
-                        Destroy(ec.gameObject);
+                    continue;
+                }
+                if (!ec.IsVanishing && player.GetEventHandCard(ec.CardUID) == null)
+                {
+                    displayed_cards.RemoveAt(i);
+                    ec.PlayVanish(() => { if (ec != null) Destroy(ec.gameObject); });
                 }
             }
 
@@ -93,9 +97,9 @@ namespace TcgEngine.Client
             if (empty_label != null)
                 empty_label.SetActive(event_hand.Count == 0 && !is_opponent);
 
-            // ── Contador de mazo de eventos ───────────────────────────────────────────
+            // ── Contador de pool compartido de eventos ────────────────────────────────
             if (event_count_text != null)
-                event_count_text.text = player.cards_event_deck.Count.ToString();
+                event_count_text.text = player.events_drawn + "/" + Game.shared_events_max;
         }
 
         private void SpawnCard(Card card)
@@ -109,6 +113,7 @@ namespace TcgEngine.Client
                 ec = go.AddComponent<EventHandCard>();
 
             ec.Init(card.uid, is_opponent);
+            ec.PlaySpawn();
             displayed_cards.Add(ec);
         }
 

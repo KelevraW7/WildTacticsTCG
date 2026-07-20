@@ -1,0 +1,11 @@
+{
+  "userIgnoreFilters": [
+    "Library/",
+    "Assets/",
+    "Logs/",
+    "Packages/",
+    "ProjectSettings/",
+    "Temp/",
+    "UserSettings/"
+  ]
+}

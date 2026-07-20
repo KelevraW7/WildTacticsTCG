@@ -34,6 +34,8 @@ namespace TcgEngine.UI
         public GameObject turn_indicator_yours;  // TurnA — punto azul "TU TURNO"
         public GameObject turn_indicator_rival;  // TurnB — punto rojo "SU TURNO"
         public Image timer_circle;               // Image Filled Radial360 para el contador circular
+        public GameObject pass_turn_button;      // Botón "Pasar turno": visible solo en tu turno, fase principal
+        private FadePulseButton pass_turn_fx;    // Fade in/out + parpadeo, obtenido de pass_turn_button
 
         [Header("Tutorial")]
         [Tooltip("Panel modal con el diagrama de ventajas de tipo.")]
@@ -91,7 +93,7 @@ namespace TcgEngine.UI
             selector_timer += Time.deltaTime;
 
             //Timer
-            turn_count.text = "Turn " + data.turn_count.ToString();
+            turn_count.text = data.turn_count.ToString();
             turn_timer.enabled = data.turn_timer > 0f;
             turn_timer.text = Mathf.RoundToInt(data.turn_timer).ToString();
             turn_timer.enabled = data.turn_timer < 999f;
@@ -143,6 +145,21 @@ namespace TcgEngine.UI
                 SelectorPanel.HideAll();
             }
 
+            //Botón "Pasar turno": solo durante tu turno y fase principal, y nunca
+            //a mitad de un GOLPEAR (segundo objetivo pendiente), igual que valida el servidor.
+            if (pass_turn_button != null)
+            {
+                if (pass_turn_fx == null)
+                    pass_turn_fx = pass_turn_button.GetComponent<FadePulseButton>();
+
+                bool can_pass = data.state == GameState.Play && yourturn
+                    && data.phase == GamePhase.Main && string.IsNullOrEmpty(data.golpear_pending_uid);
+
+                if (pass_turn_fx != null)
+                    pass_turn_fx.SetVisible(can_pass);
+                else
+                    pass_turn_button.SetActive(can_pass); //Sin FadePulseButton, comportamiento anterior (sin fade)
+            }
         }
 
         private void PulseFX()
@@ -183,6 +200,11 @@ namespace TcgEngine.UI
         public void OnClickBack()
         {
             menu_panel.Hide();
+        }
+
+        public void OnClickPassTurn()
+        {
+            GameClient.Get().EndTurn();
         }
 
         public void OnClickQuit()
@@ -279,7 +301,7 @@ namespace TcgEngine.UI
 
         public static bool IsUIOpened()
         {
-            return CardSelector.Get().IsVisible() || EndGamePanel.Get().IsVisible();
+            return (CardSelector.Get()?.IsVisible() ?? false) || (EndGamePanel.Get()?.IsVisible() ?? false);
         }
 
         public static bool IsOverUI()

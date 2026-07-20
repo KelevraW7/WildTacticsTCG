@@ -30,8 +30,8 @@ namespace TcgEngine.Client
     {
         [Header("Referencias del prefab")]
         public Image  board_image;       // art_board del escenario activo
-        public Text   title_label;       // Nombre del escenario
-        public Image  hover_highlight;   // Borde luminoso al hacer hover (puede ser null)
+        public Image  active_frame;      // Aro sin fondo, visible cuando hay escenario activo
+        public Image  hover_highlight;   // Aro brillante al hacer hover
         public GameObject empty_frame;   // Visible cuando no hay escenario activo
 
         [Header("Animación")]
@@ -78,21 +78,17 @@ namespace TcgEngine.Client
                     board_image.sprite = scenario.art_board;
             }
 
-            // ── Título ────────────────────────────────────────────────────────────
-            if (title_label != null)
-            {
-                title_label.enabled = has_scenario;
-                if (has_scenario)
-                    title_label.text = scenario.GetTitle();
-            }
-
             // ── Marco vacío (guía visual cuando no hay escenario aún) ─────────────
             if (empty_frame != null)
                 empty_frame.SetActive(!has_scenario);
 
-            // ── Highlight ─────────────────────────────────────────────────────────
+            // ── Aro activo (Circle) ───────────────────────────────────────────────
+            if (active_frame != null)
+                active_frame.gameObject.SetActive(has_scenario && !hovering);
+
+            // ── Highlight en hover (CircleHover) ──────────────────────────────────
             if (hover_highlight != null)
-                hover_highlight.enabled = hovering && has_scenario;
+                hover_highlight.gameObject.SetActive(hovering && has_scenario);
 
             // ── Scale hover ───────────────────────────────────────────────────────
             float target_s = (hovering && has_scenario) ? hover_scale : 1f;

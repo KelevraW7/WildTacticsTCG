@@ -22,6 +22,7 @@ namespace TcgEngine.UI
 
         public RectTransform[] side_rows;
         public StatusLine[] status_lines;
+        public EffectLine[] effect_lines;
 
         private float preview_timer = 0f;
         private Vector2[] start_pos;
@@ -42,6 +43,8 @@ namespace TcgEngine.UI
 
             foreach (StatusLine line in status_lines)
                 line.Hide();
+            foreach (EffectLine line in effect_lines)
+                line.Hide();
 
             PlayerControls controls = PlayerControls.Get();
             HandCard hcard = HandCard.GetFocus();
@@ -57,7 +60,9 @@ namespace TcgEngine.UI
             if (ecard_focused != null || scenario_focused != null) delay = hover_delay_hand;
             if (GameTool.IsMobile()) delay = hover_delay_mobile;
 
-            Card pcard = hcard != null ? hcard?.GetCard() : bcard?.GetFocusCard();
+            // Escenario tiene prioridad sobre bcard (bcard puede quedar "pegado" al último hover)
+            Card pcard = hcard != null ? hcard?.GetCard()
+                       : (scenario_focused == null ? bcard?.GetFocusCard() : null);
             if (pcard == null) pcard = histcard;
             if (pcard == null) pcard = secret_card;
             if (pcard == null && ecard_focused != null)
@@ -97,39 +102,31 @@ namespace TcgEngine.UI
                 card_ui.SetCard(icard, pcard.VariantData);
 
                 string desc_c = icard.GetDesc();
-                string desc_a = icard.GetAbilitiesDesc();
-                this.desc.text = !string.IsNullOrWhiteSpace(desc_c)
-                    ? desc_c + "\n\n" + desc_a
-                    : desc_a;
+                this.desc.text = desc_c ?? "";
 
-                //Abilities
+                //Abilities — todas (base y extra) con icono en StatusLine
                 int index = 0;
                 foreach (AbilityData ability in pcard.GetAbilities())
                 {
-                    if (index < status_lines.Length)
+                    if (index < status_lines.Length && !string.IsNullOrWhiteSpace(ability.desc))
                     {
-                        if (!pcard.CardData.HasAbility(ability) && !string.IsNullOrWhiteSpace(ability.desc))
-                        {
-                            status_lines[index].SetLine(pcard.CardData, ability);
-                            index++;
-                        }
+                        status_lines[index].SetLine(pcard.CardData, ability);
+                        index++;
                     }
                 }
 
-                //Status
-                foreach (CardStatus status in pcard.GetAllStatus())
+                // Active effects (escenario, equipamiento futuro...)
+                var effects = ActiveEffectHelper.GetActiveEffects(GameClient.Get().GetGameData(), pcard);
+                int ei = 0;
+                foreach (ActiveEffect eff in effects)
                 {
-                    if (index < status_lines.Length)
+                    if (ei < effect_lines.Length)
                     {
-                        StatusData istatus = StatusData.Get(status.type);
-                        if (istatus != null && !string.IsNullOrWhiteSpace(istatus.desc))
-                        {
-                            int ival = Mathf.Max(status.value, Mathf.CeilToInt(status.duration / 2f));
-                            status_lines[index].SetLine(istatus, ival);
-                            index++;
-                        }
+                        effect_lines[ei].SetLine(eff);
+                        ei++;
                     }
                 }
+
             }
 
         }

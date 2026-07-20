@@ -32,6 +32,9 @@ namespace TcgEngine.UI
 
         public TraitUI[] stats;
 
+        public MasteryIconUI    mastery_icon;
+        public MasteryTierIcon  mastery_tier_icon;
+
         public UnityAction<CardUI> onClick;
         public UnityAction<CardUI> onClickRight;
 
@@ -100,21 +103,52 @@ namespace TcgEngine.UI
 
             if (team_icon != null)
             {
-                team_icon.sprite = card.team.icon;
+                team_icon.sprite = card.team != null ? card.team.icon : null;
                 team_icon.enabled = team_icon.sprite != null;
             }
 
             if (rarity_icon != null)
             {
-                rarity_icon.sprite = card.rarity.icon;
+                rarity_icon.sprite = card.rarity != null ? card.rarity.icon : null;
                 rarity_icon.enabled = rarity_icon.sprite != null && card.type != CardType.Hero;
             }
 
             foreach (TraitUI stat in stats)
                 stat.SetCard(card);
 
+            if (card.IsCharacter())
+            {
+                int level = Authenticator.Get()?.UserData?.GetMasteryLevel(card.id) ?? 0;
+                if (mastery_icon != null) mastery_icon.SetMastery(level);
+                if (mastery_tier_icon != null)
+                {
+                    mastery_tier_icon.SetMastery(level);
+                    mastery_tier_icon.gameObject.SetActive(true);
+                }
+            }
+            else
+            {
+                if (mastery_icon != null) mastery_icon.gameObject.SetActive(false);
+                if (mastery_tier_icon != null) mastery_tier_icon.gameObject.SetActive(false);
+            }
+
             if (!gameObject.activeSelf)
                 gameObject.SetActive(true);
+        }
+
+        public void RefreshMastery()
+        {
+            if (card == null) return;
+            if (card.IsCharacter())
+            {
+                int level = Authenticator.Get()?.UserData?.GetMasteryLevel(card.id) ?? 0;
+                if (mastery_icon != null) mastery_icon.SetMastery(level);
+                if (mastery_tier_icon != null)
+                {
+                    mastery_tier_icon.SetMastery(level);
+                    mastery_tier_icon.gameObject.SetActive(true);
+                }
+            }
         }
 
         public void SetHP(int hp_value)

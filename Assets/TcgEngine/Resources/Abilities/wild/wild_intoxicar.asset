@@ -35,4 +35,5 @@ MonoBehaviour:
   target_audio: {fileID: 0}
   charge_target: 0
   title: Intoxicar
-  desc: Cualquier criatura que ataque a esta pierde 1 de vida.
+  desc: "-1 rival al recibir da\xF1o"
+  icon: {fileID: 3881359924779428031, guid: e105a98a392b45843a7e63a375891066, type: 3}

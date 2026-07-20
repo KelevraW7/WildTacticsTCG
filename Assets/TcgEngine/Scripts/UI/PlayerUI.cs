@@ -18,8 +18,6 @@ namespace TcgEngine.UI
         public Text pname;
         public AvatarUI avatar;
 
-        public Animator[] secrets;
-
         public GameObject dead_fx;
         public AudioClip dead_audio;
         public Sprite avatar_dead;
@@ -46,11 +44,7 @@ namespace TcgEngine.UI
         {
             pname.text = "";
 
-            for (int i = 0; i < secrets.Length; i++)
-                secrets[i].gameObject.SetActive(false);
-
             avatar.onClick += OnClickAvatar;
-            GameClient.Get().onSecretTrigger += OnSecretTrigger;
         }
 
         void Update()
@@ -133,23 +127,6 @@ namespace TcgEngine.UI
 
         void SlowUpdate()
         {
-            Player player = GetPlayer();
-            if (player == null)
-                return;
-
-            for (int i = 0; i < secrets.Length; i++)
-            {
-                bool active = i < player.cards_secret.Count;
-                bool was_active = secrets[i].gameObject.activeSelf;
-                if (active != was_active)
-                    secrets[i].gameObject.SetActive(active);
-                if (active && !was_active)
-                    secrets[i].SetTrigger("appear");
-                if (active && !was_active && !is_opponent)
-                    secrets[i].GetComponent<SecretIconUI>().SetCard(player.cards_secret[i]);
-                if (!active && was_active)
-                    secrets[i].Rebind();
-            }
         }
 
         public void Kill()
@@ -163,16 +140,6 @@ namespace TcgEngine.UI
         private void OnClickAvatar(AvatarData avatar)
         {
 
-        }
-
-        private void OnSecretTrigger(Card secret, Card triggerer)
-        {
-            Player player = GetPlayer();
-            int index = player.cards_secret.Count - 1;
-            if (player.player_id == secret.player_id && index >= 0 && index < secrets.Length)
-            {
-                secrets[index].SetTrigger("reveal");
-            }
         }
 
         public Player GetPlayer()

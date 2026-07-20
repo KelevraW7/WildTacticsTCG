@@ -224,8 +224,11 @@ namespace TcgEngine.UI
 
         private Vector2 GetMouseRectPosition()
         {
+            Vector2 mouse = Input.mousePosition;
+            if (float.IsInfinity(mouse.x) || float.IsInfinity(mouse.y) || float.IsNaN(mouse.x) || float.IsNaN(mouse.y))
+                return Vector2.zero;
             Vector2 localpoint;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(content, Input.mousePosition, GetComponentInParent<Canvas>().worldCamera, out localpoint);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(content, mouse, GetComponentInParent<Canvas>().worldCamera, out localpoint);
             return localpoint;
         }
 

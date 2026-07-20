@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 843a21f7f6f205741a0a7341aec8e84d, type: 3}
+  m_Name: ev_9_jungla
+  m_EditorClassIdentifier: 
+  id: ev_9
+  title: JUNGLA FRONDOSA
+  art_full: {fileID: 4113829005332862926, guid: b259fbec4637d5b40a0170bc9619dda2,
+    type: 3}
+  art_board: {fileID: 4113829005332862926, guid: b259fbec4637d5b40a0170bc9619dda2,
+    type: 3}
+  skins: []
+  default_frame: {fileID: 11400000, guid: 246157691d55e354fa73148ea03787a0, type: 2}
+  unlockable_frames: []
+  type: 60
+  team: {fileID: 0}
+  rarity: {fileID: 0}
+  attack: 0
+  hp: 0
+  traits: []
+  stats: []
+  abilities: []
+  text: JUNGLA FRONDOSA
+  desc: "Todas las criaturas de tipo planta recuperan un coraz\xF3n al inicio de
+    la ronda de ataque (permanente)."
+  spawn_fx: {fileID: 0}
+  death_fx: {fileID: 0}
+  attack_fx: {fileID: 0}
+  damage_fx: {fileID: 0}
+  idle_fx: {fileID: 339158821923109191, guid: 108ca465382c11742bd2c91fe4fdb13f, type: 3}
+  spawn_audio: {fileID: 0}
+  death_audio: {fileID: 0}
+  attack_audio: {fileID: 0}
+  damage_audio: {fileID: 0}
+  scenario_color: {r: 1, g: 1, b: 1, a: 1}
+  scenario_background: {fileID: 6767866255617405484, guid: 97c6e437ac98b1b49b456e18de8dd876,
+    type: 3}
+  deckbuilding: 0
+  cost: 100
+  packs: []

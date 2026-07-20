@@ -20,7 +20,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7463bf87d3794e249b7610c9de9c5327, type: 2}
   filters_target: []
   effects:
-  - {fileID: 11400000, guid: fc8261ce93dbc924e859751e098513ad, type: 2}
+  - {fileID: 11400000, guid: 5e489970bbb948c409125b3ab22f2aac, type: 2}
   status: []
   value: 2
   duration: 0
@@ -29,9 +29,12 @@ MonoBehaviour:
   exhaust: 0
   board_fx: {fileID: 0}
   caster_fx: {fileID: 0}
-  target_fx: {fileID: 0}
+  target_fx: {fileID: 339158821923109191, guid: 108ca465382c11742bd2c91fe4fdb13f,
+    type: 3}
+  projectile_fx: {fileID: 0}
   cast_audio: {fileID: 0}
   target_audio: {fileID: 0}
   charge_target: 0
   title: 
   desc: 
+  icon: {fileID: 0}

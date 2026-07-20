@@ -11,8 +11,13 @@ namespace TcgEngine
     /// </summary>
     public static class StarterManager
     {
-        private const string STARTER_REWARD_ID   = "starter_given";
-        private const string STARTER_PATCH_V2_ID = "starter_patch_v2"; // +Águila-agua(4) y +Pulpo-fuego(48)
+        private const string STARTER_REWARD_ID    = "starter_given";
+        private const string STARTER_PATCH_V2_ID  = "starter_patch_v2"; // +Águila-agua(4) y +Pulpo-fuego(48)
+        private const string STARTER_EVENTS_V1_ID = "starter_events_v1"; // 3 cartas de evento base
+        private const string STARTER_EVENTS_V2_ID = "starter_events_v2"; // +ev_5 (Bendición de los Ancestros)
+        private const string STARTER_EVENTS_V3_ID = "starter_events_v3"; // +ev_6 (Maldición del Vacío)
+        private const string STARTER_EVENTS_V4_ID = "starter_events_v4"; // +ev_11 (Espionaje Militar)
+        private const string STARTER_EVENTS_V5_ID = "starter_events_v5"; // +ev_12, ev_13, ev_10
 
         // ── IDs de las 26 cartas iniciales ────────────────────────────────────
         // VOLAR:      Cuervo-fuego=2, Águila-agua=4, Búho-agua=6, Águila-planta=7
@@ -35,6 +40,25 @@ namespace TcgEngine
 
         // ── Las 2 cartas añadidas en v2 del pack ─────────────────────────────
         private static readonly string[] PATCH_V2_IDS = new string[] { "4", "48" };
+
+        // ── Cartas de evento desbloqueadas por defecto ────────────────────────
+        private static readonly string[] DEFAULT_EVENT_IDS = new string[]
+        {
+            "ev_5",   // Bendición de los Ancestros (instante)
+            "ev_6",   // Maldición del Vacío (instante)
+            "ev_11",  // Espionaje Militar (instante)
+            "ev_12",  // Tormenta Arcana (instante)
+            "ev_13",  // Ritual de Sacrificio (instante)
+            "ev_10",  // Retorno de las Sombras (instante)
+            "ev_7",   // Volcán (Escenario Fuego)
+            "ev_8",   // Maremoto (Escenario Agua)
+            "ev_9",   // Jungla (Escenario Planta)
+        };
+
+        private static readonly string[] PATCH_EVENTS_V2_IDS  = new string[] { "ev_5" };
+        private static readonly string[] PATCH_EVENTS_V3_IDS  = new string[] { "ev_6" };
+        private static readonly string[] PATCH_EVENTS_V4_IDS  = new string[] { "ev_11" };
+        private static readonly string[] PATCH_EVENTS_V5_IDS  = new string[] { "ev_12", "ev_13", "ev_10" };
 
         // ── Colección completa (60 criaturas) para admin ──────────────────────
         private static readonly string[] ALL_CREATURE_IDS = new string[]
@@ -81,6 +105,76 @@ namespace TcgEngine
                 udata.AddReward(STARTER_PATCH_V2_ID);
                 saved = true;
                 Debug.Log("[StarterManager] Parche v2 aplicado: +Águila-agua(4) +Pulpo-fuego(48).");
+            }
+
+            // ── Cartas de evento default ──────────────────────────────────────
+            if (!udata.HasReward(STARTER_EVENTS_V1_ID))
+            {
+                string variant = VariantData.GetDefault()?.id ?? "";
+                foreach (string id in DEFAULT_EVENT_IDS)
+                {
+                    if (udata.GetCardQuantity(id, variant, true) == 0)
+                        udata.AddCard(id, variant, 1);
+                }
+                udata.AddReward(STARTER_EVENTS_V1_ID);
+                saved = true;
+                Debug.Log("[StarterManager] Cartas de evento base concedidas.");
+            }
+
+            // ── Parche eventos v2: +ev_5 (Bendición de los Ancestros) ────────────
+            if (!udata.HasReward(STARTER_EVENTS_V2_ID))
+            {
+                string variant = VariantData.GetDefault()?.id ?? "";
+                foreach (string id in PATCH_EVENTS_V2_IDS)
+                {
+                    if (udata.GetCardQuantity(id, variant, true) == 0)
+                        udata.AddCard(id, variant, 1);
+                }
+                udata.AddReward(STARTER_EVENTS_V2_ID);
+                saved = true;
+                Debug.Log("[StarterManager] Parche eventos v2 aplicado: +ev_5.");
+            }
+
+            // ── Parche eventos v3: +ev_6 (Maldición del Vacío) ───────────────────
+            if (!udata.HasReward(STARTER_EVENTS_V3_ID))
+            {
+                string variant = VariantData.GetDefault()?.id ?? "";
+                foreach (string id in PATCH_EVENTS_V3_IDS)
+                {
+                    if (udata.GetCardQuantity(id, variant, true) == 0)
+                        udata.AddCard(id, variant, 1);
+                }
+                udata.AddReward(STARTER_EVENTS_V3_ID);
+                saved = true;
+                Debug.Log("[StarterManager] Parche eventos v3 aplicado: +ev_6.");
+            }
+
+            // ── Parche eventos v4: +ev_11 (Espionaje Militar) ────────────────────
+            if (!udata.HasReward(STARTER_EVENTS_V4_ID))
+            {
+                string variant = VariantData.GetDefault()?.id ?? "";
+                foreach (string id in PATCH_EVENTS_V4_IDS)
+                {
+                    if (udata.GetCardQuantity(id, variant, true) == 0)
+                        udata.AddCard(id, variant, 1);
+                }
+                udata.AddReward(STARTER_EVENTS_V4_ID);
+                saved = true;
+                Debug.Log("[StarterManager] Parche eventos v4 aplicado: +ev_11.");
+            }
+
+            // ── Parche eventos v5: +ev_12, ev_13, ev_10 ──────────────────────────
+            if (!udata.HasReward(STARTER_EVENTS_V5_ID))
+            {
+                string variant = VariantData.GetDefault()?.id ?? "";
+                foreach (string id in PATCH_EVENTS_V5_IDS)
+                {
+                    if (udata.GetCardQuantity(id, variant, true) == 0)
+                        udata.AddCard(id, variant, 1);
+                }
+                udata.AddReward(STARTER_EVENTS_V5_ID);
+                saved = true;
+                Debug.Log("[StarterManager] Parche eventos v5 aplicado: +ev_12, ev_13, ev_10.");
             }
 
             if (saved)
