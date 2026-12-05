@@ -28,6 +28,10 @@ namespace TcgEngine.Client
         {
             canvas = GetComponentInParent<Canvas>();
             rect = GetComponent<RectTransform>();
+
+            //Recorte circular por malla (no usa stencil, asi que no choca con el SpriteMask de la ilustracion)
+            if (equip_sprite != null && equip_sprite.GetComponent<UICircleMesh>() == null)
+                equip_sprite.gameObject.AddComponent<UICircleMesh>();
         }
 
         private void Update()

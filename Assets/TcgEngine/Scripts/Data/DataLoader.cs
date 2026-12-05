@@ -62,9 +62,10 @@ namespace TcgEngine
                 if (card_ids.Contains(card.id))
                     Debug.LogError("Dupplicate Card ID: " + card.id);
 
-                if (card.team == null && card.type != CardType.Event && card.type != CardType.Scenario)
+                bool needs_team_rarity = card.type != CardType.Event && card.type != CardType.Scenario && card.type != CardType.Equipment;
+                if (card.team == null && needs_team_rarity)
                     Debug.LogError(card.id + " team is null");
-                if (card.rarity == null && card.type != CardType.Event && card.type != CardType.Scenario)
+                if (card.rarity == null && needs_team_rarity)
                     Debug.LogError(card.id + " rarity is null");
 
                 foreach (TraitData trait in card.traits)
