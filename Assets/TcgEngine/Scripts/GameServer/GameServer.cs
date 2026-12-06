@@ -27,6 +27,16 @@ namespace TcgEngine.Server
         private float win_expiration = 0f;
         private bool is_dedicated_server = false;
 
+        //Debug (panel F12 en partida): servidor local activo. Solo se asigna en partidas offline.
+        public static GameServer DebugCurrent;
+
+        public void DebugGiveEvent(int player_id, string card_id)
+        {
+            if (is_dedicated_server)
+                return;
+            gameplay.DebugGiveEventCard(player_id, card_id);
+        }
+
         private List<ClientData> players = new List<ClientData>();            //Exclude observers, stays in array when disconnected, only players can send commands
         private List<ClientData> connected_clients = new List<ClientData>();  //Include obervers, removed from array when disconnected, all clients receive refreshes
         private List<AIPlayer> ai_list = new List<AIPlayer>();                //List of all AI players
@@ -51,6 +61,8 @@ namespace TcgEngine.Server
             is_dedicated_server = online;
             game_data = new Game(uid, nb_players);
             gameplay = new GameLogic(game_data);
+            if (!online)
+                DebugCurrent = this; //Solo servidor local (vs IA): lo usa el panel de debug en partida
 
             //Commands
             RegisterAction(GameAction.PlayerSettings, ReceivePlayerSettings);
