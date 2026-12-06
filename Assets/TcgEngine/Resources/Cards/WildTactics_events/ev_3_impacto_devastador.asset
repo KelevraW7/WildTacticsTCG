@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ev_3
   title: IMPACTO DEVASTADOR
-  art_full: {fileID: 6660783624410144326, guid: 49c8b95f23eb7d440aaa501f0992a401,
+  art_full: {fileID: -6470460504253458178, guid: 9ce2eac64727286499e3e71bd4ff6f9d,
     type: 3}
-  art_board: {fileID: 6660783624410144326, guid: 49c8b95f23eb7d440aaa501f0992a401,
+  art_board: {fileID: -6470460504253458178, guid: 9ce2eac64727286499e3e71bd4ff6f9d,
     type: 3}
   skins: []
   default_frame: {fileID: 11400000, guid: 246157691d55e354fa73148ea03787a0, type: 2}

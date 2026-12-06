@@ -34,4 +34,4 @@ MonoBehaviour:
   charge_target: 0
   title: Impacto devastador
   desc: Se consume tras atacar.
-  icon: {fileID: 6660783624410144326, guid: 49c8b95f23eb7d440aaa501f0992a401, type: 3}
+  icon: {fileID: -6470460504253458178, guid: 9ce2eac64727286499e3e71bd4ff6f9d, type: 3}
