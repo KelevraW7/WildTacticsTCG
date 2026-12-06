@@ -1999,7 +1999,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DERROTADAS
+  m_text: CEMENTERIO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e0ed03e0351a08149bb33f557b64475c, type: 2}
   m_sharedMaterial: {fileID: -5108482906865982692, guid: e0ed03e0351a08149bb33f557b64475c,
@@ -8318,6 +8318,8 @@ MonoBehaviour:
   source_icon: {fileID: 1772507605}
   title_text: {fileID: 1039574141}
   desc_text: {fileID: 2101887976}
+  header_spacing: 10
+  desc_spacing: 4
 --- !u!114 &836494172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13457,7 +13459,7 @@ GameObject:
   - component: {fileID: 1206602144}
   - component: {fileID: 1206602145}
   m_Layer: 5
-  m_Name: Row_Derrotadas
+  m_Name: Row_Cementerio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19543,7 +19545,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DERROTADAS
+  m_text: CEMENTERIO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e0ed03e0351a08149bb33f557b64475c, type: 2}
   m_sharedMaterial: {fileID: -5108482906865982692, guid: e0ed03e0351a08149bb33f557b64475c,
@@ -21653,7 +21655,7 @@ GameObject:
   - component: {fileID: 1859333296}
   - component: {fileID: 1859333297}
   m_Layer: 5
-  m_Name: Row_Derrotadas
+  m_Name: Row_Cementerio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21929,6 +21931,8 @@ MonoBehaviour:
   source_icon: {fileID: 1003377561}
   title_text: {fileID: 260696862}
   desc_text: {fileID: 697282676}
+  header_spacing: 10
+  desc_spacing: 4
 --- !u!114 &1863739585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24846,6 +24850,8 @@ MonoBehaviour:
   source_icon: {fileID: 1856290658}
   title_text: {fileID: 2075182118}
   desc_text: {fileID: 789036874}
+  header_spacing: 10
+  desc_spacing: 4
 --- !u!114 &2093719616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32009,6 +32015,7 @@ MonoBehaviour:
   - {fileID: 836494171}
   - {fileID: 2093719615}
   - {fileID: 1863739584}
+  desc_raise_event: 45
 --- !u!224 &4210842045686934455
 RectTransform:
   m_ObjectHideFlags: 0
