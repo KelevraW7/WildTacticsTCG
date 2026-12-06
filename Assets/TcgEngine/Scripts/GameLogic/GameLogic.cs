@@ -1390,6 +1390,23 @@ namespace TcgEngine.Gameplay
         }
 
         /// <summary>
+        /// Debug (panel F12): añade una carta de evento a la mano de eventos de un jugador,
+        /// sin tocar el pool compartido ni el límite de robos. Solo para pruebas.
+        /// </summary>
+        public virtual void DebugGiveEventCard(int player_id, string card_id)
+        {
+            Player player = game_data.GetPlayer(player_id);
+            CardData data = CardData.Get(card_id);
+            if (player == null || data == null || !data.IsEvent())
+                return;
+
+            Card ecard = Card.Create(data, VariantData.GetDefault(), player);
+            player.cards_event_hand.Add(ecard);
+            Debug.Log($"[Debug] Carta de evento {card_id} añadida a la mano de eventos del jugador {player_id}");
+            RefreshData();
+        }
+
+        /// <summary>
         /// ev_11 Espionaje militar: roba una carta de evento aleatoria de la mano del rival.
         /// </summary>
         protected virtual void StealEventCard(Player stealer)
