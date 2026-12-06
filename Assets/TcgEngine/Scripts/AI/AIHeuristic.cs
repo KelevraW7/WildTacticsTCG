@@ -121,10 +121,10 @@ namespace TcgEngine.AI
 
         private bool HasTypeAdvantage(Card attacker, Card target)
         {
-            if (attacker?.CardData?.team == null || target?.CardData?.team == null)
+            if (attacker?.GetTeam() == null || target?.GetTeam() == null)
                 return false;
-            string atk = attacker.CardData.team.id.ToLower();
-            string def = target.CardData.team.id.ToLower();
+            string atk = attacker.GetTeamId();
+            string def = target.GetTeamId();
             return (atk == "fire"  && def == "plant") ||
                    (atk == "water" && def == "fire")  ||
                    (atk == "plant" && def == "water");

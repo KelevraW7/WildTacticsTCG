@@ -148,7 +148,7 @@ namespace TcgEngine.AI
         {
             int count = 0;
             foreach (Card c in cards)
-                if (c?.CardData?.team?.id?.ToLower() == team_id) count++;
+                if (c != null && c.GetTeamId() == team_id) count++;
             return count;
         }
 
@@ -199,11 +199,11 @@ namespace TcgEngine.AI
 
         private bool HasTypeAdvantage(Card attacker, Card target)
         {
-            if (attacker?.CardData?.team == null || target?.CardData?.team == null)
+            if (attacker?.GetTeam() == null || target?.GetTeam() == null)
                 return false;
 
-            string atk = attacker.CardData.team.id.ToLower();
-            string def = target.CardData.team.id.ToLower();
+            string atk = attacker.GetTeamId();
+            string def = target.GetTeamId();
 
             return (atk == "fire"  && def == "plant") ||
                    (atk == "water" && def == "fire")  ||

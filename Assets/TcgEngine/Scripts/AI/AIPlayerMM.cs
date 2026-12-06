@@ -149,7 +149,7 @@ namespace TcgEngine.AI
         {
             int count = 0;
             foreach (Card c in cards)
-                if (c?.CardData?.team?.id?.ToLower() == team_id) count++;
+                if (c != null && c.GetTeamId() == team_id) count++;
             return count;
         }
 

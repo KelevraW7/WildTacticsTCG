@@ -53,7 +53,7 @@ namespace TcgEngine
 
         private static void AddScenarioEffect(List<ActiveEffect> list, CardData scenario, Card card)
         {
-            string team = card.CardData?.team?.id?.ToLower();
+            string team = card.GetTeamId();
             if (string.IsNullOrEmpty(team)) return;
 
             bool applies = false;

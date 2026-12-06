@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 843a21f7f6f205741a0a7341aec8e84d, type: 3}
+  m_Name: ev_1_trasmutacion
+  m_EditorClassIdentifier:
+  id: ev_1
+  title: TRASMUTACIÓN ELEMENTAL
+  art_full: {fileID: -855298285791758126, guid: 427bbbe1b1b358e4cb06f7506216eb75, type: 3}
+  art_board: {fileID: -855298285791758126, guid: 427bbbe1b1b358e4cb06f7506216eb75, type: 3}
+  skins: []
+  default_frame: {fileID: 11400000, guid: 246157691d55e354fa73148ea03787a0, type: 2}
+  unlockable_frames: []
+  type: 60
+  team: {fileID: 0}
+  rarity: {fileID: 0}
+  attack: 0
+  hp: 0
+  traits: []
+  stats: []
+  abilities:
+  - {fileID: 11400000, guid: 9d3f5b7c1e2a4f8b0c4d6e8f0a2b3c41, type: 2}
+  text: TRASMUTACIÓN ELEMENTAL
+  desc: "Cambia el tipo de una criatura, aliada o rival, a Fuego, Agua o Planta de forma permanente. No afecta a criaturas doradas."
+  spawn_fx: {fileID: 0}
+  death_fx: {fileID: 0}
+  attack_fx: {fileID: 0}
+  damage_fx: {fileID: 0}
+  idle_fx: {fileID: 0}
+  spawn_audio: {fileID: 0}
+  death_audio: {fileID: 0}
+  attack_audio: {fileID: 0}
+  damage_audio: {fileID: 0}
+  scenario_color: {r: 1, g: 1, b: 1, a: 1}
+  scenario_background: {fileID: 0}
+  deckbuilding: 0
+  cost: 100
+  packs: []

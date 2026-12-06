@@ -37,3 +37,4 @@ MonoBehaviour:
   charge_target: 0
   title: Hachas de Poder
   desc: Equipa a una criatura aliada con +2 de daño permanente.
+  icon: {fileID: 6660783624410144326, guid: 49c8b95f23eb7d440aaa501f0992a401, type: 3}

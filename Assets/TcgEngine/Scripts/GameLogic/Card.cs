@@ -29,6 +29,9 @@ namespace TcgEngine
         public const int MaxEquipCount = 5;
         public List<string> equipped_uids = new List<string>();
 
+        //Elemento (team) cambiado en partida (Trasmutacion elemental). Vacio = el de CardData.team
+        public string team_override = "";
+
         public List<CardTrait> traits = new List<CardTrait>();
         public List<CardTrait> ongoing_traits = new List<CardTrait>();
 
@@ -82,6 +85,47 @@ namespace TcgEngine
             ClearOngoing(); Refresh(); damage = 0; status.Clear();
             SetCard(CardData, VariantData); //Reset to initial stats
             equipped_uids.Clear();
+            team_override = "";
+        }
+
+        //Elemento actual de la carta: el cambiado en partida si existe, si no el de CardData
+        public TeamData GetTeam()
+        {
+            if (!string.IsNullOrEmpty(team_override))
+            {
+                TeamData t = TeamData.Get(team_override);
+                if (t != null)
+                    return t;
+            }
+            return CardData != null ? CardData.team : null;
+        }
+
+        public string GetTeamId()
+        {
+            TeamData t = GetTeam();
+            return t != null && t.id != null ? t.id.ToLower() : null;
+        }
+
+        public Sprite GetFramePreview()
+        {
+            if (!string.IsNullOrEmpty(team_override))
+            {
+                CardFrameData f = CardData.GetTeamFrame(GetTeam());
+                if (f != null && f.frame_preview != null)
+                    return f.frame_preview;
+            }
+            return CardData.GetFramePreview();
+        }
+
+        public Sprite GetFrameBoard()
+        {
+            if (!string.IsNullOrEmpty(team_override))
+            {
+                CardFrameData f = CardData.GetTeamFrame(GetTeam());
+                if (f != null && f.frame_board != null)
+                    return f.frame_board;
+            }
+            return CardData.GetFrameBoard();
         }
 
         public virtual int GetAttack() { return Mathf.Max(attack + attack_ongoing, 0); }
@@ -583,6 +627,7 @@ namespace TcgEngine
             dest.hp_ongoing = source.hp_ongoing;
 
             dest.equipped_uids = new List<string>(source.equipped_uids);
+            dest.team_override = source.team_override;
 
             CardTrait.CloneList(source.traits, dest.traits);
             CardTrait.CloneList(source.ongoing_traits, dest.ongoing_traits);

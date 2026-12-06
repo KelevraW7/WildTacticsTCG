@@ -124,6 +124,28 @@ namespace TcgEngine
             return art_full;
         }
 
+        //Marco de un elemento: el default_frame de las criaturas de ese team (se calcula una vez)
+        private static Dictionary<string, CardFrameData> team_frames = null;
+
+        public static CardFrameData GetTeamFrame(TeamData team)
+        {
+            if (team == null)
+                return null;
+
+            if (team_frames == null)
+            {
+                team_frames = new Dictionary<string, CardFrameData>();
+                foreach (CardData c in card_list)
+                {
+                    if (c.type == CardType.Character && c.team != null && c.default_frame != null && !team_frames.ContainsKey(c.team.id))
+                        team_frames[c.team.id] = c.default_frame;
+                }
+            }
+
+            team_frames.TryGetValue(team.id, out CardFrameData frame);
+            return frame;
+        }
+
         public Sprite GetFramePreview()
         {
             if (default_frame != null && default_frame.frame_preview != null)

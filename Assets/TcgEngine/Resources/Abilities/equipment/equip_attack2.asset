@@ -32,5 +32,6 @@ MonoBehaviour:
   cast_audio: {fileID: 0}
   target_audio: {fileID: 0}
   charge_target: 0
-  title: Attack
-  desc: Bearer has +2 attack.
+  title: Hachas de Poder
+  desc: "+2 de da\xF1o permanente al portador."
+  icon: {fileID: 6660783624410144326, guid: 49c8b95f23eb7d440aaa501f0992a401, type: 3}

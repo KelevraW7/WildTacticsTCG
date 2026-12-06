@@ -271,7 +271,7 @@ namespace TcgEngine.Gameplay
 
             foreach (Card card in active.cards_board)
             {
-                if (card.CardData?.team?.id?.ToLower() != "fire") continue;
+                if (card.GetTeamId() != "fire") continue;
                 if (card.damage <= 0) continue;
 
                 Card c = card;
@@ -297,7 +297,7 @@ namespace TcgEngine.Gameplay
 
             foreach (Card card in active.cards_board)
             {
-                if (card.CardData?.team?.id?.ToLower() != "water") continue;
+                if (card.GetTeamId() != "water") continue;
                 if (card.damage <= 0) continue;
 
                 Card c = card;
@@ -323,7 +323,7 @@ namespace TcgEngine.Gameplay
 
             foreach (Card card in active.cards_board)
             {
-                if (card.CardData?.team?.id?.ToLower() != "plant") continue;
+                if (card.GetTeamId() != "plant") continue;
                 if (card.damage <= 0) continue;
 
                 Card c = card;
@@ -1027,8 +1027,8 @@ namespace TcgEngine.Gameplay
         private int CalcularDañoTipo(Card atacante, Card objetivo)
         {
             int base_dano = atacante.GetAttack();
-            string tipo_atacante = atacante.CardData.team?.id;
-            string tipo_objetivo = objetivo.CardData.team?.id;
+            string tipo_atacante = atacante.GetTeamId();
+            string tipo_objetivo = objetivo.GetTeamId();
 
             if (string.IsNullOrEmpty(tipo_atacante) || string.IsNullOrEmpty(tipo_objetivo))
                 return base_dano;

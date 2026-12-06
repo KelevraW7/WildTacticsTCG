@@ -24,8 +24,12 @@ namespace TcgEngine.UI
         public StatusLine[] status_lines;
         public EffectLine[] effect_lines;
 
+        [Header("Cartas de evento / equipo / escenario")]
+        public float desc_raise_event = 45f;    //Cuanto sube la Description cuando no hay maestria (no es criatura)
+
         private float preview_timer = 0f;
         private Vector2[] start_pos;
+        private Vector2 desc_start_pos;
 
         private void Start()
         {
@@ -34,6 +38,27 @@ namespace TcgEngine.UI
             {
                 start_pos[i] = side_rows[i].anchoredPosition;
             }
+            if (desc != null)
+                desc_start_pos = desc.rectTransform.anchoredPosition;
+        }
+
+        //Evento, equipo y escenario: sin maestria, sin lineas de estado y sin titulo repetido abajo
+        private static bool IsSimpleCard(CardData icard)
+        {
+            return icard.type == CardType.Event || icard.type == CardType.Equipment || icard.type == CardType.Scenario;
+        }
+
+        private void ApplySimpleLayout(bool simple)
+        {
+            if (desc != null)
+                desc.rectTransform.anchoredPosition = desc_start_pos + new Vector2(0f, simple ? desc_raise_event : 0f);
+            if (simple && card_ui.card_text != null)
+                card_ui.card_text.text = "";
+            //El corazon de vida del equipo no aporta nada en la preview
+            if (simple && card_ui.hp_icon != null)
+                card_ui.hp_icon.enabled = false;
+            if (simple && card_ui.hp != null)
+                card_ui.hp.enabled = false;
         }
 
         void Update()
@@ -86,6 +111,7 @@ namespace TcgEngine.UI
                 if (pcard == null && scenario_focused != null)
                 {
                     card_ui.SetCard(scenario_focused, VariantData.GetDefault());
+                    ApplySimpleLayout(true);
 
                     string cdesc = scenario_focused.GetDesc();
                     string adesc = scenario_focused.GetAbilitiesDesc();
@@ -100,9 +126,16 @@ namespace TcgEngine.UI
                 // ── Caso normal: Card con toda su información ─────────────────────
                 CardData icard = pcard.CardData;
                 card_ui.SetCard(icard, pcard.VariantData);
+                card_ui.ApplyTeam(pcard);
 
                 string desc_c = icard.GetDesc();
                 this.desc.text = desc_c ?? "";
+
+                //Evento / equipo: la Description ya explica la carta, asi que no mostramos StatusLine ni EffectLine
+                bool simple = IsSimpleCard(icard);
+                ApplySimpleLayout(simple);
+                if (simple)
+                    return;
 
                 //Abilities — todas (base y extra) con icono en StatusLine
                 int index = 0;

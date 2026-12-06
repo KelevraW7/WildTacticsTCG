@@ -52,6 +52,7 @@ namespace TcgEngine.UI
                 return;
 
             SetCard(card.CardData, card.VariantData);
+            ApplyTeam(card);
 
             if (attack != null)
                 attack.text = card.GetAttack().ToString();
@@ -60,6 +61,29 @@ namespace TcgEngine.UI
 
             foreach (TraitUI stat in stats)
                 stat.SetCard(card);
+        }
+
+        //Si la carta ha cambiado de elemento en partida, muestra el marco y el icono del elemento nuevo
+        public void ApplyTeam(Card card)
+        {
+            if (card == null || string.IsNullOrEmpty(card.team_override))
+                return;
+
+            if (frame_image != null)
+            {
+                Sprite frame = card.GetFramePreview();
+                if (frame != null)
+                {
+                    frame_image.sprite = frame;
+                    frame_image.enabled = true;
+                }
+            }
+            if (team_icon != null)
+            {
+                TeamData team = card.GetTeam();
+                team_icon.sprite = team != null ? team.icon : null;
+                team_icon.enabled = team_icon.sprite != null;
+            }
         }
 
         public void SetCard(CardData card, VariantData variant)

@@ -400,7 +400,7 @@ namespace TcgEngine.Client
                     frame = reverse_frame.frame_board;
                 else
                 {
-                    frame = card.CardData.GetFrameBoard();
+                    frame = card.GetFrameBoard();
                     if (frame == null) frame = card.VariantData.frame_board;
                 }
                 card_ui.frame_image.sprite = frame;
