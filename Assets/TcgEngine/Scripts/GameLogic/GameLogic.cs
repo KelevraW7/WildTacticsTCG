@@ -1441,6 +1441,7 @@ namespace TcgEngine.Gameplay
             CardData icard = card.CardData;
             Player player = game_data.GetPlayer(card.player_id);
             bool was_on_board = game_data.IsOnBoard(card) || game_data.IsEquipped(card);
+            bool was_creature_on_board = game_data.IsOnBoard(card); //Solo las criaturas del tablero dejan hueco que rellenar (un equipo no)
             Slot freed_slot = card.slot; // capturar slot antes de eliminar la carta del tablero
 
             //Unequip card
@@ -1465,9 +1466,15 @@ namespace TcgEngine.Gameplay
                 UpdateOngoingCards(); //Not UpdateOngoing() here to avoid recursive calls in UpdateOngoingKills
 
                 // WildTactics: reemplazar la carta derrotada con una del mazo.
+                // Solo si era una criatura del tablero: un equipo descartado tiene el slot de su portador
+                // y robaba una carta de mas hacia un hueco ya ocupado (dos cartas en el mismo slot).
                 // During a GOLPEAR first attack, defer the opponent's replacement draw so the new
                 // card cannot be selected as the target for the second GOLPEAR attack this turn.
-                if (is_golpear_first_hit)
+                if (!was_creature_on_board)
+                {
+                    //Equipo: sin reemplazo
+                }
+                else if (is_golpear_first_hit)
                     pending_card_draws.Add((player.player_id, freed_slot));
                 else
                 {
@@ -1494,6 +1501,17 @@ namespace TcgEngine.Gameplay
             {
                 CheckForWinner();
                 return;
+            }
+
+            //Red de seguridad: nunca poner dos cartas en el mismo slot. Si el hueco ya esta ocupado,
+            //usar otro hueco libre del jugador; si no queda ninguno, no robar.
+            if (game_data.IsCardOnSlot(slot))
+            {
+                Slot other = player.GetRandomEmptySlot(random);
+                Debug.LogWarning($"[DrawCardToBoard] El slot {slot.x},{slot.y} ya esta ocupado (jugador {player.player_id}). Nuevo slot: {other.x},{other.y}");
+                if (!other.IsValid())
+                    return;
+                slot = other;
             }
 
             Card card = player.cards_deck[0];
