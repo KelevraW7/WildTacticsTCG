@@ -69,6 +69,7 @@ namespace TcgEngine.UI
                 GameObject nPack = Instantiate(pack_prefab, grid_content.transform);
                 PackUI pack_ui = nPack.GetComponentInChildren<PackUI>();
                 pack_ui.SetPack(pack, udata.GetPackQuantity(pack.id));
+                pack_ui.ShowPrice(pack.cost);
                 pack_ui.onClick += OnClickPack;
                 pack_ui.onClickRight += OnClickPack;
                 pack_list.Add(nPack);

@@ -23,6 +23,7 @@ namespace TcgEngine.UI
         public UnityAction<PackUI> onClickRight;
 
         private PackData pack;
+        private PriceTag price_tag;
 
         void Awake()
         {
@@ -62,6 +63,27 @@ namespace TcgEngine.UI
 
             if (quantity_bar != null)
                 quantity_bar.enabled = quantity > 0;
+        }
+
+        //Precio bajo el nombre del pack (solo se usa en la lista de la tienda)
+        public void ShowPrice(int cost)
+        {
+            ShopStyle style = ShopStyle.Get();
+            if (style == null)
+                return;
+
+            if (pack_title != null)
+            {
+                pack_title.font = style.title_font;
+                pack_title.fontStyle = FontStyle.Bold;
+                pack_title.fontSize = 28;
+                pack_title.color = ShopStyle.Cream;
+                pack_title.horizontalOverflow = HorizontalWrapMode.Overflow;
+            }
+
+            if (price_tag == null)
+                price_tag = new PriceTag(style, transform, new Vector2(0f, -294f), 32);
+            price_tag.SetAmount(cost);
         }
 
         public void Hide()
