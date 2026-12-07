@@ -173,7 +173,7 @@ namespace TcgEngine.UI
                 {
                     //Pegado a la esquina de las letras, no a la del botón (que es mucho más ancho)
                     float margin = (label.rectTransform.rect.width - label.preferredWidth) * 0.5f;
-                    return ShopStyle.CreateDot(label.transform, new Vector2(6f - margin, -14f), 22f);
+                    return ShopStyle.CreateDot(label.transform, new Vector2(15f - margin, -14f), 22f);
                 }
             }
             return null;
