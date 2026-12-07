@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: ev_16_tirar_dado
   m_EditorClassIdentifier: 
   dice: 6
+  dice_sheet: {fileID: 2800000, guid: cc3ecff36e4078f4bb678f72d116c082, type: 3}
+  glow: {fileID: 6299875949630675645, guid: 32c3b63befb24384f80b4abad619691f, type: 3}

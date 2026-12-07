@@ -14,11 +14,16 @@ namespace TcgEngine
     {
         public int dice = 6;
 
+        [Header("Pop-up de la tirada")]
+        public Texture2D dice_sheet;    //Lamina con las 6 caras (3 columnas x 2 filas)
+        public Sprite glow;             //Destello detras del dado al pararse
+
         //Sin objetivo (AbilityTarget.None): GameLogic no resuelve habilidades que apuntan a un jugador
         public override void DoEffect(GameLogic logic, AbilityData ability, Card caster)
         {
             Player player = logic.GameData.GetPlayer(caster.player_id);
             player.next_attack_bonus += logic.RollRandomValue(dice);
+            logic.ResolveQueue.SetDelay(2.2f); //Para que el rival no ataque antes de que se vea el resultado
         }
     }
 }

@@ -1,0 +1,2156 @@
+fileFormatVersion: 2
+guid: cc3ecff36e4078f4bb678f72d116c082
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8612287970169311945
+    second: dado_destino_0
+  - first:
+      213: 7462552732167780399
+    second: dado_destino_1
+  - first:
+      213: 8585368536590824371
+    second: dado_destino_2
+  - first:
+      213: -3914971237057422835
+    second: dado_destino_3
+  - first:
+      213: 3135205189252811572
+    second: dado_destino_4
+  - first:
+      213: 755690630781892118
+    second: dado_destino_5
+  - first:
+      213: 4518023690276385228
+    second: dado_destino_6
+  - first:
+      213: -2731616033021431213
+    second: dado_destino_7
+  - first:
+      213: -3376534991170510967
+    second: dado_destino_8
+  - first:
+      213: -4265089914980575045
+    second: dado_destino_9
+  - first:
+      213: 6531767847721729970
+    second: dado_destino_10
+  - first:
+      213: -5920376131479048198
+    second: dado_destino_11
+  - first:
+      213: -682996774339781859
+    second: dado_destino_12
+  - first:
+      213: -1946473462252423190
+    second: dado_destino_13
+  - first:
+      213: -3938439979916808762
+    second: dado_destino_14
+  - first:
+      213: -5903458430197158395
+    second: dado_destino_15
+  - first:
+      213: -6624047414980650141
+    second: dado_destino_16
+  - first:
+      213: -5257460431250080844
+    second: dado_destino_17
+  - first:
+      213: -7345801665041341560
+    second: dado_destino_18
+  - first:
+      213: 7205309367584332520
+    second: dado_destino_19
+  - first:
+      213: -1295198721338959118
+    second: dado_destino_20
+  - first:
+      213: -8135839223532241841
+    second: dado_destino_21
+  - first:
+      213: -2782676810507649073
+    second: dado_destino_22
+  - first:
+      213: -9013117529856882386
+    second: dado_destino_23
+  - first:
+      213: -994665187531301070
+    second: dado_destino_24
+  - first:
+      213: -8714917720216829204
+    second: dado_destino_25
+  - first:
+      213: 17444393519658570
+    second: dado_destino_26
+  - first:
+      213: 4432182754276900879
+    second: dado_destino_27
+  - first:
+      213: -6939546678132300115
+    second: dado_destino_28
+  - first:
+      213: 9040692082673713574
+    second: dado_destino_29
+  - first:
+      213: -2081478892243513999
+    second: dado_destino_30
+  - first:
+      213: 5897590174802351364
+    second: dado_destino_31
+  - first:
+      213: 9103341734224288040
+    second: dado_destino_32
+  - first:
+      213: 5042519214974080281
+    second: dado_destino_33
+  - first:
+      213: -8041171072862171479
+    second: dado_destino_34
+  - first:
+      213: -6110767046535785128
+    second: dado_destino_35
+  - first:
+      213: -3741187725473437448
+    second: dado_destino_36
+  - first:
+      213: 6782615007188704433
+    second: dado_destino_37
+  - first:
+      213: 7823844394005247845
+    second: dado_destino_38
+  - first:
+      213: -1516791190641420729
+    second: dado_destino_39
+  - first:
+      213: -767905251095263423
+    second: dado_destino_40
+  - first:
+      213: 3153649137219383615
+    second: dado_destino_41
+  - first:
+      213: 9136449458840407484
+    second: dado_destino_42
+  - first:
+      213: -1192970333193734469
+    second: dado_destino_43
+  - first:
+      213: 4154621643685726139
+    second: dado_destino_44
+  - first:
+      213: 6876959995389120507
+    second: dado_destino_45
+  - first:
+      213: -5606191726351980997
+    second: dado_destino_46
+  - first:
+      213: 6827133934773298493
+    second: dado_destino_47
+  - first:
+      213: 762052451365658956
+    second: dado_destino_48
+  - first:
+      213: -2209512984094446085
+    second: dado_destino_49
+  - first:
+      213: -6452032657483313078
+    second: dado_destino_50
+  - first:
+      213: -3074651682269894985
+    second: dado_destino_51
+  - first:
+      213: 2372720248577072811
+    second: dado_destino_52
+  - first:
+      213: -8570752847734205385
+    second: dado_destino_53
+  - first:
+      213: 928335730409805243
+    second: dado_destino_54
+  - first:
+      213: 7047857807197577096
+    second: dado_destino_55
+  - first:
+      213: 7061049483852383774
+    second: dado_destino_56
+  - first:
+      213: -1920082331327179356
+    second: dado_destino_57
+  - first:
+      213: -2038305846973974510
+    second: dado_destino_58
+  - first:
+      213: 6111255651334897180
+    second: dado_destino_59
+  - first:
+      213: -8519435395966115899
+    second: dado_destino_60
+  - first:
+      213: -741935826898478125
+    second: dado_destino_61
+  - first:
+      213: -2383307977352425611
+    second: dado_destino_62
+  - first:
+      213: 5121300798975191068
+    second: dado_destino_63
+  - first:
+      213: 4977112706074993776
+    second: dado_destino_64
+  - first:
+      213: 1329861773095122462
+    second: dado_destino_65
+  - first:
+      213: 4572830288573217730
+    second: dado_destino_66
+  - first:
+      213: 5860496410774264786
+    second: dado_destino_67
+  - first:
+      213: -8848125265864318723
+    second: dado_destino_68
+  - first:
+      213: -1862803434052042611
+    second: dado_destino_69
+  - first:
+      213: -2740892453444686944
+    second: dado_destino_70
+  - first:
+      213: -3493516947689676190
+    second: dado_destino_71
+  - first:
+      213: 1196172980957673898
+    second: dado_destino_72
+  - first:
+      213: 5716209424224790863
+    second: dado_destino_73
+  - first:
+      213: 2012853786310423304
+    second: dado_destino_74
+  - first:
+      213: 3560954624359957869
+    second: dado_destino_75
+  - first:
+      213: -6256751503298955060
+    second: dado_destino_76
+  - first:
+      213: 7499809827266379299
+    second: dado_destino_77
+  - first:
+      213: 570276857285164754
+    second: dado_destino_78
+  - first:
+      213: -8404490702534534782
+    second: dado_destino_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dado_destino_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 499
+        width: 535
+        height: 523
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d20b298b10b7880800000000000000
+      internalID: -8612287970169311945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_1
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 977
+        width: 13
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f283b7eeb20509760800000000000000
+      internalID: 7462552732167780399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_2
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 949
+        width: 73
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3bf41623b552770800000000000000
+      internalID: 8585368536590824371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_3
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 497
+        width: 501
+        height: 525
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a125df66a3ba9c0800000000000000
+      internalID: -3914971237057422835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_4
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 959
+        width: 63
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b0063328c728b20800000000000000
+      internalID: 3135205189252811572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_5
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 991
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61678d7ff90cc7a00800000000000000
+      internalID: 755690630781892118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_6
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 997
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc139b9db9e33be30800000000000000
+      internalID: 4518023690276385228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_7
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 995
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352fef0d0b9571ad0800000000000000
+      internalID: -2731616033021431213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_8
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 962
+        width: 43
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98fda9fa0532421d0800000000000000
+      internalID: -3376534991170510967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_9
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 963
+        width: 21
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb85b7ad15b5fc4c0800000000000000
+      internalID: -4265089914980575045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_10
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 929
+        width: 48
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf75ce204085aa50800000000000000
+      internalID: 6531767847721729970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_11
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 477
+        width: 481
+        height: 539
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff6d72a64996dda0800000000000000
+      internalID: -5920376131479048198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_12
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 991
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b5dba6d028586f0800000000000000
+      internalID: -682996774339781859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_13
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 935
+        width: 65
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae738bde2bcbcf4e0800000000000000
+      internalID: -1946473462252423190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_14
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 967
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cdacdb74b9d759c0800000000000000
+      internalID: -3938439979916808762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_15
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 959
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e20d9e5d3b21ea0800000000000000
+      internalID: -5903458430197158395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_16
+      rect:
+        serializedVersion: 2
+        x: 1435
+        y: 971
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36bdbb6c8f7a214a0800000000000000
+      internalID: -6624047414980650141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_17
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 975
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbbaaec79fb907b0800000000000000
+      internalID: -5257460431250080844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_18
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 957
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 883ecbc2e487e0a90800000000000000
+      internalID: -7345801665041341560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_19
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 953
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea98a7c1b66ef360800000000000000
+      internalID: 7205309367584332520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_20
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 941
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa1d0d00a7860ee0800000000000000
+      internalID: -1295198721338959118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_21
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 855
+        width: 61
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cbbabe451b71f80800000000000000
+      internalID: -8135839223532241841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_22
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 909
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf79f02f22f169d0800000000000000
+      internalID: -2782676810507649073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_23
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 929
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29c8023c59fae280800000000000000
+      internalID: -9013117529856882386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_24
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 929
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23fdfba284d3232f0800000000000000
+      internalID: -994665187531301070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_25
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 629
+        width: 10
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce208bfc1846e0780800000000000000
+      internalID: -8714917720216829204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_26
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 639
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a46bf0f5599fd3000800000000000000
+      internalID: 17444393519658570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_27
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 625
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0089487bb6428d30800000000000000
+      internalID: 4432182754276900879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_28
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 622
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6aea34017c1bf90800000000000000
+      internalID: -6939546678132300115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_29
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 523
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1047fac8df67d70800000000000000
+      internalID: 9040692082673713574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_30
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 521
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d0a54c9f91d13e0800000000000000
+      internalID: -2081478892243513999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_31
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 521
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4059de7640378d150800000000000000
+      internalID: 5897590174802351364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_32
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 523
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8295d616311955e70800000000000000
+      internalID: 9103341734224288040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_33
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 533
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9159c957280aaf540800000000000000
+      internalID: 5042519214974080281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_34
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 479
+        width: 83
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae47ef5385086090800000000000000
+      internalID: -8041171072862171479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_35
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 451
+        width: 117
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85552165fb1323ba0800000000000000
+      internalID: -6110767046535785128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_36
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 535
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8aa19d591a41cc0800000000000000
+      internalID: -3741187725473437448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_37
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 511
+        width: 16
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc57b7c960b02e50800000000000000
+      internalID: 6782615007188704433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_38
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 533
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5673d9a1601e39c60800000000000000
+      internalID: 7823844394005247845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_39
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 527
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746506bc27643fae0800000000000000
+      internalID: -1516791190641420729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_40
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 421
+        width: 75
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1474f4f1e3ad755f0800000000000000
+      internalID: -767905251095263423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_41
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 517
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f31bd2a7e2304cb20800000000000000
+      internalID: 3153649137219383615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_42
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 501
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd0e7630603bce70800000000000000
+      internalID: 9136449458840407484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_43
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 509
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb678667dc7b17fe0800000000000000
+      internalID: -1192970333193734469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_44
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 519
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb789007f5e28a930800000000000000
+      internalID: 4154621643685726139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_45
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 519
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff8dbb1eaedf6f50800000000000000
+      internalID: 6876959995389120507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_46
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 399
+        width: 107
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b366e08e35ec232b0800000000000000
+      internalID: -5606191726351980997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_47
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 517
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d356d28542adebe50800000000000000
+      internalID: 6827133934773298493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_48
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 517
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41addfbaaa539a00800000000000000
+      internalID: 762052451365658956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_49
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 433
+        width: 45
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfdef60c5ab3651e0800000000000000
+      internalID: -2209512984094446085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_50
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 499
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40dc7b7b76c576a0800000000000000
+      internalID: -6452032657483313078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_51
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 489
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6ee3ec594a455d0800000000000000
+      internalID: -3074651682269894985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_52
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 477
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae10dfae789de020800000000000000
+      internalID: 2372720248577072811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_53
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 495
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734922dd1b19e0980800000000000000
+      internalID: -8570752847734205385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_54
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 487
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb51163ad6c12ec00800000000000000
+      internalID: 928335730409805243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_55
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 505
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f9971a5550fc160800000000000000
+      internalID: 7047857807197577096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_56
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 505
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e160a723813edf160800000000000000
+      internalID: 7061049483852383774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_57
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 505
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a55dbdea4f7a55e0800000000000000
+      internalID: -1920082331327179356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_58
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 503
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 218b38fa1ab76b3e0800000000000000
+      internalID: -2038305846973974510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_59
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 499
+        height: 475
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e3a65d2aa8fc450800000000000000
+      internalID: 6111255651334897180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_60
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 379
+        width: 69
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfdc8035a2e4c980800000000000000
+      internalID: -8519435395966115899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_61
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 0
+        width: 489
+        height: 504
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db949fdb4d14b5f0800000000000000
+      internalID: -741935826898478125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_62
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 476
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fcd8b950acceed0800000000000000
+      internalID: -2383307977352425611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_63
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 479
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1827de51f3821740800000000000000
+      internalID: 5121300798975191068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_64
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 455
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 074eea4e2a1421540800000000000000
+      internalID: 4977112706074993776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_65
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 471
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16b4b99c3e947210800000000000000
+      internalID: 1329861773095122462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_66
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 0
+        width: 502
+        height: 501
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cbbd886be4f57f30800000000000000
+      internalID: 4572830288573217730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_67
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 423
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dbd6a37f6aa45150800000000000000
+      internalID: 5860496410774264786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_68
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 435
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0aff733f4253580800000000000000
+      internalID: -8848125265864318723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_69
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 422
+        width: 29
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8043f2752ef526e0800000000000000
+      internalID: -1862803434052042611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_70
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 443
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab61e0e5d466f9d0800000000000000
+      internalID: -2740892453444686944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_71
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 417
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262662478d8848fc0800000000000000
+      internalID: -3493516947689676190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_72
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 135
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9f6e31df8a99010800000000000000
+      internalID: 1196172980957673898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_73
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 129
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49a8a08f2e045f40800000000000000
+      internalID: 5716209424224790863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_74
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 60
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80335d5aad71feb10800000000000000
+      internalID: 2012853786310423304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_75
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 29
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6582463d5d0b6130800000000000000
+      internalID: 3560954624359957869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_76
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 23
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc879fd48ad8b29a0800000000000000
+      internalID: -6256751503298955060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_77
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 17
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e323d5d4da41860800000000000000
+      internalID: 7499809827266379299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_78
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 19
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2debb1eb7c70ae700800000000000000
+      internalID: 570276857285164754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dado_destino_79
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 18
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2891b552c304d5b80800000000000000
+      internalID: -8404490702534534782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
