@@ -63,8 +63,11 @@ namespace TcgEngine.UI
             if (derrotadas_value != null)
                 derrotadas_value.text = player.cards_discard.Count.ToString();
 
+            //Bonus pendiente de Golpe del destino. Mientras el dado rueda no se desvela el resultado.
             if (bendicion_value != null)
-                bendicion_value.text = "Ninguna";
+                bendicion_value.text = player.next_attack_bonus > 0 && !DiceRollUI.IsRolling
+                    ? "Dado +" + player.next_attack_bonus
+                    : "Ninguna";
         }
 
         //Texto "+N" que sube y se desvanece junto al contador del mazo, y "latido" del propio contador.

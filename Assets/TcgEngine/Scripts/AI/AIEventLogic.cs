@@ -22,7 +22,7 @@ namespace TcgEngine.AI
     ///   · Facil   -> PlanRandom: carta al azar y objetivo al azar entre los validos, sin pensar.
     ///   · Medio / Dificil -> PlanLogical: evalua cada carta segun el estado de la partida y elige objetivo/elemento con logica.
     ///     Medio juega la primera carta util; Dificil juega la de mayor puntuacion.
-    /// Cartas cubiertas: ev_1, ev_5, ev_6, ev_7, ev_8, ev_9, ev_10, ev_11, ev_12, ev_13, ev_17, ev_19, ev_3.
+    /// Cartas cubiertas: ev_1, ev_5, ev_6, ev_7, ev_8, ev_9, ev_10, ev_11, ev_12, ev_13, ev_17, ev_19, ev_3, ev_16.
     /// </summary>
     public static class AIEventLogic
     {
@@ -108,6 +108,7 @@ namespace TcgEngine.AI
                 case "ev_12": return EvalStorm(g, me, opp, card);
                 case "ev_13": return EvalRitual(g, opp, card);
                 case "ev_3": return EvalDevastating(g, me, opp, card);
+                case "ev_16": return EvalDestiny(g, me, opp, card);
                 case "ev_17": return EvalEquip(g, me, opp, card, false);
                 case "ev_19": return EvalEquip(g, me, opp, card, true);
                 case "ev_1": return EvalTransmute(g, me, opp, card);
@@ -283,6 +284,22 @@ namespace TcgEngine.AI
             if (best == null)
                 return null;
             return MakePlan(g, card, best.slot, 5f + best_value * 0.1f);
+        }
+
+        //ev_16 Golpe del destino: dado que suma al proximo ataque. Solo si puede atacar ahora y no tiene ya un bonus
+        private static AIEventPlan EvalDestiny(Game g, Player me, Player opp, Card card)
+        {
+            if (me.next_attack_bonus > 0)
+                return null;
+            foreach (Card attacker in me.cards_board)
+            {
+                foreach (Card target in opp.cards_board)
+                {
+                    if (g.CanAttackTarget(attacker, target))
+                        return MakePlan(g, card, Slot.None, 5.5f);
+                }
+            }
+            return null;
         }
 
         //ev_1 Trasmutacion: busca la criatura y el elemento que mas mejoran el cruce de tipos
