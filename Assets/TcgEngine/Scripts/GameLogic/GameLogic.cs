@@ -941,6 +941,11 @@ namespace TcgEngine.Gameplay
             datt1 *= GetPendingDamageMultiplier(attacker); //Impacto devastador (ev_3): x2 al dano final, despues del cruce de tipos
             int datt2 = CalcularDañoTipo(target, attacker);
 
+            //Golpe del destino (ev_16): se suma el dado al dano final (despues de tipos y del x2) y se gasta
+            Player attacker_player = game_data.GetPlayer(attacker.player_id);
+            datt1 += attacker_player.next_attack_bonus;
+            attacker_player.next_attack_bonus = 0;
+
             Debug.Log($"🧮 Daño calculado: attacker {attacker.card_id} ({datt1}) → target {target.card_id} ({target.GetHP()} HP)");
 
             if (!skip_cost)

@@ -74,12 +74,10 @@ namespace TcgEngine.FX
 
         private void OnRoll(int value)
         {
-            GameObject fx = FXTool.DoFX(AssetData.Get().dice_roll_fx, Vector3.zero);
-            DiceRollFX dice = fx?.GetComponent<DiceRollFX>();
-            if (dice != null)
-            {
-                dice.value = value;
-            }
+            //El dado 3D del motor queda detras de la UI de WildTactics: usamos un dado dibujado en pantalla
+            Game data = GameClient.Get().GetGameData();
+            bool mine = data != null && data.current_player == GameClient.Get().GetPlayerID();
+            DiceRollUI.Show(value, mine);
         }
 
     }

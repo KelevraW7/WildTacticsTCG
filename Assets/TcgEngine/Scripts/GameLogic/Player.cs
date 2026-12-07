@@ -23,6 +23,7 @@ namespace TcgEngine
 
         public int kill_count = 0;
         public int events_drawn = 0;
+        public int next_attack_bonus = 0; //Golpe del destino (ev_16): dano extra para el proximo ataque de este jugador
 
         public Dictionary<string, Card> cards_all = new Dictionary<string, Card>(); //Dictionnary for quick access to any card by UID
 
@@ -560,6 +561,7 @@ namespace TcgEngine
             //dest.ready = source.ready;
 
             dest.kill_count = source.kill_count;
+            dest.next_attack_bonus = source.next_attack_bonus;
 
             Card.CloneDict(source.cards_all, dest.cards_all);
             Card.CloneListRef(dest.cards_all, source.cards_board, dest.cards_board);
