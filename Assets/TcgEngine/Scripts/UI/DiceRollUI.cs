@@ -24,14 +24,6 @@ namespace TcgEngine.UI
         private const float box_height = 640f;
         private const float die_y = 12f;
 
-        //Medidas de la lamina de dados (en pixeles de la imagen original, Y desde arriba)
-        private const float sheet_width = 1536f;
-        private const float sheet_height = 1024f;
-        private const float face_width = 400f;
-        private const float face_height = 480f;
-        private static readonly float[] face_center_x = { 278f, 767f, 1257f };
-        private static readonly float[] face_center_y = { 255f, 757f };
-
         public static bool IsRolling { get; private set; }
 
         private static DiceRollUI current;
@@ -207,20 +199,102 @@ namespace TcgEngine.UI
             }
         }
 
-        //Recorta las 6 caras (1-3 arriba, 4-6 abajo); en proporcion, por si Unity reescala la imagen
+        //Recorta las 6 caras (1-3 arriba, 4-6 abajo). Localiza cada dado por su transparencia,
+        //asi se puede cambiar el dibujo de la lamina sin tocar el codigo.
         private static Sprite[] SliceSheet(Texture2D sheet)
         {
-            float sx = sheet.width / sheet_width;
-            float sy = sheet.height / sheet_height;
+            int w = sheet.width;
+            int h = sheet.height;
+            Color32[] pixels = ReadPixels(sheet);
+
+            //Cortes entre dados: la linea mas vacia cerca de cada tercio (columnas) y de la mitad (filas)
+            int[] cols = { 0, EmptiestLine(pixels, w, h, w / 3, true), EmptiestLine(pixels, w, h, w * 2 / 3, true), w };
+            int mid = EmptiestLine(pixels, w, h, h / 2, false);
+
+            RectInt[] bounds = new RectInt[6];
+            int face_w = 1;
+            int face_h = 1;
+            for (int i = 0; i < 6; i++)
+            {
+                //Unity cuenta la Y desde abajo: la fila de arriba (1-3) es la mitad alta
+                int y_from = i < 3 ? mid : 0;
+                int y_to = i < 3 ? h : mid;
+                int min_x = w, min_y = h, max_x = -1, max_y = -1;
+                for (int y = y_from; y < y_to; y++)
+                {
+                    for (int x = cols[i % 3]; x < cols[i % 3 + 1]; x++)
+                    {
+                        if (pixels[y * w + x].a <= 128)
+                            continue;
+                        min_x = Mathf.Min(min_x, x);
+                        max_x = Mathf.Max(max_x, x);
+                        min_y = Mathf.Min(min_y, y);
+                        max_y = Mathf.Max(max_y, y);
+                    }
+                }
+                if (max_x < 0)
+                {
+                    min_x = cols[i % 3]; max_x = cols[i % 3 + 1] - 1;
+                    min_y = y_from; max_y = y_to - 1;
+                }
+                bounds[i] = new RectInt(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1);
+                face_w = Mathf.Max(face_w, bounds[i].width);
+                face_h = Mathf.Max(face_h, bounds[i].height);
+            }
+
+            //Todas las caras con el mismo tamano para que el dado no cambie de escala al rodar
             Sprite[] result = new Sprite[6];
             for (int i = 0; i < 6; i++)
             {
-                float x = face_center_x[i % 3] - face_width * 0.5f;
-                float y = sheet_height - face_center_y[i / 3] - face_height * 0.5f; //Unity cuenta desde abajo
-                Rect rect = new Rect(x * sx, y * sy, face_width * sx, face_height * sy);
+                float x = Mathf.Clamp(bounds[i].center.x - face_w * 0.5f, 0f, w - face_w);
+                float y = Mathf.Clamp(bounds[i].center.y - face_h * 0.5f, 0f, h - face_h);
+                Rect rect = new Rect(x, y, face_w, face_h);
                 result[i] = Sprite.Create(sheet, rect, new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
             }
             return result;
+        }
+
+        //Copia los pixeles de la textura aunque no tenga activado Read/Write
+        private static Color32[] ReadPixels(Texture2D source)
+        {
+            RenderTexture temp = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32);
+            Graphics.Blit(source, temp);
+            RenderTexture previous = RenderTexture.active;
+            RenderTexture.active = temp;
+            Texture2D copy = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+            copy.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
+            copy.Apply();
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(temp);
+            Color32[] pixels = copy.GetPixels32();
+            Destroy(copy);
+            return pixels;
+        }
+
+        //Columna (o fila) con menos pixeles visibles alrededor de la posicion esperada
+        private static int EmptiestLine(Color32[] pixels, int w, int h, int expected, bool vertical)
+        {
+            int length = vertical ? h : w;
+            int size = vertical ? w : h;
+            int margin = size / 16;
+            int best = expected;
+            int best_count = int.MaxValue;
+            for (int line = expected - margin; line <= expected + margin; line++)
+            {
+                int count = 0;
+                for (int k = 0; k < length; k++)
+                {
+                    if (pixels[vertical ? k * w + line : line * w + k].a > 128)
+                        count++;
+                }
+                bool closer = count == best_count && Mathf.Abs(line - expected) < Mathf.Abs(best - expected);
+                if (count < best_count || closer)
+                {
+                    best = line;
+                    best_count = count;
+                }
+            }
+            return best;
         }
 
         //Reutiliza los sonidos del dado del motor
