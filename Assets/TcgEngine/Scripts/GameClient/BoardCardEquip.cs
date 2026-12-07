@@ -17,6 +17,9 @@ namespace TcgEngine.Client
         public Color glow_ally;
         public Color glow_enemy;
 
+        private const float ring_width = 2f;
+        private static readonly Color ring_color = new Color(0.87f, 0.71f, 0.38f, 1f); //Dorado
+
         private Canvas canvas;
         private RectTransform rect;
 
@@ -34,6 +37,26 @@ namespace TcgEngine.Client
             //Recorte circular por malla (no usa stencil, asi que no choca con el SpriteMask de la ilustracion)
             if (equip_sprite != null && equip_sprite.GetComponent<UICircleMesh>() == null)
                 equip_sprite.gameObject.AddComponent<UICircleMesh>();
+
+            ShowRing();
+        }
+
+        //Aro dorado fino: usa el circulo que ya trae el prefab detras del arte (venia desactivado)
+        private void ShowRing()
+        {
+            if (equip_sprite == null)
+                return;
+            Image ring = equip_sprite.transform.parent.GetComponent<Image>();
+            if (ring == null || ring.sprite == null)
+                return;
+
+            ring.color = ring_color;
+            ring.enabled = true;
+
+            //El arte se encoge para dejar ver el aro (valores absolutos: no se acumulan al clonar)
+            RectTransform art = equip_sprite.rectTransform;
+            art.offsetMin = new Vector2(ring_width, ring_width);
+            art.offsetMax = new Vector2(-ring_width, -ring_width);
         }
 
         private void Update()
@@ -84,7 +107,7 @@ namespace TcgEngine.Client
                 multiplier_label.gameObject.SetActive(visible);
         }
 
-        //Texto blanco con borde negro. Se dibuja a triple resolucion y se reduce para que no salga borroso
+        //Texto blanco con borde negro fino. Se dibuja a triple resolucion y se reduce para que no salga borroso
         private Text CreateMultiplierLabel(Transform parent, float size)
         {
             const float res = 3f;
@@ -109,8 +132,8 @@ namespace TcgEngine.Client
             text.text = "x2";
 
             Outline outline = go.GetComponent<Outline>();
-            outline.effectColor = new Color(0f, 0f, 0f, 0.95f);
-            outline.effectDistance = new Vector2(2f, -2f) * res;
+            outline.effectColor = new Color(0f, 0f, 0f, 0.8f);
+            outline.effectDistance = new Vector2(1f, -1f) * (size * 0.03f * res);
             return text;
         }
 
@@ -199,7 +222,7 @@ namespace TcgEngine.Client
 
             float fade = Mathf.Clamp01((duration - timer) / 0.4f);
             text.color = new Color(1f, 1f, 1f, fade);
-            outline.effectColor = new Color(0f, 0f, 0f, 0.95f * fade);
+            outline.effectColor = new Color(0f, 0f, 0f, 0.8f * fade);
             if (timer > duration - 0.4f)
                 ((RectTransform)transform).anchoredPosition += new Vector2(0f, 60f * Time.deltaTime);
 
