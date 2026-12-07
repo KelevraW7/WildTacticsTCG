@@ -938,6 +938,7 @@ namespace TcgEngine.Gameplay
         protected virtual void ResolveAttackHit(Card attacker, Card target, bool skip_cost)
         {
             int datt1 = CalcularDañoTipo(attacker, target);
+            datt1 *= GetPendingDamageMultiplier(attacker); //Impacto devastador (ev_3): x2 al dano final, despues del cruce de tipos
             int datt2 = CalcularDañoTipo(target, attacker);
 
             Debug.Log($"🧮 Daño calculado: attacker {attacker.card_id} ({datt1}) → target {target.card_id} ({target.GetHP()} HP)");
@@ -1022,6 +1023,18 @@ namespace TcgEngine.Gameplay
             CheckForWinner();
 
             resolve_queue.ResolveAll(0.2f);
+        }
+
+        //ev_3 Impacto devastador: si el atacante lleva el equipo armado (marca attack > 0), su dano final se duplica
+        private int GetPendingDamageMultiplier(Card attacker)
+        {
+            foreach (string equip_uid in attacker.equipped_uids)
+            {
+                Card equip = game_data.GetEquipCard(equip_uid);
+                if (equip != null && equip.card_id == "equip_impacto_devastador" && equip.attack > 0)
+                    return 2;
+            }
+            return 1;
         }
 
         private int CalcularDañoTipo(Card atacante, Card objetivo)

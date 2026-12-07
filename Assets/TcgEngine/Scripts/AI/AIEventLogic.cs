@@ -22,7 +22,7 @@ namespace TcgEngine.AI
     ///   · Facil   -> PlanRandom: carta al azar y objetivo al azar entre los validos, sin pensar.
     ///   · Medio / Dificil -> PlanLogical: evalua cada carta segun el estado de la partida y elige objetivo/elemento con logica.
     ///     Medio juega la primera carta util; Dificil juega la de mayor puntuacion.
-    /// Cartas cubiertas: ev_1, ev_5, ev_6, ev_7, ev_8, ev_9, ev_10, ev_11, ev_12, ev_13, ev_17, ev_19.
+    /// Cartas cubiertas: ev_1, ev_5, ev_6, ev_7, ev_8, ev_9, ev_10, ev_11, ev_12, ev_13, ev_17, ev_19, ev_3.
     /// </summary>
     public static class AIEventLogic
     {
@@ -107,6 +107,7 @@ namespace TcgEngine.AI
                 case "ev_11": return EvalSteal(g, opp, card);
                 case "ev_12": return EvalStorm(g, me, opp, card);
                 case "ev_13": return EvalRitual(g, opp, card);
+                case "ev_3": return EvalDevastating(g, me, opp, card);
                 case "ev_17": return EvalEquip(g, me, opp, card, false);
                 case "ev_19": return EvalEquip(g, me, opp, card, true);
                 case "ev_1": return EvalTransmute(g, me, opp, card);
@@ -239,6 +240,39 @@ namespace TcgEngine.AI
                 if (!thorns)
                     value += c.GetAttack();
                 value -= c.equipped_uids.Count * 0.5f; //Repartir equipamiento
+
+                if (value > best_value)
+                {
+                    best_value = value;
+                    best = c;
+                }
+            }
+            if (best == null)
+                return null;
+            return MakePlan(g, card, best.slot, 5f + best_value * 0.1f);
+        }
+
+        //ev_3 Impacto devastador: el proximo ataque de la criatura hace el doble. Mejor en la que mas dano va a hacer
+        private static AIEventPlan EvalDevastating(Game g, Player me, Player opp, Card card)
+        {
+            if (opp.cards_board.Count == 0)
+                return null; //Nadie a quien golpear
+            Card best = null;
+            float best_value = float.MinValue;
+            foreach (Card c in ValidTargets(g, card, me.cards_board))
+            {
+                if (c.equipped_uids.Count >= Card.MaxEquipCount || c.exhausted)
+                    continue;
+
+                float value = c.GetAttack() * 2f;
+                foreach (Card enemy in opp.cards_board)
+                {
+                    int m = Matchup(c, enemy);
+                    value += m > 0 ? 1f : (m < 0 ? -1f : 0f);
+                    if (c.GetAttack() * 2 >= enemy.GetHP())
+                        value += 1f; //Con el doble de dano mata a esta criatura
+                }
+                value -= c.equipped_uids.Count * 0.5f;
 
                 if (value > best_value)
                 {
