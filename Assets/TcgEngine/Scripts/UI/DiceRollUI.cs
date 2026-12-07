@@ -117,6 +117,7 @@ namespace TcgEngine.UI
 
             subtitle_text = box.Find("Subtitle").GetComponent<TMP_Text>();
             subtitle_text.alignment = TextAlignmentOptions.Center;
+            subtitle_text.fontSize = 20f;
             subtitle_text.rectTransform.anchoredPosition = new Vector2(0f, -102f);
             subtitle_text.rectTransform.sizeDelta = new Vector2(560f, 40f);
 
