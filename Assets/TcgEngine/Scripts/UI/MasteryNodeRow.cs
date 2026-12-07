@@ -79,8 +79,7 @@ namespace TcgEngine.UI
             _ = Authenticator.Get().SaveUserData();
             Refresh();
 
-            //Avisos de la pestaña y de la colección que hay detrás
-            MasteryPanel.Get()?.RefreshPendingTabs();
+            //Avisos de la colección que hay detrás
             PokedexPanel.Get()?.OnRewardsChanged();
 
             Debug.Log($"[Mastery] Reclamado nivel {_level} de {_card_id}");

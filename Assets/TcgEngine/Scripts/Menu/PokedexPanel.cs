@@ -123,7 +123,7 @@ namespace TcgEngine.UI
                 rect.anchoredPosition = new Vector2(163f, 70f);
                 rect.sizeDelta = new Vector2(286f, 80f);
 
-                claim_badge = ShopStyle.CreateDot(rect, new Vector2(-6f, -6f), 48f);
+                claim_badge = ShopStyle.CreateDot(rect, new Vector2(-40f, -8f), 48f);
                 claim_badge_text = ShopStyle.CreateText("Count", claim_badge.transform, Vector2.zero, new Vector2(48f, 48f), style.title_font, 22, Color.white, FontStyle.Bold);
             }
 
@@ -135,9 +135,9 @@ namespace TcgEngine.UI
             }
 
             if (btn_redeem != null)
-                redeem_dot = ShopStyle.CreateDot(btn_redeem.transform, new Vector2(-8f, -8f), 26f);
+                redeem_dot = ShopStyle.CreateDot(btn_redeem.transform, new Vector2(-18f, -8f), 26f);
             if (btn_maestrias != null)
-                maestrias_dot = ShopStyle.CreateDot(btn_maestrias.transform, new Vector2(-8f, -8f), 26f);
+                maestrias_dot = ShopStyle.CreateDot(btn_maestrias.transform, new Vector2(-18f, -8f), 26f);
             if (redeem_text != null)
                 redeem_text_color = redeem_text.color;
         }

@@ -101,7 +101,7 @@ namespace TcgEngine.UI
         private void AutoSelectCurrentTier(int level)
         {
             //Si hay algo por reclamar se abre ese tier; si no, el que lleva la criatura
-            int pending = GetFirstPendingLevel(MasterySystem.MasteryTier.None);
+            int pending = GetFirstPendingLevel();
             _active_tier = MasterySystem.GetTier(pending > 0 ? pending : level);
             if (_active_tier == MasterySystem.MasteryTier.None)
                 _active_tier = MasterySystem.MasteryTier.I;
@@ -109,20 +109,11 @@ namespace TcgEngine.UI
             foreach (var t in tier_tabs)
                 t.SetSelected(t.tier == _active_tier);
 
-            RefreshPendingTabs();
             RefreshContentRows();
         }
 
-        public void RefreshPendingTabs()
-        {
-            if (_card == null) return;
-
-            foreach (var t in tier_tabs)
-                t.SetPending(GetFirstPendingLevel(t.tier) > 0);
-        }
-
-        //Primer nivel sin reclamar de un tier (None = de cualquiera). 0 si no queda ninguno.
-        private int GetFirstPendingLevel(MasterySystem.MasteryTier tier)
+        //Primer nivel con recompensa sin reclamar. 0 si no queda ninguno.
+        private int GetFirstPendingLevel()
         {
             UserData udata = Authenticator.Get()?.UserData;
             if (udata == null || _card == null) return 0;
@@ -130,8 +121,7 @@ namespace TcgEngine.UI
             int level = udata.GetMasteryLevel(_card.id);
             for (int i = 1; i <= level; i++)
             {
-                bool in_tier = tier == MasterySystem.MasteryTier.None || MasterySystem.GetTier(i) == tier;
-                if (in_tier && MasterySystem.HasRewardAt(i) && !udata.HasReward($"mastery_{_card.id}_{i}"))
+                if (MasterySystem.HasRewardAt(i) && !udata.HasReward($"mastery_{_card.id}_{i}"))
                     return i;
             }
             return 0;
