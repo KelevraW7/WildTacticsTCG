@@ -28,11 +28,6 @@ namespace TcgEngine.UI
         public DeckSelector deck_selector;
         public DeckDisplay deck_preview;
 
-        [Header("Badge maestría (botón COLECCIÓN)")]
-        [Tooltip("GO hijo del botón COLECCIÓN que contiene el punto rojo + número.")]
-        public GameObject mastery_badge_go;
-        public TMP_Text   mastery_badge_text;
-
         [Header("Abandono pendiente (cierre forzado)")]
         [Tooltip("Panel que aparece al detectar que el jugador cerró el juego en mitad de una partida Competitiva.")]
         public UIPanel pending_abandon_panel;
@@ -40,6 +35,7 @@ namespace TcgEngine.UI
         public TMP_Text pending_abandon_text;
 
         private bool starting = false;
+        private Image collection_dot;
         private static bool open_shop_on_load = false;
 
         private static MainMenu instance;
@@ -155,18 +151,32 @@ namespace TcgEngine.UI
                 // Detectar si el jugador cerró el juego a mitad de una partida Competitiva
                 CheckPendingAbandon();
 
-                RefreshMasteryBadge();
+                RefreshCollectionDot();
             }
         }
 
-        public void RefreshMasteryBadge()
+        /// <summary>Punto rojo en la pestaña COLECCIÓN si hay algo que reclamar</summary>
+        public void RefreshCollectionDot()
         {
-            if (mastery_badge_go == null) return;
-            UserData udata = Authenticator.Get()?.UserData;
-            int count = PokedexPanel.CountUnclaimedMasteryRewards(udata);
-            mastery_badge_go.SetActive(count > 0);
-            if (mastery_badge_text != null)
-                mastery_badge_text.text = count.ToString();
+            if (collection_dot == null)
+                collection_dot = CreateCollectionDot();
+            if (collection_dot != null)
+                collection_dot.gameObject.SetActive(PokedexPanel.CountClaimableCards(Authenticator.Get()?.UserData) > 0);
+        }
+
+        private Image CreateCollectionDot()
+        {
+            foreach (TabButton btn in TabButton.GetAll("menu"))
+            {
+                Text label = btn.ui_panel is PokedexPanel ? btn.GetComponentInChildren<Text>() : null;
+                if (label != null)
+                {
+                    //Pegado a la esquina de las letras, no a la del botón (que es mucho más ancho)
+                    float margin = (label.rectTransform.rect.width - label.preferredWidth) * 0.5f;
+                    return ShopStyle.CreateDot(label.transform, new Vector2(6f - margin, -14f), 22f);
+                }
+            }
+            return null;
         }
 
         /// <summary>

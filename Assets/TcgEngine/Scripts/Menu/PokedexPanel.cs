@@ -298,6 +298,7 @@ namespace TcgEngine.UI
             int count = CountClaimableCards(udata);
             claim_badge.gameObject.SetActive(count > 0);
             claim_badge_text.text = count.ToString();
+            MainMenu.Get()?.RefreshCollectionDot();
 
             // Mientras filtra, el botón se queda encendido
             ShopStyle style = ShopStyle.Get();
@@ -492,7 +493,7 @@ namespace TcgEngine.UI
         {
             filter_claimable = false;
             Hide();
-            MainMenu.Get()?.RefreshMasteryBadge();
+            MainMenu.Get()?.RefreshCollectionDot();
         }
 
         // ── Qué hay por reclamar ──────────────────────────────────────────
@@ -527,18 +528,6 @@ namespace TcgEngine.UI
                     return true;
             }
             return false;
-        }
-
-        public static int CountUnclaimedMasteryRewards(UserData udata)
-        {
-            if (udata == null) return 0;
-            int count = 0;
-            foreach (CardData card in CardData.GetAll())
-            {
-                if (HasUnclaimedMasteryReward(card, udata))
-                    count++;
-            }
-            return count;
         }
     }
 }
