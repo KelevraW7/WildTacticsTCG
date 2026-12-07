@@ -27,6 +27,7 @@ namespace TcgEngine.UI
         public static readonly Color Dim = new Color(0f, 0f, 0f, 0.85f);
 
         private static ShopStyle instance;
+        private static Sprite alert_circle;
 
         public static ShopStyle Get()
         {
@@ -155,6 +156,48 @@ namespace TcgEngine.UI
             image.sprite = panel_frame;
             image.type = Image.Type.Simple;
             image.color = Color.white;
+        }
+
+        /// <summary>
+        /// Círculo rojo de aviso en la esquina superior derecha de un elemento
+        /// </summary>
+        public static Image CreateDot(Transform parent, Vector2 corner_offset, float size)
+        {
+            Image dot = CreateImage("Dot", parent, Vector2.zero, new Vector2(size, size), AlertCircle());
+            dot.raycastTarget = false;
+            dot.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+
+            RectTransform rect = dot.rectTransform;
+            rect.anchorMin = rect.anchorMax = Vector2.one;
+            rect.anchoredPosition = corner_offset;
+            return dot;
+        }
+
+        //Rojo con borde claro, dibujado por código para no depender de un sprite
+        private static Sprite AlertCircle()
+        {
+            if (alert_circle != null)
+                return alert_circle;
+
+            const int SIZE = 64;
+            Color fill = new Color(0.83f, 0.12f, 0.10f);
+            Texture2D texture = new Texture2D(SIZE, SIZE, TextureFormat.RGBA32, false);
+            texture.wrapMode = TextureWrapMode.Clamp;
+
+            for (int x = 0; x < SIZE; x++)
+            {
+                for (int y = 0; y < SIZE; y++)
+                {
+                    float dist = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(SIZE * 0.5f, SIZE * 0.5f));
+                    Color color = Color.Lerp(fill, Cream, Mathf.Clamp01(dist - 26f));
+                    color.a = Mathf.Clamp01(SIZE * 0.5f - dist);
+                    texture.SetPixel(x, y, color);
+                }
+            }
+
+            texture.Apply();
+            alert_circle = Sprite.Create(texture, new Rect(0f, 0f, SIZE, SIZE), new Vector2(0.5f, 0.5f));
+            return alert_circle;
         }
 
         /// <summary>

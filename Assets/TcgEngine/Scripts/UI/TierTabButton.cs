@@ -35,6 +35,16 @@ namespace TcgEngine.UI
             MasteryPanel.Get()?.OnTabClicked(this);
         }
 
+        private Image pending_dot;
+
+        /// <summary>Punto rojo si en este tier queda alguna recompensa por reclamar</summary>
+        public void SetPending(bool pending)
+        {
+            if (pending_dot == null)
+                pending_dot = ShopStyle.CreateDot(transform, new Vector2(-12f, -10f), 18f);
+            pending_dot.gameObject.SetActive(pending);
+        }
+
         public void SetSelected(bool selected)
         {
             if (tab_bg != null)

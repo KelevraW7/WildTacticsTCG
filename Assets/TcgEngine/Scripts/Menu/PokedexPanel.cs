@@ -39,8 +39,8 @@ namespace TcgEngine.UI
         public GameObject    factions_group;        // GameObject padre de los IconButtons de facción
         public IconButton[] team_filters;           // .value = TeamData.id
 
-        [Header("Filtro maestría")]
-        public GameObject mastery_filter_btn;       // Botón "Subida de nivel" — asignar en Inspector
+        [Header("Filtro de recompensas")]
+        public GameObject mastery_filter_btn;       // Botón "Reclamar recompensas" — asignar en Inspector
 
         [Header("Botones de pestaña")]
         public Button btn_criaturas;
@@ -69,9 +69,17 @@ namespace TcgEngine.UI
         private const int REDEEM_COINS_GOLDEN = 200; // WC por criatura dorada
 
         // ── Estado ────────────────────────────────────────────────────────
-        private bool     show_events            = false;
-        private TeamData filter_team            = null;
-        private bool     filter_mastery_pending = false;
+        private bool     show_events      = false;
+        private TeamData filter_team      = null;
+        private bool     filter_claimable = false;  // solo cartas con algo por reclamar
+
+        // Avisos montados por código
+        private Image claim_badge;
+        private Text  claim_badge_text;
+        private Text  claim_empty_text;
+        private Image redeem_dot;
+        private Image maestrias_dot;
+        private Color redeem_text_color;
 
         private CardData    selected_card    = null;
         private VariantData selected_variant = null;
@@ -97,13 +105,48 @@ namespace TcgEngine.UI
 
             foreach (IconButton btn in team_filters)
                 btn.onClick += OnClickTeam;
+
+            BuildClaimUI();
+        }
+
+        // El botón de reclamar va fijo abajo a la izquierda, fuera de la columna de filtros
+        private void BuildClaimUI()
+        {
+            ShopStyle style = ShopStyle.Get();
+
+            if (mastery_filter_btn != null)
+            {
+                RectTransform rect = mastery_filter_btn.GetComponent<RectTransform>();
+                rect.SetParent(transform, false);
+                rect.anchorMin = rect.anchorMax = Vector2.zero;
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.anchoredPosition = new Vector2(163f, 70f);
+                rect.sizeDelta = new Vector2(286f, 80f);
+
+                claim_badge = ShopStyle.CreateDot(rect, new Vector2(-6f, -6f), 48f);
+                claim_badge_text = ShopStyle.CreateText("Count", claim_badge.transform, Vector2.zero, new Vector2(48f, 48f), style.title_font, 22, Color.white, FontStyle.Bold);
+            }
+
+            if (scroll_rect != null)
+            {
+                claim_empty_text = ShopStyle.CreateText("NothingToClaim", scroll_rect.transform, Vector2.zero, new Vector2(800f, 60f), style.text_font, 34, ShopStyle.Cream);
+                claim_empty_text.text = "No tienes recompensas por reclamar";
+                claim_empty_text.gameObject.SetActive(false);
+            }
+
+            if (btn_redeem != null)
+                redeem_dot = ShopStyle.CreateDot(btn_redeem.transform, new Vector2(-8f, -8f), 26f);
+            if (btn_maestrias != null)
+                maestrias_dot = ShopStyle.CreateDot(btn_maestrias.transform, new Vector2(-8f, -8f), 26f);
+            if (redeem_text != null)
+                redeem_text_color = redeem_text.color;
         }
 
         public override void Show(bool instant = false)
         {
             base.Show(instant);
-            show_events            = false;
-            filter_mastery_pending = false;
+            show_events      = false;
+            filter_claimable = false;
             if (!spawned) SpawnCards();
             RefreshCards();
             if (btn_criaturas != null) btn_criaturas.Select();
@@ -181,6 +224,11 @@ namespace TcgEngine.UI
 
         public void RefreshCards()
         {
+            RefreshCards(false);
+        }
+
+        private void RefreshCards(bool keep_scroll)
+        {
             if (!spawned) return;
 
             UserData    udata = Authenticator.Get()?.UserData;
@@ -188,7 +236,8 @@ namespace TcgEngine.UI
 
             int total = 0, unlocked_count = 0;
 
-            RefreshTabColors();
+            if (factions_group != null)
+                factions_group.SetActive(!show_events && !filter_claimable);
 
             foreach (CollectionCard cc in all_cards)
             {
@@ -196,10 +245,11 @@ namespace TcgEngine.UI
                 bool     is_creature = card.IsCharacter();
                 bool     is_event    = card.IsEvent();
 
-                bool tab_match     = show_events ? is_event : is_creature;
-                bool team_match    = !is_creature || filter_team == null || card.team == filter_team;
-                bool mastery_match = !filter_mastery_pending || HasUnclaimedMasteryReward(card, udata);
-                bool visible       = tab_match && team_match && mastery_match;
+                bool tab_match  = show_events ? is_event : is_creature;
+                bool team_match = !is_creature || filter_team == null || card.team == filter_team;
+
+                // El filtro de recompensas junta criaturas y eventos
+                bool visible = filter_claimable ? HasSomethingToClaim(card, udata) : tab_match && team_match;
 
                 cc.gameObject.SetActive(visible);
                 if (!visible) continue;
@@ -224,16 +274,43 @@ namespace TcgEngine.UI
 
             if (counter_text != null)
             {
-                counter_text.gameObject.SetActive(!filter_mastery_pending);
-                if (!filter_mastery_pending)
+                counter_text.gameObject.SetActive(!filter_claimable);
+                if (!filter_claimable)
                     counter_text.text = $"{unlocked_count} / {total}";
             }
+
+            if (claim_empty_text != null)
+                claim_empty_text.gameObject.SetActive(filter_claimable && total == 0);
+
+            RefreshClaimButton(udata);
 
             update_grid       = true;
             update_grid_timer = 0f;
 
-            if (scroll_rect != null)
+            if (scroll_rect != null && !keep_scroll)
                 scroll_rect.verticalNormalizedPosition = 1f;
+        }
+
+        private void RefreshClaimButton(UserData udata)
+        {
+            if (claim_badge == null) return;
+
+            int count = CountClaimableCards(udata);
+            claim_badge.gameObject.SetActive(count > 0);
+            claim_badge_text.text = count.ToString();
+
+            // Mientras filtra, el botón se queda encendido
+            ShopStyle style = ShopStyle.Get();
+            Image image = mastery_filter_btn.GetComponent<Image>();
+            image.sprite = filter_claimable ? style.button_hover : style.button;
+        }
+
+        /// <summary>Tras reclamar algo: actualiza el filtro, el número y los puntos rojos.</summary>
+        public void OnRewardsChanged()
+        {
+            RefreshCards(true);
+            RefreshRedeemUI();
+            RefreshMaestrias();
         }
 
         // ── Callbacks ─────────────────────────────────────────────────────
@@ -285,14 +362,20 @@ namespace TcgEngine.UI
             redeem_panel.SetActive(true);
 
             if (redeem_text != null)
+            {
                 redeem_text.text = $"{qty} / {REDEEM_THRESHOLD}";
+                redeem_text.color = qty >= REDEEM_THRESHOLD ? ShopStyle.Gold : redeem_text_color;
+            }
+
+            if (redeem_dot != null)
+                redeem_dot.gameObject.SetActive(qty >= REDEEM_THRESHOLD);
 
             if (redeem_hint_text != null)
             {
                 bool is_golden = selected_card.team != null &&
                                  selected_card.team.id.ToLower() == "gold";
                 int reward = is_golden ? REDEEM_COINS_GOLDEN : REDEEM_COINS_NORMAL;
-                redeem_hint_text.text = $"Cada 10 copias extra = {reward} WC\n(Siempre conservarás 1 copia)";
+                redeem_hint_text.text = $"Con {REDEEM_THRESHOLD} copias = {reward} WC\n(Siempre conservarás 1 copia)";
             }
 
             if (btn_redeem != null)
@@ -338,8 +421,7 @@ namespace TcgEngine.UI
 
             Debug.Log($"[Pokedex] Canje: {selected_card.title} → -{REDEEM_THRESHOLD - 1} copias, +{reward} WC");
 
-            RefreshCards();
-            RefreshRedeemUI();
+            OnRewardsChanged();
         }
 
         private void OnClickTeam(IconButton btn)
@@ -353,26 +435,19 @@ namespace TcgEngine.UI
 
         public void OnClickCreatures()
         {
-            show_events = false;
-            if (factions_group != null) factions_group.SetActive(true);
+            show_events      = false;
+            filter_claimable = false;
             RefreshCards();
         }
 
         public void OnClickEvents()
         {
-            show_events = true;
-            filter_team            = null;
-            filter_mastery_pending = false;
-            if (factions_group != null) factions_group.SetActive(false);
+            show_events      = true;
+            filter_team      = null;
+            filter_claimable = false;
             if (team_filters.Length > 0)
                 IconButton.DeactivateAll(team_filters[0].group);
             RefreshCards();
-        }
-
-        private void RefreshTabColors()
-        {
-            if (mastery_filter_btn != null)
-                mastery_filter_btn.SetActive(!show_events);
         }
 
         // ── Maestrías ─────────────────────────────────────────────────────
@@ -395,6 +470,9 @@ namespace TcgEngine.UI
                 int level = udata?.GetMasteryLevel(selected_card.id) ?? 0;
                 maestrias_badge.SetMastery(level);
             }
+
+            if (maestrias_dot != null)
+                maestrias_dot.gameObject.SetActive(HasUnclaimedMasteryReward(selected_card, Authenticator.Get()?.UserData));
         }
 
         public void OnClickMaestrias()
@@ -403,24 +481,41 @@ namespace TcgEngine.UI
             MasteryPanel.Get()?.ShowForCard(selected_card);
         }
 
+        // Botón "Reclamar recompensas" (el nombre se mantiene porque está conectado en la escena)
         public void OnClickFilterMastery()
         {
-            filter_mastery_pending = !filter_mastery_pending;
-            // Al activar el filtro, forzar vista Criaturas
-            if (filter_mastery_pending && show_events)
-                OnClickCreatures();
-            else
-                RefreshCards();
+            filter_claimable = !filter_claimable;
+            RefreshCards();
         }
 
         public void OnClickBack()
         {
-            filter_mastery_pending = false;
+            filter_claimable = false;
             Hide();
             MainMenu.Get()?.RefreshMasteryBadge();
         }
 
-        // ── Helper maestría ───────────────────────────────────────────────
+        // ── Qué hay por reclamar ──────────────────────────────────────────
+
+        /// <summary>Carta tuya con copias para canjear o con recompensas de maestría.</summary>
+        public static bool HasSomethingToClaim(CardData card, UserData udata)
+        {
+            if (udata == null || !(card.IsCharacter() || card.IsEvent())) return false;
+            int qty = udata.GetCardQuantity(card.id, VariantData.GetDefault().id, true);
+            if (qty <= 0) return false;
+            return qty >= REDEEM_THRESHOLD || HasUnclaimedMasteryReward(card, udata);
+        }
+
+        public static int CountClaimableCards(UserData udata)
+        {
+            int count = 0;
+            foreach (CardData card in CardData.GetAll())
+            {
+                if (HasSomethingToClaim(card, udata))
+                    count++;
+            }
+            return count;
+        }
 
         public static bool HasUnclaimedMasteryReward(CardData card, UserData udata)
         {
@@ -428,7 +523,7 @@ namespace TcgEngine.UI
             int level = udata.GetMasteryLevel(card.id);
             for (int i = 1; i <= level; i++)
             {
-                if (!udata.HasReward($"mastery_{card.id}_{i}"))
+                if (MasterySystem.HasRewardAt(i) && !udata.HasReward($"mastery_{card.id}_{i}"))
                     return true;
             }
             return false;
