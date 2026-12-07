@@ -54,7 +54,6 @@ namespace TcgEngine.Client
             RectTransform hint = ShopStyle.CreateRect("NewCardsHint", back.transform.parent, new Vector2(0f, 170f), new Vector2(1200f, 60f));
             hint.anchorMin = hint.anchorMax = new Vector2(0.5f, 0f);
             new_cards_hint = ShopStyle.CreateText("Text", hint, Vector2.zero, hint.sizeDelta, style.text_font, 34, ShopStyle.Cream);
-            new_cards_hint.text = "Las cartas nuevas se suman a tu colección y ya pueden aparecer en tus partidas.";
             new_cards_hint.horizontalOverflow = HorizontalWrapMode.Overflow;
             new_cards_hint.enabled = false;
 
@@ -134,6 +133,12 @@ namespace TcgEngine.Client
                 return;
 
             counting_events = pack.type == PackType.AllEvents;
+
+            //En partida salen todos los eventos, se tengan o no: ahí no se promete nada de las partidas
+            if (new_cards_hint != null)
+                new_cards_hint.text = counting_events
+                    ? "Las cartas nuevas se suman a tu colección."
+                    : "Las cartas nuevas se suman a tu colección y ya pueden aparecer en tus partidas.";
 
             UserData udata = Authenticator.Get().UserData;
             VariantData def = VariantData.GetDefault();

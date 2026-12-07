@@ -111,6 +111,11 @@ namespace TcgEngine.UI
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
 
+        public void SetVisible(bool visible)
+        {
+            root.gameObject.SetActive(visible);
+        }
+
         public void SetAmount(int amount)
         {
             label.text = amount + " WC";

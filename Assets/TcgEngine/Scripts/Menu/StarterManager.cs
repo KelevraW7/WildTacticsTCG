@@ -18,6 +18,7 @@ namespace TcgEngine
         private const string STARTER_EVENTS_V3_ID = "starter_events_v3"; // +ev_6 (Maldición del Vacío)
         private const string STARTER_EVENTS_V4_ID = "starter_events_v4"; // +ev_11 (Espionaje Militar)
         private const string STARTER_EVENTS_V5_ID = "starter_events_v5"; // +ev_12, ev_13, ev_10
+        private const string STARTER_EVENTS_V6_ID = "starter_events_v6"; // +ev_1, ev_3, ev_16, ev_17, ev_19
 
         // ── IDs de las 26 cartas iniciales ────────────────────────────────────
         // VOLAR:      Cuervo-fuego=2, Águila-agua=4, Búho-agua=6, Águila-planta=7
@@ -42,6 +43,8 @@ namespace TcgEngine
         private static readonly string[] PATCH_V2_IDS = new string[] { "4", "48" };
 
         // ── Cartas de evento desbloqueadas por defecto ────────────────────────
+        // Colección base: los 14 primeros eventos. Los que se creen después NO se
+        // añaden aquí, se consiguen en el pack de eventos.
         private static readonly string[] DEFAULT_EVENT_IDS = new string[]
         {
             "ev_5",   // Bendición de los Ancestros (instante)
@@ -53,12 +56,18 @@ namespace TcgEngine
             "ev_7",   // Volcán (Escenario Fuego)
             "ev_8",   // Maremoto (Escenario Agua)
             "ev_9",   // Jungla (Escenario Planta)
+            "ev_1",   // Trasmutación elemental
+            "ev_3",   // Impacto devastador
+            "ev_16",  // Golpe del destino
+            "ev_17",  // Hachas de poder
+            "ev_19",  // Armadura de espinas
         };
 
         private static readonly string[] PATCH_EVENTS_V2_IDS  = new string[] { "ev_5" };
         private static readonly string[] PATCH_EVENTS_V3_IDS  = new string[] { "ev_6" };
         private static readonly string[] PATCH_EVENTS_V4_IDS  = new string[] { "ev_11" };
         private static readonly string[] PATCH_EVENTS_V5_IDS  = new string[] { "ev_12", "ev_13", "ev_10" };
+        private static readonly string[] PATCH_EVENTS_V6_IDS  = new string[] { "ev_1", "ev_3", "ev_16", "ev_17", "ev_19" };
 
         // ── Colección completa (60 criaturas) para admin ──────────────────────
         private static readonly string[] ALL_CREATURE_IDS = new string[]
@@ -175,6 +184,20 @@ namespace TcgEngine
                 udata.AddReward(STARTER_EVENTS_V5_ID);
                 saved = true;
                 Debug.Log("[StarterManager] Parche eventos v5 aplicado: +ev_12, ev_13, ev_10.");
+            }
+
+            // ── Parche eventos v6: completa la colección base de 14 ──────────────
+            if (!udata.HasReward(STARTER_EVENTS_V6_ID))
+            {
+                string variant = VariantData.GetDefault()?.id ?? "";
+                foreach (string id in PATCH_EVENTS_V6_IDS)
+                {
+                    if (udata.GetCardQuantity(id, variant, true) == 0)
+                        udata.AddCard(id, variant, 1);
+                }
+                udata.AddReward(STARTER_EVENTS_V6_ID);
+                saved = true;
+                Debug.Log("[StarterManager] Parche eventos v6 aplicado: +ev_1, ev_3, ev_16, ev_17, ev_19.");
             }
 
             if (saved)
