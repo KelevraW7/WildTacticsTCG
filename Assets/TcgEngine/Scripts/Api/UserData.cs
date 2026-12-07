@@ -32,6 +32,9 @@ namespace TcgEngine
         public int defeats;
         public int competitive_victories;
         public int competitive_defeats;
+        //OptionalField: las partidas guardadas antes de existir estos campos siguen cargando
+        [System.Runtime.Serialization.OptionalField] public int draws;
+        [System.Runtime.Serialization.OptionalField] public int competitive_draws;
 
         public UserCardData[] cards;
         public UserCardData[] packs;

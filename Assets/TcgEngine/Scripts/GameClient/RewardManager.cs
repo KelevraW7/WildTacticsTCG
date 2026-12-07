@@ -88,7 +88,7 @@ namespace TcgEngine.Client
                 PlayerPrefs.Save();
 
                 // Actualizar estadísticas de partida
-                UpdateMatchStats(player_won, ai_level);
+                UpdateMatchStats(player_won, is_draw, ai_level);
 
                 // XP: en empate, punto intermedio entre victoria y derrota
                 int xp_base;
@@ -140,7 +140,7 @@ namespace TcgEngine.Client
         /// Actualiza victorias/partidas en UserData y comprueba si se deben
         /// desbloquear avatares automáticamente por estadísticas.
         /// </summary>
-        private async void UpdateMatchStats(bool player_won, int ai_level)
+        private async void UpdateMatchStats(bool player_won, bool is_draw, int ai_level)
         {
             UserData udata = Authenticator.Get()?.UserData;
             int retries = 0;
@@ -158,7 +158,13 @@ namespace TcgEngine.Client
 
             udata.matches++;
             bool is_competitive = ai_level >= 10;
-            if (player_won)
+            if (is_draw)
+            {
+                udata.draws++;
+                if (is_competitive)
+                    udata.competitive_draws++;
+            }
+            else if (player_won)
             {
                 udata.victories++;
                 if (is_competitive)
@@ -186,7 +192,7 @@ namespace TcgEngine.Client
                 }
             }
 
-            if (any_unlocked || player_won)
+            if (any_unlocked || player_won || is_draw)
                 await Authenticator.Get().SaveUserData();
         }
 

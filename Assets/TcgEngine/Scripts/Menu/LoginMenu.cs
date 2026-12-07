@@ -62,7 +62,129 @@ namespace TcgEngine.UI
                 SelectField(login_password);
             }
 
+            ApplyStyle();
             RefreshLogin();
+        }
+
+        // ── Aspecto del kit WildTactics, montado por código ───────────────────
+
+        private void ApplyStyle()
+        {
+            ShopStyle style = ShopStyle.Get();
+            Transform canvas = login_panel.transform.parent;
+
+            Transform background = canvas.Find("Background");
+            if (background != null)
+            {
+                Image image = background.GetComponent<Image>();
+                image.sprite = style.background;
+                image.color = Color.white;
+            }
+
+            style.SkinCloseButton(canvas.Find("QuitButton"), 60f);
+            StyleLoginPanel(style, login_panel.transform);
+
+            StyleDialog(style, register_panel.transform, "RegisterBtn", "REGISTRAR");
+            StyleDialog(style, canvas.Find("RecoverPanel"), "ConfirmBtn", "ACEPTAR");
+            StyleDialog(style, canvas.Find("RecoConfirmPanel"), "ConfirmBtn", "ACEPTAR");
+
+            ShopStyle.SkinText(error_msg, style.text_font, 26, ShopStyle.Warning);
+            ShopStyle.Place(error_msg.transform, new Vector2(0f, -340f), new Vector2(800f, 50f));
+
+            Text test_text = test_area.GetComponent<Text>();
+            if (test_text != null)
+            {
+                ShopStyle.SkinText(test_text, style.text_font, 24, new Color(ShopStyle.Cream.r, ShopStyle.Cream.g, ShopStyle.Cream.b, 0.6f));
+                ShopStyle.Place(test_area.transform, new Vector2(0f, -400f), new Vector2(700f, 90f));
+            }
+        }
+
+        private void StyleLoginPanel(ShopStyle style, Transform panel)
+        {
+            ShopStyle.Place(panel, new Vector2(0f, -90f), new Vector2(620f, 440f));
+            style.SkinFrame(panel);
+
+            Transform title = panel.Find("Title");
+            if (title != null)
+            {
+                Text text = title.GetComponent<Text>();
+                ShopStyle.SkinText(text, style.title_font, 34, ShopStyle.Gold, FontStyle.Bold);
+                text.text = "INICIAR SESIÓN";
+                ShopStyle.Place(title, new Vector2(0f, 183f), new Vector2(540f, 60f));
+            }
+
+            //En modo test no hay contraseña: el usuario se centra en el hueco
+            bool has_password = login_password.gameObject.activeSelf;
+            ShopStyle.Place(login_user.transform, new Vector2(0f, has_password ? 55f : 30f), new Vector2(440f, 60f));
+            ShopStyle.Place(login_password.transform, new Vector2(0f, -18f), new Vector2(440f, 60f));
+            style.SkinInput(login_user);
+            style.SkinInput(login_password);
+
+            Transform button = login_button.transform;
+            style.SkinButton(button, new Vector2(280f, 84f), "ENTRAR", 28);
+            button.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -105f);
+
+            StyleLink(style, login_bottom.transform.Find("Forgotten"), -160f, 240f);
+            StyleLink(style, login_bottom.transform.Find("Register"), 180f, 180f);
+        }
+
+        private void StyleLink(ShopStyle style, Transform link, float x, float width)
+        {
+            if (link == null)
+                return;
+
+            ShopStyle.Place(link, new Vector2(x, 0f), new Vector2(width, 40f));
+            Text text = link.GetComponent<Text>();
+            ShopStyle.SkinText(text, style.text_font, 22, ShopStyle.Cream);
+            if (text != null)
+                text.alignment = TextAnchor.MiddleCenter;
+        }
+
+        //Ventanas de registro y recuperación (solo se usan con servidor)
+        private void StyleDialog(ShopStyle style, Transform window, string button_name, string button_label)
+        {
+            if (window == null)
+                return;
+
+            Image dim = window.GetComponent<Image>();
+            if (dim != null)
+            {
+                dim.sprite = null;
+                dim.color = ShopStyle.Dim;
+            }
+
+            foreach (Text text in window.GetComponentsInChildren<Text>(true))
+            {
+                if (text.transform.parent == window)
+                    ShopStyle.SkinText(text, style.text_font, 28, ShopStyle.Cream);
+            }
+
+            foreach (InputField field in window.GetComponentsInChildren<InputField>(true))
+                style.SkinInput(field);
+
+            style.SkinButton(window.Find(button_name), new Vector2(280f, 84f), button_label, 26);
+
+            Transform box = window.Find("Box");
+            if (box == null)
+                return;
+            style.SkinFrame(box);
+
+            //Título y botón de cerrar dentro de la cabecera del marco
+            RectTransform box_rect = box.GetComponent<RectTransform>();
+            float header_y = box_rect.anchoredPosition.y + box_rect.sizeDelta.y * 0.42f;
+            float right_x = box_rect.anchoredPosition.x + box_rect.sizeDelta.x * 0.5f - 55f;
+
+            Transform title = window.Find("Title");
+            if (title != null)
+            {
+                ShopStyle.SkinText(title.GetComponent<Text>(), style.title_font, 32, ShopStyle.Gold, FontStyle.Bold);
+                title.GetComponent<RectTransform>().anchoredPosition = new Vector2(box_rect.anchoredPosition.x, header_y);
+            }
+
+            Transform back = window.Find("Back");
+            style.SkinCloseButton(back, 56f);
+            if (back != null)
+                back.GetComponent<RectTransform>().anchoredPosition = new Vector2(right_x, header_y);
         }
 
         void Update()

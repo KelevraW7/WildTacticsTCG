@@ -31,6 +31,97 @@ namespace TcgEngine.UI
             base.Awake();
             instance = this;
             InitLines();
+            ApplyStyle();
+        }
+
+        //Aspecto del kit WildTactics, montado por código
+        private void ApplyStyle()
+        {
+            ShopStyle style = ShopStyle.Get();
+
+            Image dim = GetComponent<Image>();
+            if (dim != null)
+                dim.color = ShopStyle.Dim;
+
+            Transform box = transform.Find("Box");
+            ShopStyle.Place(box, new Vector2(0f, -40f), new Vector2(1040f, 780f));
+            style.SkinFrame(box);
+
+            Text title = ShopStyle.CreateText("Title", box, new Vector2(0f, 326f), new Vector2(600f, 70f), style.title_font, 42, ShopStyle.Gold, FontStyle.Bold);
+            title.text = "AMIGOS";
+
+            Transform bar = box.Find("Bar");
+            if (bar != null)
+                bar.gameObject.SetActive(false);
+
+            Transform close = box.Find("Close");
+            style.SkinCloseButton(close, 56f);
+            if (close != null)
+                close.GetComponent<RectTransform>().anchoredPosition = new Vector2(-55f, -64f);
+
+            SkinTab(style, friends_tab, "MIS AMIGOS", -150f);
+            SkinTab(style, requests_tab, "PETICIONES", 150f);
+
+            Image list = friend_scroll.GetComponent<Image>();
+            if (list != null)
+                list.color = Color.clear;
+            RectTransform list_rect = friend_scroll.GetComponent<RectTransform>();
+            list_rect.offsetMin = new Vector2(30f, 120f);
+            list_rect.offsetMax = new Vector2(-30f, -230f);
+
+            if (test_msg != null)
+            {
+                ShopStyle.Place(test_msg.transform, new Vector2(0f, -20f), new Vector2(760f, 200f));
+                ShopStyle.SkinText(test_msg, style.text_font, 30, ShopStyle.Cream);
+                test_msg.alignment = TextAnchor.MiddleCenter;
+            }
+
+            Transform line = box.Find("Line");
+            if (line != null)
+            {
+                Image image = line.GetComponent<Image>();
+                image.sprite = null;
+                image.color = new Color(ShopStyle.Bronze.r, ShopStyle.Bronze.g, ShopStyle.Bronze.b, 0.6f);
+                ShopStyle.Place(line, new Vector2(0f, -280f), new Vector2(940f, 2f));
+            }
+
+            ShopStyle.Place(friend_input.transform, new Vector2(-215f, -330f), new Vector2(420f, 60f));
+            style.SkinInput(friend_input);
+
+            Transform add = box.Find("Add");
+            style.SkinButton(add, new Vector2(200f, 70f), "AÑADIR", 22);
+            Transform remove = box.Find("Remove");
+            style.SkinButton(remove, new Vector2(200f, 70f), "ELIMINAR", 22);
+            if (add != null)
+                add.GetComponent<RectTransform>().anchoredPosition = new Vector2(115f, -330f);
+            if (remove != null)
+                remove.GetComponent<RectTransform>().anchoredPosition = new Vector2(330f, -330f);
+
+            ShopStyle.SkinText(error, style.text_font, 26, ShopStyle.Warning);
+        }
+
+        //La pestaña activa se marca con el botón iluminado
+        private void SkinTab(ShopStyle style, TabButton tab, string label, float x)
+        {
+            ShopStyle.Place(tab.transform, new Vector2(x, 170f), new Vector2(280f, 76f));
+
+            Image image = tab.GetComponent<Image>();
+            image.sprite = style.button;
+            image.color = Color.white;
+
+            if (tab.highlight != null)
+            {
+                Image glow = tab.highlight.GetComponent<Image>();
+                glow.sprite = style.button_hover;
+                glow.color = Color.white;
+            }
+
+            Text text = tab.GetComponentInChildren<Text>(true);
+            if (text != null)
+            {
+                ShopStyle.SkinText(text, style.title_font, 22, ShopStyle.Cream, FontStyle.Bold);
+                text.text = label;
+            }
         }
 
         protected override void Start()
