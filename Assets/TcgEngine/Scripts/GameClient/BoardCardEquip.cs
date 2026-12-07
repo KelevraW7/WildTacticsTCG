@@ -24,6 +24,8 @@ namespace TcgEngine.Client
         private bool focus;
         private float target_alpha = 0f;
 
+        private Text multiplier_label;  //"x2" sobre el circulo (Impacto devastador)
+
         void Awake()
         {
             canvas = GetComponentInParent<Canvas>();
@@ -63,6 +65,7 @@ namespace TcgEngine.Client
                 this.equip = equip;
                 equip_sprite.sprite = equip.CardData.GetBoardArt(equip.VariantData);
                 equip_hp.text = equip.GetHP().ToString();
+                ShowMultiplier(equip.card_id == "equip_impacto_devastador");
 
                 if (!gameObject.activeSelf)
                     gameObject.SetActive(true);
@@ -71,6 +74,66 @@ namespace TcgEngine.Client
             {
                 Hide();
             }
+        }
+
+        private void ShowMultiplier(bool visible)
+        {
+            if (visible && multiplier_label == null)
+                multiplier_label = CreateMultiplierLabel(transform, 24f);
+            if (multiplier_label != null && multiplier_label.gameObject.activeSelf != visible)
+                multiplier_label.gameObject.SetActive(visible);
+        }
+
+        //Texto blanco con borde negro. Se dibuja a triple resolucion y se reduce para que no salga borroso
+        private Text CreateMultiplierLabel(Transform parent, float size)
+        {
+            const float res = 3f;
+            GameObject go = new GameObject("Multiplier", typeof(RectTransform), typeof(Text), typeof(Outline));
+            go.layer = gameObject.layer;
+            go.transform.SetParent(parent, false);
+
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(size * 3f, size * 2f) * res;
+            rt.localScale = Vector3.one / res;
+
+            Text text = go.GetComponent<Text>();
+            text.font = equip_hp.font;
+            text.fontSize = Mathf.RoundToInt(size * res);
+            text.fontStyle = FontStyle.Bold;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.color = Color.white;
+            text.raycastTarget = false;
+            text.text = "x2";
+
+            Outline outline = go.GetComponent<Outline>();
+            outline.effectColor = new Color(0f, 0f, 0f, 0.95f);
+            outline.effectDistance = new Vector2(2f, -2f) * res;
+            return text;
+        }
+
+        //Al atacar con el equipo: "x2" grande sobre la carta atacante
+        private void OnAttackStart(Card attacker, Card target)
+        {
+            if (equip == null || attacker == null || equip.card_id != "equip_impacto_devastador")
+                return;
+            if (!attacker.equipped_uids.Contains(equip.uid))
+                return;
+
+            //Cuelga de la carta (no del circulo) para que siga visible cuando el equipo se descarta
+            Text popup = CreateMultiplierLabel(transform.parent, 72f);
+            popup.name = "MultiplierPopup";
+            popup.transform.SetAsLastSibling();
+            popup.gameObject.AddComponent<EquipMultiplierPopup>();
+        }
+
+        void OnEnable()
+        {
+            GameClient client = GameClient.Get();
+            if (client != null)
+                client.onAttackStart += OnAttackStart;
         }
 
         public void Hide()
@@ -104,6 +167,44 @@ namespace TcgEngine.Client
         void OnDisable()
         {
             focus = false;
+            GameClient client = GameClient.Get();
+            if (client != null)
+                client.onAttackStart -= OnAttackStart;
+        }
+    }
+
+    /// <summary>Animacion del "x2": aparece de golpe, se mantiene y se desvanece subiendo.</summary>
+    public class EquipMultiplierPopup : MonoBehaviour
+    {
+        private const float duration = 1.4f;
+
+        private Text text;
+        private Outline outline;
+        private Vector3 base_scale;
+        private float timer = 0f;
+
+        void Start()
+        {
+            text = GetComponent<Text>();
+            outline = GetComponent<Outline>();
+            base_scale = transform.localScale;
+        }
+
+        void Update()
+        {
+            timer += Time.deltaTime;
+
+            float appear = Mathf.Clamp01(timer / 0.2f);
+            transform.localScale = base_scale * Mathf.Lerp(2f, 1f, appear);
+
+            float fade = Mathf.Clamp01((duration - timer) / 0.4f);
+            text.color = new Color(1f, 1f, 1f, fade);
+            outline.effectColor = new Color(0f, 0f, 0f, 0.95f * fade);
+            if (timer > duration - 0.4f)
+                ((RectTransform)transform).anchoredPosition += new Vector2(0f, 60f * Time.deltaTime);
+
+            if (timer >= duration)
+                Destroy(gameObject);
         }
     }
 }
