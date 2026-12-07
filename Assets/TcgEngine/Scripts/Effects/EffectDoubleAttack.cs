@@ -7,8 +7,8 @@ namespace TcgEngine
 {
     /// <summary>
     /// Impacto devastador (ev_3): efecto de un equipo de un solo uso.
-    ///   revert = false (OnBeforeAttack): duplica el ataque del portador. El extra se guarda en el propio equipo (caster.attack).
-    ///   revert = true  (OnAfterAttack):  devuelve el ataque del portador a su valor y consume (descarta) el equipo.
+    ///   revert = false (OnBeforeAttack): arma el equipo (marca caster.attack = 1). GameLogic duplica entonces el dano final del ataque.
+    ///   revert = true  (OnAfterAttack):  desarma y consume (descarta) el equipo.
     /// </summary>
 
     [CreateAssetMenu(fileName = "effect", menuName = "TcgEngine/Effect/DoubleAttack", order = 10)]
@@ -20,16 +20,10 @@ namespace TcgEngine
         {
             if (!revert)
             {
-                if (caster.attack == 0)
-                {
-                    int bonus = target.GetAttack();
-                    caster.attack = bonus;
-                    target.attack += bonus;
-                }
+                caster.attack = 1;
             }
             else
             {
-                target.attack = Mathf.Max(target.attack - caster.attack, 0);
                 caster.attack = 0;
                 logic.DiscardCard(caster);
             }
