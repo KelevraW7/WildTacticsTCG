@@ -40,6 +40,7 @@ namespace TcgEngine.UI
         public TMP_Text pending_abandon_text;
 
         private bool starting = false;
+        private static bool open_shop_on_load = false;
 
         private static MainMenu instance;
 
@@ -112,6 +113,25 @@ namespace TcgEngine.UI
             //FriendPanel.Get().Show();
         }
 
+        /// <summary>La próxima vez que se cargue el menú, abrirlo en la pestaña TIENDA</summary>
+        public static void OpenShopOnLoad()
+        {
+            open_shop_on_load = true;
+        }
+
+        private void OpenShopTab()
+        {
+            open_shop_on_load = false;
+            foreach (TabButton btn in TabButton.GetAll("menu"))
+            {
+                if (btn.ui_panel is PackPanel)
+                {
+                    btn.Activate();
+                    return;
+                }
+            }
+        }
+
         public async void RefreshUserData()
         {
             UserData user = await Authenticator.Get().LoadUserData();
@@ -122,6 +142,9 @@ namespace TcgEngine.UI
 
                 AvatarData avatar = AvatarData.Get(user.avatar);
                 this.avatar.SetAvatar(avatar);
+
+                if (open_shop_on_load)
+                    OpenShopTab();
 
                 // Colección inicial (solo la primera vez)
                 await StarterManager.TryGiveStarter(user);

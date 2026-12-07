@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.UI;
+using TcgEngine.UI;
 
 namespace TcgEngine.Client
 {
@@ -14,12 +16,96 @@ namespace TcgEngine.Client
         public GameObject card_prefab;
 
         private bool revealing = false;
+        private Text new_cards_hint;
 
         private static OpenPackMenu instance;
 
         void Awake()
         {
             instance = this;
+        }
+
+        void Start()
+        {
+            ApplyStyle();
+        }
+
+        //Fondo, botón de volver y aviso de cartas nuevas con el estilo del juego
+        private void ApplyStyle()
+        {
+            ShopStyle style = ShopStyle.Get();
+            if (style == null)
+                return;
+
+            SetBackground(style);
+
+            GameObject back = GameObject.Find("Back");
+            if (back == null)
+                return;
+
+            StyleBackButton(style, back);
+
+            RectTransform hint = ShopStyle.CreateRect("NewCardsHint", back.transform.parent, new Vector2(0f, 170f), new Vector2(1200f, 60f));
+            hint.anchorMin = hint.anchorMax = new Vector2(0.5f, 0f);
+            new_cards_hint = ShopStyle.CreateText("Text", hint, Vector2.zero, hint.sizeDelta, style.text_font, 34, ShopStyle.Cream);
+            new_cards_hint.text = "Las cartas nuevas se suman a tu colección y ya pueden aparecer en tus partidas.";
+            new_cards_hint.horizontalOverflow = HorizontalWrapMode.Overflow;
+            new_cards_hint.enabled = false;
+        }
+
+        private void SetBackground(ShopStyle style)
+        {
+            Transform bg = transform.Find("BG");
+            SpriteRenderer render = bg != null ? bg.GetComponent<SpriteRenderer>() : null;
+            Camera cam = Camera.main;
+            if (render == null || cam == null)
+                return;
+
+            render.sprite = style.background;
+            render.drawMode = SpriteDrawMode.Simple;
+            render.color = Color.white;
+
+            //Cubrir toda la pantalla sin deformar la imagen
+            float height = cam.orthographicSize * 2f;
+            float width = height * cam.aspect;
+            Vector3 size = style.background.bounds.size;
+            float scale = Mathf.Max(width / size.x, height / size.y);
+            bg.localScale = new Vector3(scale, scale, 1f);
+            bg.position = new Vector3(cam.transform.position.x, cam.transform.position.y, bg.position.z);
+        }
+
+        private void StyleBackButton(ShopStyle style, GameObject back)
+        {
+            for (int i = 0; i < back.transform.childCount; i++)
+                back.transform.GetChild(i).gameObject.SetActive(false); //Flecha antigua
+
+            RectTransform rect = back.GetComponent<RectTransform>();
+            rect.sizeDelta = new Vector2(240f, 84f);
+            rect.anchoredPosition = new Vector2(150f, 70f);
+
+            Image image = back.GetComponent<Image>();
+            image.sprite = style.button;
+            image.type = Image.Type.Simple;
+            image.color = Color.white;
+
+            Button button = back.GetComponent<Button>();
+            if (button != null)
+            {
+                button.transition = Selectable.Transition.SpriteSwap;
+                SpriteState state = new SpriteState();
+                state.highlightedSprite = style.button_hover;
+                state.pressedSprite = style.button_hover;
+                button.spriteState = state;
+            }
+
+            Text label = ShopStyle.CreateText("Label", back.transform, Vector2.zero, rect.sizeDelta, style.title_font, 32, ShopStyle.Cream, FontStyle.Bold);
+            label.text = "VOLVER";
+        }
+
+        public void ShowNewCardsHint()
+        {
+            if (new_cards_hint != null)
+                new_cards_hint.enabled = true;
         }
 
         void Update()
@@ -268,6 +354,8 @@ namespace TcgEngine.Client
         {
             revealing = false;
             HandPackArea.Get().Lock(false);
+            if (new_cards_hint != null)
+                new_cards_hint.enabled = false;
             foreach (PackCard card in PackCard.GetAll())
             {
                 card.Remove();
@@ -276,6 +364,7 @@ namespace TcgEngine.Client
 
         public void OnClickBack()
         {
+            MainMenu.OpenShopOnLoad();
             SceneNav.GoTo("Menu");
         }
 
