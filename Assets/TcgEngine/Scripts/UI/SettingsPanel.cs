@@ -21,6 +21,8 @@ namespace TcgEngine.UI
         public Text quality_txt;
         public Text resolution_txt;
 
+        private const float ROW_WIDTH = 640f;
+
         public static HashSet<string> reso_hash = new HashSet<string>();
         public static List<Resolution> resolutions = new List<Resolution>();
         private bool refreshing = false;
@@ -31,6 +33,78 @@ namespace TcgEngine.UI
         {
             base.Awake();
             instance = this;
+            ApplyStyle();
+        }
+
+        //Aspecto del kit WildTactics, montado por código
+        private void ApplyStyle()
+        {
+            ShopStyle style = ShopStyle.Get();
+
+            RectTransform frame = ShopStyle.CreateImage("Frame", transform, new Vector2(0f, -60f), new Vector2(760f, 720f), style.panel_frame).rectTransform;
+            Transform background = transform.Find("Background");
+            frame.SetSiblingIndex(background != null ? background.GetSiblingIndex() + 1 : 0);
+
+            Text title = ShopStyle.CreateText("Title", frame, new Vector2(0f, 298f), new Vector2(560f, 70f), style.title_font, 42, ShopStyle.Gold, FontStyle.Bold);
+            title.text = "AJUSTES";
+
+            style.CreateSection(frame, "AUDIO", 200f, ROW_WIDTH);
+            StyleRow(style, frame, master_vol, master_vol_txt, "General", 148f);
+            StyleRow(style, frame, music_vol, music_vol_txt, "Música", 98f);
+            StyleRow(style, frame, sfx_vol, sfx_vol_txt, "Efectos", 48f);
+
+            style.CreateSection(frame, "GRÁFICOS", -30f, ROW_WIDTH);
+            StyleRow(style, frame, quality, quality_txt, "Calidad", -82f);
+            StyleRow(style, frame, resolution, resolution_txt, "Resolución", -132f);
+
+            StyleLabel(style, frame, windowed.transform.parent, "Modo ventana", -182f);
+            ShopStyle.Place(windowed.transform, new Vector2(-115f, 0f), new Vector2(50f, 50f));
+            style.SkinToggle(windowed);
+
+            //Un solo botón para salir
+            Transform ok = transform.Find("Ok");
+            if (ok != null)
+            {
+                ok.SetParent(frame, false);
+                style.SkinButton(ok, new Vector2(240f, 84f), "VOLVER", 30);
+                ok.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -278f);
+            }
+
+            HideChild("Close");
+            HideChild("Audio");     //Títulos antiguos, ya sin filas dentro
+            HideChild("Graphics");
+        }
+
+        private void StyleRow(ShopStyle style, Transform frame, SliderDrag drag, Text value, string label, float y)
+        {
+            Transform row = StyleLabel(style, frame, drag.transform.parent, label, y);
+
+            ShopStyle.Place(drag.transform, new Vector2(-20f, 0f), new Vector2(240f, 30f));
+            style.SkinSlider(drag.GetComponent<Slider>());
+
+            ShopStyle.Place(value.transform, new Vector2(ROW_WIDTH * 0.5f - 110f, 0f), new Vector2(220f, 44f));
+            ShopStyle.SkinText(value, style.title_font, 20, Color.white, FontStyle.Bold);
+            value.alignment = TextAnchor.MiddleRight;
+            value.horizontalOverflow = HorizontalWrapMode.Overflow;
+        }
+
+        private Transform StyleLabel(ShopStyle style, Transform frame, Transform row, string label, float y)
+        {
+            row.SetParent(frame, false);
+            ShopStyle.Place(row, new Vector2(0f, y), new Vector2(ROW_WIDTH, 44f));
+
+            Text text = row.GetComponent<Text>();
+            ShopStyle.SkinText(text, style.text_font, 28, ShopStyle.Cream);
+            text.alignment = TextAnchor.MiddleLeft;
+            text.text = label;
+            return row;
+        }
+
+        private void HideChild(string child_name)
+        {
+            Transform child = transform.Find(child_name);
+            if (child != null)
+                child.gameObject.SetActive(false);
         }
 
         protected override void Start()

@@ -216,6 +216,9 @@ namespace TcgEngine.Client
                 cardback.sprite = pack.cardback_img;
 
             card_ui.SetCard(card, variant);
+            //En eventos el texto de abajo repetiría el nombre: mostramos la descripción
+            if (card.IsEvent() && card_ui.card_text != null && !string.IsNullOrWhiteSpace(card.GetDesc()))
+                card_ui.card_text.text = card.GetDesc();
             new_card?.SetActive(false);
             StyleNewLabel();
 
@@ -276,7 +279,7 @@ namespace TcgEngine.Client
         {
             rtarget = Quaternion.Euler(0f, 0f, 0f);
 
-            if (icard != null && icard.rarity.rank >= 3)
+            if (icard != null && icard.rarity != null && icard.rarity.rank >= 3) //Los eventos no tienen rareza
             {
                 FXTool.DoFX(card_rare_flip_fx, transform.position);
                 AudioTool.Get().PlaySFX("pack_open", card_rare_flip_audio);

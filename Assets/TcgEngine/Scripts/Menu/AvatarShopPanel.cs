@@ -47,6 +47,7 @@ namespace TcgEngine.UI
 
         // ── Estado ────────────────────────────────────────────────────────────
         private AvatarData selected;
+        private PriceTag price_tag;
 
         private static AvatarShopPanel _instance;
         public static AvatarShopPanel Get() => _instance;
@@ -118,7 +119,7 @@ namespace TcgEngine.UI
 
             if (preview    != null) preview.SetAvatar(adata);
             if (name_text  != null) name_text.text  = FormatName(adata.id);
-            if (price_text != null) price_text.text = owned ? "Comprado" : $"{adata.unlock_amount} WC";
+            SetPrice(adata.unlock_amount, owned);
             if (buy_section != null) buy_section.SetActive(true);
             if (btn_comprar != null) btn_comprar.interactable = !owned;
             if (owned) ShowFeedback("¡Avatar desbloqueado!", success: true);
@@ -155,11 +156,24 @@ namespace TcgEngine.UI
             ShowFeedback("¡Avatar desbloqueado!", success: true);
             RefreshGrid();
 
-            if (price_text  != null) price_text.text = "Comprado";
+            SetPrice(selected.unlock_amount, true);
             if (btn_comprar != null) btn_comprar.interactable = false;
         }
 
         // ── Helpers ───────────────────────────────────────────────────────────
+
+        //Precio con la moneda, como en los packs. Si ya es tuyo, solo "Comprado".
+        private void SetPrice(int cost, bool owned)
+        {
+            if (price_text == null) return;
+
+            if (price_tag == null)
+                price_tag = new PriceTag(ShopStyle.Get(), price_text.transform, Vector2.zero, 38);
+
+            price_text.text = owned ? "Comprado" : "";
+            price_tag.SetAmount(cost);
+            price_tag.SetVisible(!owned);
+        }
 
         private void ShowFeedback(string msg, bool success)
         {

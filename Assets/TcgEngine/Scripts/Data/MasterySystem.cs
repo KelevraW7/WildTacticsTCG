@@ -39,6 +39,15 @@ namespace TcgEngine
             return (level - 1) % LEVELS_PER_TIER;
         }
 
+        /// <summary>
+        /// True si el nivel tiene recompensa que reclamar: los 5 nodos de cada tier y el Master.
+        /// Los niveles de entrada a un tier (1, 7, 13, 19) no tienen fila en el panel.
+        /// </summary>
+        public static bool HasRewardAt(int level)
+        {
+            return GetNodesActive(level) > 0 || level == MAX_LEVEL + 1;
+        }
+
         public static string GetRomanNumeral(MasteryTier tier)
         {
             switch (tier)
