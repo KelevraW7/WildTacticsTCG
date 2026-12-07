@@ -59,7 +59,7 @@ namespace TcgEngine.UI
             Stretch(obj.GetComponent<RectTransform>());
 
             current = obj.AddComponent<DiceRollUI>();
-            current.Build(types_box, art.glow);
+            current.Build(types_box, art.popup_frame, art.glow);
             current.StartCoroutine(current.Run(Mathf.Clamp(value, 1, 6), mine));
         }
 
@@ -78,7 +78,7 @@ namespace TcgEngine.UI
             return null;
         }
 
-        private void Build(Transform source, Sprite glow)
+        private void Build(Transform source, Sprite frame, Sprite glow)
         {
             group = GetComponent<CanvasGroup>();
             group.alpha = 0f;
@@ -94,6 +94,8 @@ namespace TcgEngine.UI
             clone.name = "Box";
             RectTransform box = clone.GetComponent<RectTransform>();
             box.sizeDelta = new Vector2(box_width, box_height);
+            if (frame != null)
+                clone.GetComponent<Image>().sprite = frame; //Marco sin boton de cerrar
             foreach (string child in new string[] { "MatchupList", "BtnClose", "Icon" })
             {
                 Transform t = box.Find(child);

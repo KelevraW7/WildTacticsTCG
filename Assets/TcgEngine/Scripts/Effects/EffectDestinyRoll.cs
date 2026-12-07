@@ -17,6 +17,7 @@ namespace TcgEngine
         [Header("Pop-up de la tirada")]
         public Texture2D dice_sheet;    //Lamina con las 6 caras (3 columnas x 2 filas)
         public Sprite glow;             //Destello detras del dado al pararse
+        public Sprite popup_frame;      //Marco del pop-up, sin el circulo de la X
 
         //Sin objetivo (AbilityTarget.None): GameLogic no resuelve habilidades que apuntan a un jugador
         public override void DoEffect(GameLogic logic, AbilityData ability, Card caster)
