@@ -263,6 +263,9 @@ namespace TcgEngine.Client
 
             revealed = true;
 
+            if (is_new && OpenPackMenu.Get() != null)
+                is_new = OpenPackMenu.Get().ClaimNewCard(icard, variant);
+
             if (is_new)
                 StartCoroutine(RevealNewCard());
             else
@@ -309,7 +312,7 @@ namespace TcgEngine.Client
             if (new_card_fx != null)
                 FXTool.DoFX(new_card_fx, transform.position);
             StartCoroutine(FlashNewCardBorder());
-            OpenPackMenu.Get()?.ShowNewCardsHint();
+            OpenPackMenu.Get()?.OnNewCardRevealed(icard, variant);
 
             //El destello no es hijo de la carta para que no gire con ella
             burst = CreateLight("NewBurst", null, GetBurstSprite(), cardback.sortingOrder - 4); //Detrás de las vecinas

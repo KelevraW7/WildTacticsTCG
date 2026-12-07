@@ -15,8 +15,14 @@ namespace TcgEngine.Client
     {
         public GameObject card_prefab;
 
+        private const float ArcAmount = 0.25f; //Curva de las cartas respecto a la de la escena (0 = en fila)
+        private const float RowHeight = 0.4f;  //Altura de las cartas sobre el centro de la pantalla
+
         private bool revealing = false;
         private Text new_cards_hint;
+        private CollectionCounter counter;
+        private bool counting_events = false;
+        private HashSet<string> new_revealed = new HashSet<string>();
 
         private static OpenPackMenu instance;
 
@@ -51,6 +57,8 @@ namespace TcgEngine.Client
             new_cards_hint.text = "Las cartas nuevas se suman a tu colección y ya pueden aparecer en tus partidas.";
             new_cards_hint.horizontalOverflow = HorizontalWrapMode.Overflow;
             new_cards_hint.enabled = false;
+
+            counter = CollectionCounter.Create(style, back.transform.parent);
         }
 
         private void SetBackground(ShopStyle style)
@@ -102,10 +110,70 @@ namespace TcgEngine.Client
             label.text = "VOLVER";
         }
 
-        public void ShowNewCardsHint()
+        //Si salen dos copias de una carta que no tenías, solo la primera que se gira es nueva
+        public bool ClaimNewCard(CardData card, VariantData variant)
+        {
+            return new_revealed.Add(card.id + "|" + variant.id);
+        }
+
+        public void OnNewCardRevealed(CardData card, VariantData variant)
         {
             if (new_cards_hint != null)
                 new_cards_hint.enabled = true;
+
+            //Igual que la Colección: cuenta la variante normal de criaturas o de eventos
+            bool counted = counting_events ? card.IsEvent() : card.IsCharacter();
+            if (counter != null && counted && variant.is_default)
+                counter.AddOne();
+        }
+
+        //Debe llamarse antes de añadir las cartas del pack a la colección
+        private void ShowCounter(PackData pack)
+        {
+            if (counter == null)
+                return;
+
+            counting_events = pack.type == PackType.AllEvents;
+
+            UserData udata = Authenticator.Get().UserData;
+            VariantData def = VariantData.GetDefault();
+            int owned = 0;
+            int total = 0;
+            foreach (CardData card in CardData.GetAll())
+            {
+                if (counting_events ? card.IsEvent() : card.IsCharacter())
+                {
+                    total++;
+                    if (udata.GetCardQuantity(card.id, def.id, true) > 0)
+                        owned++;
+                }
+            }
+            counter.Show(owned, total);
+        }
+
+        //Posiciones de la escena con la curva suavizada
+        private Vector3 GetCardPosition(int index, int count)
+        {
+            BoardRef bref = BoardRef.Get(BoardRefType.PackCard, index);
+            if (bref == null)
+                return Vector3.zero;
+
+            float min = bref.transform.position.y;
+            float max = min;
+            for (int i = 0; i < count; i++)
+            {
+                BoardRef other = BoardRef.Get(BoardRefType.PackCard, i);
+                if (other != null)
+                {
+                    min = Mathf.Min(min, other.transform.position.y);
+                    max = Mathf.Max(max, other.transform.position.y);
+                }
+            }
+
+            Vector3 pos = bref.transform.position;
+            float center = Camera.main != null ? Camera.main.transform.position.y : 0f;
+            pos.y = center + RowHeight + (pos.y - (min + max) * 0.5f) * ArcAmount;
+            return pos;
         }
 
         void Update()
@@ -270,6 +338,8 @@ namespace TcgEngine.Client
             CardbackData cb = CardbackData.Get(udata.cardback);
             HandPackArea.Get().Lock(true);
             revealing = true;
+            new_revealed.Clear();
+            ShowCounter(pack);
 
             int index = 0;
             foreach (UserCardData card in cards)
@@ -281,9 +351,7 @@ namespace TcgEngine.Client
                     GameObject cobj = Instantiate(card_prefab, new Vector3(0f, -3f, 0f), Quaternion.identity);
                     PackCard pcard = cobj.GetComponent<PackCard>();
                     pcard.SetCard(pack, icard, variant);
-                    BoardRef bref = BoardRef.Get(BoardRefType.PackCard, index);
-                    Vector3 pos = bref != null ? bref.transform.position : Vector3.zero;
-                    pcard.SetTarget(pos);
+                    pcard.SetTarget(GetCardPosition(index, cards.Length));
                     index++;
                 }
             }
@@ -356,6 +424,8 @@ namespace TcgEngine.Client
             HandPackArea.Get().Lock(false);
             if (new_cards_hint != null)
                 new_cards_hint.enabled = false;
+            if (counter != null)
+                counter.Hide();
             foreach (PackCard card in PackCard.GetAll())
             {
                 card.Remove();
