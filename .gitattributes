@@ -1,0 +1,4 @@
+Assets/UI_KIT_WILDTACTICS/Sprites/Creatures/Apex/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/UI_KIT_WILDTACTICS/Sprites/Creatures/Crystal/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/UI_KIT_WILDTACTICS/Sprites/Creatures/Exo/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/UI_KIT_WILDTACTICS/Sprites/Creatures/Ancient/*.png filter=lfs diff=lfs merge=lfs -text

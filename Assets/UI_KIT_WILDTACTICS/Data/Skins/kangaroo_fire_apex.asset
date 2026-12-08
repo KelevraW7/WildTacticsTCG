@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acbab0ae33512fd4ea9fdecef97599a9, type: 3}
+  m_Name: kangaroo_fire_apex
+  m_EditorClassIdentifier: 
+  id: kangaroo_fire_apex
+  title: Apex Roger
+  illustration: {fileID: 8034624664205117164, guid: b35936963d1a2d245aa5c3f26cc0f76f,
+    type: 3}

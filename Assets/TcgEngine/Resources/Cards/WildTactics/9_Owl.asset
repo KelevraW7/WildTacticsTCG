@@ -18,6 +18,7 @@ MonoBehaviour:
   art_board: {fileID: 0}
   skins:
   - {fileID: 11400000, guid: 7c94ead4794b8a748b1085280b39be5a, type: 2}
+  - {fileID: 11400000, guid: 25d066ccf3144f35a3d1d523314f6512, type: 2}
   default_frame: {fileID: 11400000, guid: 1a844d32591cc3e43bbb8023aacab5f5, type: 2}
   unlockable_frames: []
   type: 10

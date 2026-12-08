@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acbab0ae33512fd4ea9fdecef97599a9, type: 3}
+  m_Name: crocodile_water_apex
+  m_EditorClassIdentifier: 
+  id: crocodile_water_apex
+  title: Apex Kenzo
+  illustration: {fileID: -1824181184597165232, guid: dafbad60a5de0584ca2515b3b7547db5,
+    type: 3}
