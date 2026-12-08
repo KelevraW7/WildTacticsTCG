@@ -82,6 +82,8 @@ namespace TcgEngine.UI
         private Color redeem_text_color;
         private Button     btn_skins;
         private SkinWindow skin_window;
+        private Vector2    maestrias_pos;
+        private Vector2    maestrias_size;
 
         private CardData    selected_card    = null;
         private VariantData selected_variant = null;
@@ -108,17 +110,44 @@ namespace TcgEngine.UI
             foreach (IconButton btn in team_filters)
                 btn.onClick += OnClickTeam;
 
+            BuildSkinButton(); //Antes que BuildClaimUI para no copiar el punto rojo de Maestrías
             BuildClaimUI();
-            BuildSkinButton();
         }
 
-        // Botón encima de la carta grande; se oculta con ella
+        // Copia del botón Maestrías para que se vean iguales; comparten fila bajo la carta
         private void BuildSkinButton()
         {
-            if (preview_card == null) return;
+            if (btn_maestrias == null) return;
 
-            btn_skins = ShopStyle.Get().CreateButton("Btn_Skins", preview_card.transform, new Vector2(0f, 378f), new Vector2(260f, 66f), "SKINS", 30, true);
+            RectTransform rect = (RectTransform)btn_maestrias.transform;
+            maestrias_pos = rect.anchoredPosition;
+            maestrias_size = rect.sizeDelta;
+
+            btn_skins = Instantiate(btn_maestrias, rect.parent);
+            btn_skins.name = "Btn_Skins";
+            btn_skins.onClick = new Button.ButtonClickedEvent(); //Sin el clic de Maestrías puesto en la escena
             btn_skins.onClick.AddListener(OnClickSkins);
+
+            TextMeshProUGUI label = btn_skins.GetComponentInChildren<TextMeshProUGUI>();
+            if (label != null)
+                label.text = "Skins";
+        }
+
+        // Con skins van los dos en fila; sin ellas Maestrías vuelve a su sitio
+        private void LayoutSkinButton(bool show)
+        {
+            if (btn_skins == null) return;
+
+            btn_skins.gameObject.SetActive(show);
+
+            RectTransform maestrias = (RectTransform)btn_maestrias.transform;
+            RectTransform skins = (RectTransform)btn_skins.transform;
+            Vector2 size = show ? new Vector2(192f, maestrias_size.y) : maestrias_size;
+            Vector2 offset = show ? new Vector2(101f, 0f) : Vector2.zero;
+
+            maestrias.sizeDelta = skins.sizeDelta = size;
+            maestrias.anchoredPosition = maestrias_pos + offset;
+            skins.anchoredPosition = maestrias_pos - offset;
         }
 
         private void OnClickSkins()
@@ -368,8 +397,7 @@ namespace TcgEngine.UI
             }
 
             // Las doradas aún no tienen skins
-            if (btn_skins != null)
-                btn_skins.gameObject.SetActive(card.IsCharacter() && !(card.team != null && card.team.id.ToLower() == "gold"));
+            LayoutSkinButton(card.IsCharacter() && !(card.team != null && card.team.id.ToLower() == "gold"));
 
             RefreshRedeemUI();
             RefreshMaestrias();
