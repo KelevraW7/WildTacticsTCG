@@ -86,13 +86,36 @@ namespace TcgEngine.UI
             label.alignment = TextAnchor.MiddleLeft;
             label.text = "Idioma";
 
-            spanish_button = style.CreateButton("Spanish", label.transform, new Vector2(-60f, 0f), new Vector2(160f, 54f), "ESPAÑOL", 20, true);
-            english_button = style.CreateButton("English", label.transform, new Vector2(115f, 0f), new Vector2(160f, 54f), "ENGLISH", 20, true);
+            spanish_button = CreateLanguageButton(style, label.transform, -50f, "ESPAÑOL", "flag_es");
+            english_button = CreateLanguageButton(style, label.transform, 144f, "ENGLISH", "flag_en");
             language_normal = spanish_button.image.sprite;
 
             spanish_button.onClick.AddListener(() => OnClickLanguage(GameLanguage.SPANISH));
             english_button.onClick.AddListener(() => OnClickLanguage(GameLanguage.ENGLISH));
             RefreshLanguage();
+        }
+
+        //Botón con bandera a la izquierda y una barra dorada debajo para el idioma activo
+        private Button CreateLanguageButton(ShopStyle style, Transform parent, float x, string name, string flag_file)
+        {
+            Button button = style.CreateButton(name, parent, new Vector2(x, 0f), new Vector2(180f, 54f), name, 20, true);
+
+            Text text = button.GetComponentInChildren<Text>();
+            text.rectTransform.anchoredPosition = new Vector2(18f, 0f);
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+
+            Texture2D texture = Resources.Load<Texture2D>("Localization/" + flag_file);
+            if (texture != null)
+            {
+                Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+                Image flag = ShopStyle.CreateImage("Flag", button.transform, new Vector2(-56f, 0f), new Vector2(36f, 24f), sprite);
+                flag.raycastTarget = false;
+            }
+
+            Image bar = ShopStyle.CreateImage("Selected", button.transform, new Vector2(0f, -33f), new Vector2(140f, 4f), null);
+            bar.color = ShopStyle.Gold;
+            bar.raycastTarget = false;
+            return button;
         }
 
         private void OnClickLanguage(string language)
@@ -101,7 +124,7 @@ namespace TcgEngine.UI
             RefreshLanguage();
         }
 
-        //El idioma activo se queda iluminado
+        //El idioma activo se queda iluminado y el otro apagado
         private void RefreshLanguage()
         {
             MarkLanguage(spanish_button, !GameLanguage.IsEnglish);
@@ -114,7 +137,13 @@ namespace TcgEngine.UI
                 return;
 
             button.image.sprite = selected ? button.spriteState.highlightedSprite : language_normal;
-            button.GetComponentInChildren<Text>().color = selected ? ShopStyle.Gold : ShopStyle.Dim;
+            button.image.color = selected ? Color.white : new Color(0.55f, 0.55f, 0.55f);
+            button.GetComponentInChildren<Text>().color = selected ? ShopStyle.Gold : new Color(0.62f, 0.59f, 0.53f);
+            button.transform.Find("Selected").gameObject.SetActive(selected);
+
+            Transform flag = button.transform.Find("Flag");
+            if (flag != null)
+                flag.GetComponent<Image>().color = selected ? Color.white : new Color(0.45f, 0.45f, 0.45f);
         }
 
         private void StyleRow(ShopStyle style, Transform frame, SliderDrag drag, Text value, string label, float y)
