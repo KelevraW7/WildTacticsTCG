@@ -182,11 +182,24 @@ namespace TcgEngine.UI
         //Punto rojo liso, dibujado por código para no depender de un sprite
         private static Sprite AlertCircle()
         {
-            if (alert_circle != null)
-                return alert_circle;
+            if (alert_circle == null)
+                alert_circle = DrawCircle(new Color(0.83f, 0.12f, 0.10f), false);
+            return alert_circle;
+        }
 
+        private static Sprite check_circle;
+
+        //Círculo verde con un tick blanco: premio ya reclamado
+        public static Sprite CheckCircle()
+        {
+            if (check_circle == null)
+                check_circle = DrawCircle(new Color(0.20f, 0.60f, 0.22f), true);
+            return check_circle;
+        }
+
+        private static Sprite DrawCircle(Color fill, bool tick)
+        {
             const int SIZE = 64;
-            Color fill = new Color(0.83f, 0.12f, 0.10f);
             Texture2D texture = new Texture2D(SIZE, SIZE, TextureFormat.RGBA32, false);
             texture.wrapMode = TextureWrapMode.Clamp;
 
@@ -196,14 +209,27 @@ namespace TcgEngine.UI
                 {
                     float dist = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(SIZE * 0.5f, SIZE * 0.5f));
                     Color color = fill;
+                    if (tick)
+                    {
+                        Vector2 point = new Vector2(x + 0.5f, y + 0.5f);
+                        Vector2 elbow = new Vector2(28f, 21f);
+                        float line = Mathf.Min(DistanceToLine(point, new Vector2(17f, 32f), elbow), DistanceToLine(point, elbow, new Vector2(47f, 42f)));
+                        color = Color.Lerp(fill, Color.white, Mathf.Clamp01(5f - line));
+                    }
                     color.a = Mathf.Clamp01(SIZE * 0.5f - dist);
                     texture.SetPixel(x, y, color);
                 }
             }
 
             texture.Apply();
-            alert_circle = Sprite.Create(texture, new Rect(0f, 0f, SIZE, SIZE), new Vector2(0.5f, 0.5f));
-            return alert_circle;
+            return Sprite.Create(texture, new Rect(0f, 0f, SIZE, SIZE), new Vector2(0.5f, 0.5f));
+        }
+
+        private static float DistanceToLine(Vector2 point, Vector2 from, Vector2 to)
+        {
+            Vector2 line = to - from;
+            float t = Mathf.Clamp01(Vector2.Dot(point - from, line) / line.sqrMagnitude);
+            return Vector2.Distance(point, from + line * t);
         }
 
         /// <summary>

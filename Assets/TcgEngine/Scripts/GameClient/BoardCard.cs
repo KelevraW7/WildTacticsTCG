@@ -378,7 +378,7 @@ namespace TcgEngine.Client
 
             Sprite sprite = (!isRevealed && reverse_sprite != null)
                 ? reverse_sprite
-                : card.CardData.GetBoardArt(card.VariantData);
+                : GetArt(card);
 
             if (sprite != card_sprite.sprite)
             {
@@ -524,6 +524,13 @@ namespace TcgEngine.Client
             return transform.position;
         }
 
+        //Arte de la criatura en el tablero, con la skin equipada si es propia
+        private static Sprite GetArt(Card card)
+        {
+            CardSkinData skin = CardUI.GetGameSkin(card);
+            return skin != null ? skin.illustration : card.CardData.GetBoardArt(card.VariantData);
+        }
+
         public void SetCard(Card card)
         {
             this.card_uid = card.uid;
@@ -534,9 +541,7 @@ namespace TcgEngine.Client
                 return;
             {
                 bool startRevealed = card.revealed;
-                card_sprite.sprite = startRevealed
-                    ? icard.GetBoardArt(card.VariantData)
-                    : (reverse_sprite != null ? reverse_sprite : icard.GetBoardArt(card.VariantData));
+                card_sprite.sprite = startRevealed || reverse_sprite == null ? GetArt(card) : reverse_sprite;
                 FitSpriteToFrameWidth(card_sprite, 1.9f);
                 Vector3 p = card_sprite.transform.localPosition;
                 card_sprite.transform.localPosition = new Vector3(p.x, startRevealed ? illustrationOffsetY : 0f, p.z);

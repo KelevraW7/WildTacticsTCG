@@ -127,6 +127,7 @@ namespace TcgEngine.UI
                 CardData icard = pcard.CardData;
                 card_ui.SetCard(icard, pcard.VariantData);
                 card_ui.ApplyTeam(pcard);
+                card_ui.ApplyGameSkin(pcard);
 
                 string desc_c = icard.GetDesc();
                 this.desc.text = desc_c ?? "";

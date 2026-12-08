@@ -43,6 +43,7 @@ namespace TcgEngine.UI
             this.card = card;
             CardData icard = CardData.Get(card.card_id);
             card_ui.SetCard(icard, card.VariantData);
+            card_ui.ApplyGameSkin(card);
 
             //En eventos/escenarios el texto de abajo era el nombre repetido: mostramos la descripcion
             if ((icard.IsEvent() || icard.IsScenario()) && card_ui.card_text != null && !string.IsNullOrWhiteSpace(icard.GetDesc()))

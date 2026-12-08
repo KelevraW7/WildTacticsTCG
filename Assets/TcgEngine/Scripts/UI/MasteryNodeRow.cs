@@ -72,6 +72,9 @@ namespace TcgEngine.UI
                 group.alpha = available ? 1f : 0.4f;
             }
 
+            //El tick ocupa el sitio del botón de reclamar
+            if (claimed && check_icon == null && claim_button != null)
+                check_icon = CreateCheck(claim_button.transform.parent);
             if (check_icon != null)
                 check_icon.gameObject.SetActive(claimed);
         }
@@ -104,6 +107,16 @@ namespace TcgEngine.UI
         private bool   IsClaimed(UserData u)  => u != null && u.HasReward(ClaimKey());
         private void   MarkClaimed(UserData u) => u?.AddReward(ClaimKey());
         private string ClaimKey()              => MasterySystem.GetClaimKey(_card_id, _level);
+
+        private static Image CreateCheck(Transform parent)
+        {
+            Image check = ShopStyle.CreateImage("Check", parent, Vector2.zero, new Vector2(38f, 38f), ShopStyle.CheckCircle());
+            check.preserveAspect = true;
+            check.raycastTarget = false;
+            LayoutElement size = check.gameObject.AddComponent<LayoutElement>();
+            size.preferredWidth = size.preferredHeight = 38f;
+            return check;
+        }
 
         private static CardSkinData GetSkinReward(string card_id, int level)
         {

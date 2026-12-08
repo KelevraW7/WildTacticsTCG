@@ -53,6 +53,7 @@ namespace TcgEngine.UI
 
             SetCard(card.CardData, card.VariantData);
             ApplyTeam(card);
+            ApplyGameSkin(card);
 
             if (attack != null)
                 attack.text = card.GetAttack().ToString();
@@ -171,6 +172,29 @@ namespace TcgEngine.UI
                 card_image.sprite = skin != null ? skin.illustration : card.GetFullArt(variant);
             if (card_title != null)
                 card_title.text = (skin != null ? skin.title : card.GetTitle()).ToUpper();
+        }
+
+        //En partida solo las cartas propias llevan la skin equipada; las del rival salen con la base
+        public static CardSkinData GetGameSkin(Card card)
+        {
+            GameClient client = GameClient.Get();
+            if (client == null || card == null || card.player_id != client.GetPlayerID())
+                return null;
+
+            int index = card.CardData.GetEquippedSkinIndex(Authenticator.Get()?.UserData);
+            return card.CardData.GetMasterySkin(index * MasterySystem.LEVELS_PER_TIER);
+        }
+
+        public void ApplyGameSkin(Card card)
+        {
+            CardSkinData skin = GetGameSkin(card);
+            if (skin == null)
+                return;
+
+            if (card_image != null)
+                card_image.sprite = skin.illustration;
+            if (card_title != null)
+                card_title.text = skin.title.ToUpper();
         }
 
         public void RefreshMastery()

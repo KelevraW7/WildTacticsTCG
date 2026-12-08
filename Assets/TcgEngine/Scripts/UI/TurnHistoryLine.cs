@@ -99,7 +99,8 @@ namespace TcgEngine.UI
 
         public void SetLine(CardData icard, VariantData variant, string text)
         {
-            card_img.sprite = icard.GetFullArt(variant);
+            CardSkinData skin = card != null && card.card_id == icard.id ? CardUI.GetGameSkin(card) : null;
+            card_img.sprite = skin != null ? skin.illustration : icard.GetFullArt(variant);
             hover.text = text;
             gameObject.SetActive(true);
             timer = 0f;
