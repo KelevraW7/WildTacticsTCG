@@ -142,9 +142,9 @@ TextureImporter:
       name: rat_fire_apex_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 60
         y: 0
-        width: 1086
+        width: 965
         height: 1448
       alignment: 0
       pivot: {x: 0, y: 0}

@@ -142,9 +142,9 @@ TextureImporter:
       name: eagle_water_apex_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 94
         y: 0
-        width: 1123
+        width: 934
         height: 1401
       alignment: 0
       pivot: {x: 0, y: 0}

@@ -142,9 +142,9 @@ TextureImporter:
       name: owl_water_apex_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 93
         y: 0
-        width: 1122
+        width: 935
         height: 1402
       alignment: 0
       pivot: {x: 0, y: 0}
