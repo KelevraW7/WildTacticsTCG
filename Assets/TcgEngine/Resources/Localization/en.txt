@@ -1,0 +1,322 @@
+# WildTactics - traducción al inglés
+# Formato:  texto en español => english text
+# La búsqueda no distingue mayúsculas: si el texto original va TODO EN MAYÚSCULAS, la traducción también.
+# \n = salto de línea. {0}, {1}... = partes variables (números, nombres).
+# Si cambias un texto en español en el juego, cambia también su línea aquí.
+
+# ---------- Habilidades ----------
+Destrozar => Shred
+Golpear => Strike
+Volar => Fly
+Embestir => Charge
+Sumergir => Dive
+Intoxicar => Poison
+
+DESTROZAR: Siempre causa +1 de daño al atacar. => SHRED: Always deals +1 damage when attacking.
+GOLPEAR: Puede atacar a dos criaturas diferentes en el mismo turno. => STRIKE: Can attack two different creatures in the same turn.
+VOLAR: Al inicio de tu turno, recupera 1 de vida. => FLY: At the start of your turn, recovers 1 health.
+EMBESTIR: Al atacar, paraliza a la criatura rival durante 1 turno. => CHARGE: When attacking, paralyzes the enemy creature for 1 turn.
+SUMERGIR: Al entrar en juego, obtiene un escudo que bloquea el primer daño recibido. => DIVE: On entering play, gains a shield that blocks the first damage taken.
+INTOXICAR: Cualquier criatura que ataque a esta pierde 1 de vida. => POISON: Any creature that attacks this one loses 1 health.
+
++1 daño al atacar => +1 damage when attacking
+Paraliza al atacar => Paralyzes when attacking
+Ataca 2 veces/turno => Attacks twice per turn
+-1 rival al recibir daño => -1 to attacker when damaged
+Se protege del primer ataque => Blocks the first attack
++1 PV al inicio de turno => +1 HP at turn start
+
+DESTROZAR · DAÑO +1 => SHRED · +1 DAMAGE
+GOLPEAR · DAÑO 2 RIVALES => STRIKE · HITS 2 ENEMIES
+VOLAR · RECUPERA 1 VIDA => FLY · RECOVERS 1 HEALTH
+EMBESTIR · PARALIZA 1 TURNO => CHARGE · PARALYZES 1 TURN
+SUMERGIR · ESCUDO 1 => DIVE · SHIELD 1
+INTOXICAR · -1 VIDA RIVAL => POISON · -1 ENEMY HEALTH
+
+La criatura añade a su ataque base siempre +1 de daño al atacar a otra criatura. => The creature always adds +1 damage to its base attack when attacking another creature.
+Puede atacar a dos criaturas rivales en el mismo turno, eligiendo a cuál primero. => Can attack two enemy creatures in the same turn, choosing which one goes first.
+Al inicio de tu turno, recupera 1 corazón de vida. No puede superar su vida original. => At the start of your turn, recovers 1 heart. It cannot exceed its original health.
+Las criaturas con esta habilidad paralizan al rival al atacarle. No puede atacar en su siguiente turno. => Creatures with this ability paralyze the enemy they attack. It cannot attack on its next turn.
+Al entrar al tablero aparece con un escudo que evita el primer daño recibido. => It enters the board with a shield that blocks the first damage taken.
+Cualquier criatura rival que ataque a esta criatura pierde 1 corazón de vida. => Any enemy creature that attacks this one loses 1 heart.
+
+# ---------- Estados ----------
+Paralizado => Paralyzed
+No puede atacar. => Cannot attack.
+Escudo => Shield
+Sin daño en el primer ataque recibido. => No damage from the first attack taken.
+
+# ---------- Cartas de evento ----------
+Trasmutación elemental => Elemental Transmutation
+Trasmutacion elemental => Elemental Transmutation
+Impacto devastador => Devastating Impact
+Bendición de los ancestros => Ancestral Blessing
+Maldición del vacío => Curse of the Void
+Volcán destructor => Raging Volcano
+Maremoto desolador => Crushing Tidal Wave
+Jungla frondosa => Lush Jungle
+Retorno de las sombras => Return of the Shadows
+Espionaje militar => Military Espionage
+Tormenta arcana => Arcane Storm
+Ritual de sacrificio => Sacrificial Ritual
+Golpe del destino => Stroke of Fate
+Hachas de poder => Axes of Power
+Armadura de espinas => Thorn Armor
+
+Cambia el tipo de una criatura, aliada o rival, a Fuego, Agua o Planta de forma permanente. No afecta a criaturas doradas. => Permanently changes the type of a creature, yours or your rival's, to Fire, Water or Plant. Does not affect golden creatures.
+Equipa a una criatura aliada, su próximo ataque inflige el doble de daño. => Equip one of your creatures: its next attack deals double damage.
+Restaura 2 puntos de vida a todas tus criaturas al instante. => Instantly restores 2 health to all your creatures.
+Inflige 2 puntos de daño a todas las criaturas enemigas. => Deals 2 damage to all enemy creatures.
+Todas las criaturas de tipo fuego recuperan un corazón al inicio de la ronda de ataque (permanente). => All Fire creatures recover one heart at the start of the attack round (permanent).
+Todas las criaturas de tipo agua recuperan un corazón al inicio de la ronda de ataque (permanente). => All Water creatures recover one heart at the start of the attack round (permanent).
+Todas las criaturas de tipo planta recuperan un corazón al inicio de la ronda de ataque (permanente). => All Plant creatures recover one heart at the start of the attack round (permanent).
+Resucita una criatura aleatoria de tu cementerio al final de tu mazo. => Revives a random creature from your graveyard to the bottom of your deck.
+Roba una carta de evento aleatoria de la mano del rival. => Steals a random event card from your rival's hand.
+Destruye todas las criaturas con 3 o menos puntos de vida. => Destroys all creatures with 3 or less health.
+Destruye una criatura aleatoria del rival. => Destroys a random enemy creature.
+Tira un dado y suma el resultado al daño de tu próximo ataque. => Roll a die and add the result to the damage of your next attack.
+Equipa a una criatura aliada con +2 de daño permanente. => Equip one of your creatures with a permanent +2 damage.
+Equipa a una criatura aliada: cada vez que reciba un ataque, el atacante pierde 2 de vida. => Equip one of your creatures: every time it is attacked, the attacker loses 2 health.
+
+# Equipamientos
+Al recibir un ataque, resta 2 de vida al atacante. => When attacked, the attacker loses 2 health.
+Otorga +2 de daño permanente a la criatura equipada. => Grants a permanent +2 damage to the equipped creature.
+El próximo ataque de la criatura equipada inflige el doble de daño. => The equipped creature's next attack deals double damage.
++2 de daño permanente al portador. => Permanent +2 damage to the bearer.
+-2 al atacante al recibir un ataque => -2 to the attacker when attacked
+Duplica el daño del próximo ataque del portador. => Doubles the damage of the bearer's next attack.
+Se consume tras atacar. => Used up after attacking.
+Equipa a una criatura aliada con espinas que dañan a quien la ataque. => Equip one of your creatures with thorns that damage whoever attacks it.
+La criatura pasa a ser de tipo Fuego. => The creature becomes Fire type.
+La criatura pasa a ser de tipo Agua. => The creature becomes Water type.
+La criatura pasa a ser de tipo Planta. => The creature becomes Plant type.
+Cambia el tipo de una criatura (permanente). No afecta a criaturas doradas. => Changes a creature's type (permanent). Does not affect golden creatures.
+
+# Efectos activos
++1 vida/turno => +1 health/turn
+{0}: +1 vida a criaturas de {1} al inicio de cada turno => {0}: +1 health to {1} creatures at the start of each turn
+<b>{0}:</b> {1} => <b>{0}:</b> {1}
+
+# ---------- Elementos ----------
+Fuego => Fire
+Agua => Water
+Planta => Plant
+
+# ---------- Packs ----------
+Pack de criaturas => Creature Pack
+Pack de eventos => Event Pack
+Pack con 5 cartas de criatura. => Pack with 5 creature cards.
+Pack con 5 cartas de evento. => Pack with 5 event cards.
+Descripción del pack => Pack description
+
+# ---------- Acceso ----------
+En el modo Test, utiliza el nombre de usuario que quieras (cada uno tiene su propia partida guardada). => In Test mode, use any username you like (each one has its own saved game).
+Usuario => Username
+Usuario... => Username...
+Contraseña => Password
+Confirmar => Confirm
+Confirmar... => Confirm...
+Nueva contraseña... => New password...
+Recordar contraseña => Remember password
+Recuperación de contraseña => Password recovery
+Introduce tu E-Mail => Enter your E-Mail
+REGISTRAR => Register
+INICIAR SESIÓN => Sign in
+ENTRAR => Log in
+REENVIAR CONFIRMACIÓN => Resend confirmation
+
+# ---------- Menú principal ----------
+JUGAR => Play
+TIENDA => Shop
+COLECCIÓN => Collection
+PERFIL => Profile
+AMIGOS => Friends
+MIS AMIGOS => My friends
+PETICIONES => Requests
+AÑADIR => Add
+ELIMINAR => Remove
+MAestríaS => Masteries
+Maestrías => Masteries
+MAESTRÍAS: => Masteries:
+VOLVER => Back
+MENÚ => Menu
+CANCELAR => Cancel
+ACEPTAR => Accept
+ENTENDIDO => Got it
+EDITAR => Edit
+CUENTA => Account
+CERRAR SESIÓN => Log out
+SALIR => Exit
+ABRIR => Open
+COMPRAR => Buy
+CANTIDAD => Quantity
+CANTIDAD: => Quantity:
+COSTE: => Cost:
+RECOMPENSA => Reward
+Criatura => Creature
+Criaturas => Creatures
+Eventos => Events
+NUEVA => New
+Niveles => Levels
+NIVEL => Level
+PARTIDAS => Matches
+RANKING => Ranking
+La lista de amigos no está disponible en el modo test. Instala el servidor de la API web para poder utilizar esta función. => The friends list is not available in Test mode. Install the web API server to use this feature.
+
+# ---------- Modos y dificultad ----------
+DESAFÍO => Challenge
+COMPETITIVO => Competitive
+FÁCIL => Easy
+EXPERTO => Expert
+ELIGE TU DIFICULTAD => Choose your difficulty
+IA aleatoria. Aprende a jugar sin riesgo. => Random AI. Learn to play risk-free.
+IA con ventaja de tipo. Partida casual. => AI uses type advantage. Casual match.
+IA al máximo. Arriesga tus WildCoins. => AI at full power. Risk your WildCoins.
+IA al máximo.\nEsta vez arriesga\ntus WildCoins. => AI at full power.\nThis time you risk\nyour WildCoins.
+IA mejorada.\nLógica mejorada\ny mayor nivel. => Better AI.\nSmarter logic\nand higher level.
+TU ELO, TU IDENTIDAD => Your ELO, your identity
+LA TORRE TE LLAMA => The Tower calls you
+Enfréntate a jugadores de todo el mundo en partidas casuales, ranked o privadas. El <i>matchmaking</i> te enfrenta a rivales de tu nivel. Cada victoria suma. Cada derrota, resta.\n\nEscala el sistema de ELO, supera categorías y demuestra que tu estrategia es superior.\n\nAquí no hay suerte. Solo estrategia. => Face players from all over the world in casual, ranked or private matches. <i>Matchmaking</i> pairs you with rivals of your level. Every win adds up. Every loss takes away.\n\nClimb the ELO ladder, break through the ranks and prove your strategy is superior.\n\nThere is no luck here. Only strategy.
+Un ascenso <i>roguelike</i> donde cada decisión cuenta. Cada victoria forja tu mazo con nuevas reliquias. Cada derrota... te recuerda que la cima no perdona.\n\nSolo los que lleguen arriba sabrán lo que les espera.\n\n¿Hasta dónde llegarás? => A <i>roguelike</i> climb where every decision counts. Every win forges your deck with new relics. Every loss... reminds you that the summit does not forgive.\n\nOnly those who reach the top will know what awaits them.\n\nHow far will you go?
+UNIRME => Join
+UNIRME CON CÓDIGO => Join with code
+Jugar con código => Play with code
+Encontrando oponente... => Finding opponent...
+EN DESARROLLO => In development
+Este modo aún no está disponible.\n¡Lo tendrás disponible pronto! => This mode is not available yet.\nComing soon!
+Cerraste una partida de Competitivo.\nAhora tienes 50 WC menos. => You left a Competitive match.\nYou now have 50 WC less.
+Cerraste una partida Competitiva.\nSe han descontado −50 WC. => You left a Competitive match.\n−50 WC have been deducted.
+
+# ---------- Perfil ----------
+CAMBIAR AVATAR => Change avatar
+CAMBIAR DORSO => Change card back
+AVATARES => Avatars
+DORSOS => Card backs
+ESTADÍSTICAS => Statistics
+CONTRA LA IA => Versus AI
+Partidas jugadas => Matches played
+Resultados => Results
+En Competitivo => In Competitive
+WINRATE ONLINE => Online winrate
+Nivel {0} => Level {0}
+Nv. {0} => Lv. {0}
+Nv.{0}   {1} / {2} XP ({3}%) => Lv.{0}   {1} / {2} XP ({3}%)
+Próximamente => Coming soon
+
+# ---------- Avatares ----------
+¡Avatar desbloqueado! => Avatar unlocked!
+Ya tienes este avatar. => You already own this avatar.
+Comprado => Owned
+WildCoins insuficientes (necesitas {0} WC). => Not enough WildCoins (you need {0} WC).
+Disponible en la tienda => Available in the shop
+Disponible en la tienda por {0} WC => Available in the shop for {0} WC
+Gana {0} partidas => Win {0} matches
+Gana {0} partidas en SOLO Competitivo => Win {0} matches in SOLO Competitive
+Juega {0} partidas => Play {0} matches
+
+# ---------- Tienda, colección y venta ----------
+No tienes suficientes WC (tienes {0} WC) => Not enough WC (you have {0} WC)
+Las cartas nuevas se suman a tu colección. => New cards are added to your collection.
+Las cartas nuevas se suman a tu colección y ya pueden aparecer en tus partidas. => New cards are added to your collection and can now show up in your matches.
+VENDER CARTAS DUPLICADAS => Sell duplicate cards
+Vender duplicadas => Sell duplicates
+VENDER REPETIDAS => Sell duplicates
+¿Estás seguro de que quieres vender todas las cartas de las que tienes más de dos copias? => Are you sure you want to sell all the cards you have more than two copies of?
+Cada 10 copias extra = 100 WC\n(Siempre conservarás 1 copia) => Every 10 extra copies = 100 WC\n(You will always keep 1 copy)
+Con {0} copias = {1} WC\n(Siempre conservarás 1 copia) => With {0} copies = {1} WC\n(You will always keep 1 copy)
+Canjear => Redeem
+Reclamar => Claim
+Reclamado => Claimed
+RECLAMAR RECOMPENSAS => Claim rewards
+No tienes recompensas por reclamar => You have no rewards to claim
+Marco (elemento) => Frame (element)
+
+# ---------- Skins ----------
+¡NUEVA SKIN! => New skin!
+SKINS DE {0} => {0} SKINS
+EQUIPAR => Equip
+EQUIPADA => Equipped
+Reclámala en Maestrías => Claim it in Masteries
+Completa el Tier {0} => Complete Tier {0}
+Las skins son solo estéticas: no cambian los valores ni las habilidades de la criatura. => Skins are cosmetic only: they do not change the creature's stats or abilities.
+
+# ---------- Ajustes ----------
+AJUSTES => Settings
+General => Master
+Música => Music
+Efectos => Effects
+Gráficos => Graphics
+Calidad => Quality
+Resolución => Resolution
+Modo ventana => Windowed
+Idioma => Language
+
+# ---------- Partida ----------
+MAZO => Deck
+CEMENTERIO => Graveyard
+CEMENTERIO RIVAL => Rival graveyard
+HABILIDADES => Abilities
+TIPOS => Types
+BENDICIÓN => Blessing
+Ninguna => None
+Dado +{0} => Die +{0}
+Vista detallada => Detailed view
+ESTADO DE LA PARTIDA => Match status
+RIVAL IA => AI rival
+El rival ha jugado: => Your rival played:
+RIVAL — EVENTOS => RIVAL — EVENTS
+{0} usada => {0} used
+{0} usadas => {0} used
+{0} usada  ·  {1} en mano => {0} used  ·  {1} in hand
+{0} usadas  ·  {1} en mano => {0} used  ·  {1} in hand
+SALTAR => Skip
+CONTINUAR => Continue
+ABANDONAR => Forfeit
+¿Abandonar la partida?\nPerderás 50 WC. => Forfeit the match?\nYou will lose 50 WC.
+Pasar turno => End turn
+TURNO => Turn
+Turno {0} => Turn {0}
+TU TURNO => Your turn
+SU TURNO => Their turn
+Turno rival => Rival's turn
+EMPIEZA {0} => {0} STARTS
+CARA => Heads
+CRUZ => Tails
+CHARGEMENT => Loading
+
+Debes finalizar el segundo ataque con tu criatura con GOLPEAR => You must finish the second attack with your STRIKE creature
+GOLPEAR: Debes atacar a una criatura diferente => STRIKE: You must attack a different creature
+Esta criatura está paralizada => This creature is paralyzed
+Revela tus criaturas antes de atacar => Reveal your creatures before attacking
+⚠️ Ya has atacado este turno => ⚠️ You have already attacked this turn
+
+Ventajas de tipo => Type advantages
+Las cartas de elemento tienen ventajas sobre otros tipos => Element cards have advantages over other types
+FUEGO vence a      PLANTA => FIRE beats      PLANT
+AGUA vence a      FUEGO => WATER beats      FIRE
+PLANTA vence a      AGUA => PLANT beats      WATER
+Las criaturas de fuego hacen 3 de daño a las de planta y 1 a las de agua. => Fire creatures deal 3 damage to Plant ones and 1 to Water ones.
+Las criaturas de agua hacen 3 de daño a las de fuego y 1 a las de planta. => Water creatures deal 3 damage to Fire ones and 1 to Plant ones.
+Las criaturas de planta hacen 3 de daño a las de agua y 1 a las de fuego. => Plant creatures deal 3 damage to Water ones and 1 to Fire ones.
+DORADA — daño neutro => GOLDEN — neutral damage
+Las criaturas doradas hacen 2 de daño y reciben 2. Sin ventaja ni desventaja. => Golden creatures deal 2 damage and take 2. No advantage or disadvantage.
+
+Elige el nuevo tipo => Choose the new type
+Elige el nuevo tipo. => Choose the new type.
+Elige el nuevo tipo de {0} => Choose the new type for {0}
+Tirando el dado... => Rolling the die...
+El rival tira el dado... => Your rival rolls the die...
+El destino ha hablado => Fate has spoken
+El destino favorece al rival => Fate favors your rival
+a tu próximo ataque => to your next attack
+al próximo ataque del rival => to your rival's next attack
+
+# ---------- Fin de partida ----------
+VICTORIA => Victory
+DERROTA => Defeat
+EMPATE => Draw
+¡HAS SUBIDO DE NIVEL! => Level up!
+Primera victoria: ×2 => First win: ×2
+Primera del día  ×{0} => First of the day  ×{0}
+Criaturas vivas ({0}):  +{1} XP => Creatures alive ({0}):  +{1} XP
+Criaturas vivas ({0}): +{1} => Creatures alive ({0}): +{1}

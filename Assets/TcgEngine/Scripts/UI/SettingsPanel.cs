@@ -26,6 +26,9 @@ namespace TcgEngine.UI
         public static HashSet<string> reso_hash = new HashSet<string>();
         public static List<Resolution> resolutions = new List<Resolution>();
         private bool refreshing = false;
+        private Button spanish_button;
+        private Button english_button;
+        private Sprite language_normal;
 
         private static SettingsPanel instance;
 
@@ -41,25 +44,27 @@ namespace TcgEngine.UI
         {
             ShopStyle style = ShopStyle.Get();
 
-            RectTransform frame = ShopStyle.CreateImage("Frame", transform, new Vector2(0f, -60f), new Vector2(760f, 720f), style.panel_frame).rectTransform;
+            RectTransform frame = ShopStyle.CreateImage("Frame", transform, new Vector2(0f, -90f), new Vector2(760f, 780f), style.panel_frame).rectTransform;
             Transform background = transform.Find("Background");
             frame.SetSiblingIndex(background != null ? background.GetSiblingIndex() + 1 : 0);
 
-            Text title = ShopStyle.CreateText("Title", frame, new Vector2(0f, 298f), new Vector2(560f, 70f), style.title_font, 42, ShopStyle.Gold, FontStyle.Bold);
+            Text title = ShopStyle.CreateText("Title", frame, new Vector2(0f, 328f), new Vector2(560f, 70f), style.title_font, 42, ShopStyle.Gold, FontStyle.Bold);
             title.text = "AJUSTES";
 
-            style.CreateSection(frame, "AUDIO", 200f, ROW_WIDTH);
-            StyleRow(style, frame, master_vol, master_vol_txt, "General", 148f);
-            StyleRow(style, frame, music_vol, music_vol_txt, "Música", 98f);
-            StyleRow(style, frame, sfx_vol, sfx_vol_txt, "Efectos", 48f);
+            style.CreateSection(frame, "AUDIO", 230f, ROW_WIDTH);
+            StyleRow(style, frame, master_vol, master_vol_txt, "General", 178f);
+            StyleRow(style, frame, music_vol, music_vol_txt, "Música", 128f);
+            StyleRow(style, frame, sfx_vol, sfx_vol_txt, "Efectos", 78f);
 
-            style.CreateSection(frame, "GRÁFICOS", -30f, ROW_WIDTH);
-            StyleRow(style, frame, quality, quality_txt, "Calidad", -82f);
-            StyleRow(style, frame, resolution, resolution_txt, "Resolución", -132f);
+            style.CreateSection(frame, "GRÁFICOS", 0f, ROW_WIDTH);
+            StyleRow(style, frame, quality, quality_txt, "Calidad", -52f);
+            StyleRow(style, frame, resolution, resolution_txt, "Resolución", -102f);
 
-            StyleLabel(style, frame, windowed.transform.parent, "Modo ventana", -182f);
+            StyleLabel(style, frame, windowed.transform.parent, "Modo ventana", -152f);
             ShopStyle.Place(windowed.transform, new Vector2(-115f, 0f), new Vector2(50f, 50f));
             style.SkinToggle(windowed);
+
+            BuildLanguageRow(style, frame, -210f);
 
             //Un solo botón para salir
             Transform ok = transform.Find("Ok");
@@ -67,12 +72,49 @@ namespace TcgEngine.UI
             {
                 ok.SetParent(frame, false);
                 style.SkinButton(ok, new Vector2(240f, 84f), "VOLVER", 30);
-                ok.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -278f);
+                ok.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -302f);
             }
 
             HideChild("Close");
             HideChild("Audio");     //Títulos antiguos, ya sin filas dentro
             HideChild("Graphics");
+        }
+
+        private void BuildLanguageRow(ShopStyle style, Transform frame, float y)
+        {
+            Text label = ShopStyle.CreateText("Language", frame, new Vector2(0f, y), new Vector2(ROW_WIDTH, 44f), style.text_font, 28, ShopStyle.Cream, FontStyle.Normal);
+            label.alignment = TextAnchor.MiddleLeft;
+            label.text = "Idioma";
+
+            spanish_button = style.CreateButton("Spanish", label.transform, new Vector2(-60f, 0f), new Vector2(160f, 54f), "ESPAÑOL", 20, true);
+            english_button = style.CreateButton("English", label.transform, new Vector2(115f, 0f), new Vector2(160f, 54f), "ENGLISH", 20, true);
+            language_normal = spanish_button.image.sprite;
+
+            spanish_button.onClick.AddListener(() => OnClickLanguage(GameLanguage.SPANISH));
+            english_button.onClick.AddListener(() => OnClickLanguage(GameLanguage.ENGLISH));
+            RefreshLanguage();
+        }
+
+        private void OnClickLanguage(string language)
+        {
+            GameLanguage.Set(language);
+            RefreshLanguage();
+        }
+
+        //El idioma activo se queda iluminado
+        private void RefreshLanguage()
+        {
+            MarkLanguage(spanish_button, !GameLanguage.IsEnglish);
+            MarkLanguage(english_button, GameLanguage.IsEnglish);
+        }
+
+        private void MarkLanguage(Button button, bool selected)
+        {
+            if (button == null)
+                return;
+
+            button.image.sprite = selected ? button.spriteState.highlightedSprite : language_normal;
+            button.GetComponentInChildren<Text>().color = selected ? ShopStyle.Gold : ShopStyle.Dim;
         }
 
         private void StyleRow(ShopStyle style, Transform frame, SliderDrag drag, Text value, string label, float y)
@@ -168,6 +210,7 @@ namespace TcgEngine.UI
             refreshing = false;
 
             RefreshText();
+            RefreshLanguage();
         }
 
         private void RefreshText()
