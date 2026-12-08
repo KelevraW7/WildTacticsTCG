@@ -15,6 +15,7 @@ namespace TcgEngine.UI
         public Sprite button;
         public Sprite button_hover;
         public Sprite close_button;
+        public Sprite close_hover;
         public Sprite coin;
         public Sprite background;
         public Font title_font;

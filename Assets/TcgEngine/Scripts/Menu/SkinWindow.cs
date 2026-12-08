@@ -34,9 +34,14 @@ namespace TcgEngine.UI
 
             Image frame = ShopStyle.CreateImage("Frame", root, Vector2.zero, new Vector2(1560f, 740f), style.panel_frame);
 
-            Image close = ShopStyle.CreateImage("Close", frame.transform, new Vector2(720f, 310f), new Vector2(52f, 52f), style.close_button);
+            //Mismo tamaño, esquina y hover que la X de Maestrías
+            Image close = ShopStyle.CreateImage("Close", frame.transform, new Vector2(741f, 330f), new Vector2(70f, 70f), style.close_button);
             close.preserveAspect = true;
-            close.gameObject.AddComponent<Button>().onClick.AddListener(window.Close);
+            Button close_button = close.gameObject.AddComponent<Button>();
+            close_button.targetGraphic = close;
+            close_button.transition = Selectable.Transition.SpriteSwap;
+            close_button.spriteState = new SpriteState { highlightedSprite = style.close_hover, pressedSprite = style.close_hover };
+            close_button.onClick.AddListener(window.Close);
 
             window.content = ShopStyle.CreateRect("Content", frame.transform, Vector2.zero, frame.rectTransform.sizeDelta);
             window.gameObject.SetActive(false);

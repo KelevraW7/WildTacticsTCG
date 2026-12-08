@@ -17,6 +17,7 @@ MonoBehaviour:
   button: {fileID: 21300000, guid: 40fa85969a997a943a50743a1821e7af, type: 3}
   button_hover: {fileID: 21300000, guid: b2e4c49028cbfb14b903241621208f35, type: 3}
   close_button: {fileID: 21300000, guid: 3fec00c3c21db3d4e852cd378cb10294, type: 3}
+  close_hover: {fileID: 21300000, guid: a8f2c4e71b3d5e9041c6b8d2f0e4a7c3, type: 3}
   coin: {fileID: 21300000, guid: 7203b650fb21f6d4fbe9de828074bdfc, type: 3}
   background: {fileID: -2181503427260161401, guid: 9060689da7c17c647bcf6bd656a30aa9, type: 3}
   title_font: {fileID: 12800000, guid: 80bc2761a3122ec4b862c02c86cf96e9, type: 3}
