@@ -38,9 +38,9 @@ namespace TcgEngine.UI
         {
             UserData udata     = Authenticator.Get()?.UserData;
             int      cur_level = udata?.GetMasteryLevel(_card_id) ?? 0;
-            bool     claimed   = IsClaimed(udata);
             bool     reached   = cur_level >= _level;
             bool     available = MasterySystem.IsRewardAvailable(CardData.Get(_card_id), _level);
+            bool     claimed   = available && IsClaimed(udata);
 
             int tIdx = MasterySystem.GetTierIndex(_tier);
 
@@ -89,6 +89,7 @@ namespace TcgEngine.UI
             if (!MasterySystem.IsRewardAvailable(CardData.Get(_card_id), _level)) return;
 
             MarkClaimed(udata);
+            udata.coins += MasterySystem.GetCoinReward(_level);
             _ = Authenticator.Get().SaveUserData();
             Refresh();
 
@@ -126,7 +127,11 @@ namespace TcgEngine.UI
         private static string GetRewardText(string card_id, int level)
         {
             CardSkinData skin = GetSkinReward(card_id, level);
-            return skin != null ? skin.title : "Próximamente";
+            if (skin != null)
+                return skin.title;
+
+            int coins = MasterySystem.GetCoinReward(level);
+            return coins > 0 ? coins + " WildCoins" : "Próximamente";
         }
     }
 }

@@ -464,14 +464,14 @@ namespace TcgEngine
         }
 
         /// <summary>
-        /// Nivel de maestría de una carta (0 = sin maestría, 1-24 = Tiers I-IV, 25 = Master).
+        /// Nivel de maestría de una carta (0 = sin maestría, 1-24 = Tiers I-IV, 25-29 = Master).
         /// Cada 100 XP = 1 nivel.
         /// </summary>
         public int GetMasteryLevel(string card_id)
         {
             float xp = GetMasteryXp(card_id);
             if (xp <= 0f) return 0;
-            return Mathf.Clamp(Mathf.FloorToInt(xp / 100f) + 1, 1, 25);
+            return Mathf.Clamp(Mathf.FloorToInt(xp / 100f) + 1, 1, MasterySystem.LAST_LEVEL);
         }
 
         /// <summary>Progreso dentro del nivel actual, de 0 a 1.</summary>
@@ -479,7 +479,7 @@ namespace TcgEngine
         {
             int level = GetMasteryLevel(card_id);
             if (level <= 0) return 0f;
-            if (level >= 25) return 1f;
+            if (level >= MasterySystem.LAST_LEVEL) return 1f;
             float xp_in_level = GetMasteryXp(card_id) - (level - 1) * 100f;
             return Mathf.Clamp01(xp_in_level / 100f);
         }
@@ -554,7 +554,7 @@ namespace TcgEngine
     public class UserCardMasteryData
     {
         public string card_id;
-        public float  total_xp; // acumulativo; cada 100 XP = 1 nivel de maestría (max útil: 2500)
+        public float  total_xp; // acumulativo; cada 100 XP = 1 nivel de maestría (max útil: 2800)
     }
 
     [System.Serializable]
