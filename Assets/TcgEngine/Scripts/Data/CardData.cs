@@ -110,6 +110,13 @@ namespace TcgEngine
             }
         }
 
+        //skins[0] es la base y skins[1..4] los premios de los tiers I-IV
+        public CardSkinData GetMasterySkin(int level)
+        {
+            int index = level / MasterySystem.LEVELS_PER_TIER;
+            return skins != null && index > 0 && index < skins.Length ? skins[index] : null;
+        }
+
         public Sprite GetBoardArt(VariantData variant)
         {
             if (skins != null && skins.Length > 0 && skins[0] != null && skins[0].illustration != null)

@@ -48,6 +48,32 @@ namespace TcgEngine
             return GetNodesActive(level) > 0 || level == MAX_LEVEL + 1;
         }
 
+        /// <summary>El último nivel de cada tier I-IV (6, 12, 18, 24) premia con una skin.</summary>
+        public static bool IsSkinLevel(int level)
+        {
+            return level > 0 && level <= MAX_LEVEL && level % LEVELS_PER_TIER == 0;
+        }
+
+        //Las skins usan otra clave: lo reclamado en pruebas, antes de existir la skin, no cuenta
+        public static string GetClaimKey(string card_id, int level)
+        {
+            string prefix = IsSkinLevel(level) ? "mastery_skin_" : "mastery_";
+            return prefix + card_id + "_" + level;
+        }
+
+        /// <summary>False si el premio es una skin que esa criatura todavía no tiene dibujada.</summary>
+        public static bool IsRewardAvailable(CardData card, int level)
+        {
+            return !IsSkinLevel(level) || (card != null && card.GetMasterySkin(level) != null);
+        }
+
+        /// <summary>Recompensa de un nivel ya alcanzado que se puede reclamar ahora mismo.</summary>
+        public static bool HasPendingReward(UserData udata, CardData card, int level)
+        {
+            return HasRewardAt(level) && IsRewardAvailable(card, level)
+                && !udata.HasReward(GetClaimKey(card.id, level));
+        }
+
         public static string GetRomanNumeral(MasteryTier tier)
         {
             switch (tier)

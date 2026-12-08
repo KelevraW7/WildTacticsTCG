@@ -524,7 +524,7 @@ namespace TcgEngine.UI
             int level = udata.GetMasteryLevel(card.id);
             for (int i = 1; i <= level; i++)
             {
-                if (MasterySystem.HasRewardAt(i) && !udata.HasReward($"mastery_{card.id}_{i}"))
+                if (MasterySystem.HasPendingReward(udata, card, i))
                     return true;
             }
             return false;

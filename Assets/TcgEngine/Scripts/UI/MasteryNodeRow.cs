@@ -40,7 +40,7 @@ namespace TcgEngine.UI
             int      cur_level = udata?.GetMasteryLevel(_card_id) ?? 0;
             bool     claimed   = IsClaimed(udata);
             bool     reached   = cur_level >= _level;
-            bool     can_claim = reached && !claimed;
+            bool     available = MasterySystem.IsRewardAvailable(CardData.Get(_card_id), _level);
 
             int tIdx = MasterySystem.GetTierIndex(_tier);
 
@@ -58,10 +58,19 @@ namespace TcgEngine.UI
             }
 
             if (reward_label != null)
-                reward_label.text = GetRewardText(_level);
+                reward_label.text = GetRewardText(_card_id, _level);
 
             if (claim_button != null)
-                claim_button.gameObject.SetActive(can_claim);
+            {
+                //Nivel alcanzado pero sin premio todavía: el botón se ve apagado
+                claim_button.gameObject.SetActive(reached && !claimed);
+                claim_button.interactable = available;
+
+                CanvasGroup group = claim_button.GetComponent<CanvasGroup>();
+                if (group == null)
+                    group = claim_button.gameObject.AddComponent<CanvasGroup>();
+                group.alpha = available ? 1f : 0.4f;
+            }
 
             if (check_icon != null)
                 check_icon.gameObject.SetActive(claimed);
@@ -74,6 +83,7 @@ namespace TcgEngine.UI
 
             if (udata.GetMasteryLevel(_card_id) < _level) return;
             if (IsClaimed(udata)) return;
+            if (!MasterySystem.IsRewardAvailable(CardData.Get(_card_id), _level)) return;
 
             MarkClaimed(udata);
             _ = Authenticator.Get().SaveUserData();
@@ -89,8 +99,12 @@ namespace TcgEngine.UI
 
         private bool   IsClaimed(UserData u)  => u != null && u.HasReward(ClaimKey());
         private void   MarkClaimed(UserData u) => u?.AddReward(ClaimKey());
-        private string ClaimKey()              => $"mastery_{_card_id}_{_level}";
+        private string ClaimKey()              => MasterySystem.GetClaimKey(_card_id, _level);
 
-        private static string GetRewardText(int level) => "Próximamente";
+        private static string GetRewardText(string card_id, int level)
+        {
+            CardSkinData skin = MasterySystem.IsSkinLevel(level) ? CardData.Get(card_id)?.GetMasterySkin(level) : null;
+            return skin != null ? skin.title : "Próximamente";
+        }
     }
 }
