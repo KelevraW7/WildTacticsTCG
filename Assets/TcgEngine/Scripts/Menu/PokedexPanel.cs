@@ -80,6 +80,8 @@ namespace TcgEngine.UI
         private Image redeem_dot;
         private Image maestrias_dot;
         private Color redeem_text_color;
+        private Button     btn_skins;
+        private SkinWindow skin_window;
 
         private CardData    selected_card    = null;
         private VariantData selected_variant = null;
@@ -107,6 +109,31 @@ namespace TcgEngine.UI
                 btn.onClick += OnClickTeam;
 
             BuildClaimUI();
+            BuildSkinButton();
+        }
+
+        // Botón encima de la carta grande; se oculta con ella
+        private void BuildSkinButton()
+        {
+            if (preview_card == null) return;
+
+            btn_skins = ShopStyle.Get().CreateButton("Btn_Skins", preview_card.transform, new Vector2(0f, 378f), new Vector2(260f, 66f), "SKINS", 30, true);
+            btn_skins.onClick.AddListener(OnClickSkins);
+        }
+
+        private void OnClickSkins()
+        {
+            if (selected_card == null) return;
+
+            if (skin_window == null)
+                skin_window = SkinWindow.Create(GetComponentInParent<Canvas>().rootCanvas.transform);
+            skin_window.Show(selected_card, OnSkinChanged);
+        }
+
+        private void OnSkinChanged()
+        {
+            preview_card.ApplySkin(selected_card.GetEquippedSkinIndex(Authenticator.Get()?.UserData));
+            RefreshCards(true);
         }
 
         // El botón de reclamar va fijo abajo a la izquierda, fuera de la columna de filtros
@@ -264,6 +291,8 @@ namespace TcgEngine.UI
                     cc.SetQuantity(qty);        // muestra 1, 2, 3… según copias
                     cc.SetLocked(false, null);
                     cc.card_ui?.RefreshMastery();
+                    if (is_creature)
+                        cc.card_ui?.ApplySkin(card.GetEquippedSkinIndex(udata));
                 }
                 else
                 {
@@ -335,7 +364,12 @@ namespace TcgEngine.UI
                 preview_card.SetCard(card, variant);
                 if (preview_card.card_text != null && card.IsEvent())
                     preview_card.card_text.text = card.desc;
+                preview_card.ApplySkin(card.GetEquippedSkinIndex(udata));
             }
+
+            // Las doradas aún no tienen skins
+            if (btn_skins != null)
+                btn_skins.gameObject.SetActive(card.IsCharacter() && !(card.team != null && card.team.id.ToLower() == "gold"));
 
             RefreshRedeemUI();
             RefreshMaestrias();

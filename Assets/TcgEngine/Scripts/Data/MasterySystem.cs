@@ -22,6 +22,9 @@ namespace TcgEngine
         public const int NODES_PER_TIER  = 5;
         public const int MAX_LEVEL       = 24;
 
+        //Premio de skin de cada tier, en orden (I-IV)
+        public static readonly string[] SKIN_NAMES = { "Apex", "Crystal", "Exo", "Ancient" };
+
         public static MasteryTier GetTier(int level)
         {
             if (level <= 0)  return MasteryTier.None;

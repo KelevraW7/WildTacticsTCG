@@ -35,6 +35,7 @@ namespace TcgEngine
         //OptionalField: las partidas guardadas antes de existir estos campos siguen cargando
         [System.Runtime.Serialization.OptionalField] public int draws;
         [System.Runtime.Serialization.OptionalField] public int competitive_draws;
+        [System.Runtime.Serialization.OptionalField] public string[] card_skins; //Skin puesta: "carta:indice"
 
         public UserCardData[] cards;
         public UserCardData[] packs;
@@ -381,6 +382,25 @@ namespace TcgEngine
 		{
 			return cardbacks.Contains(cardback_tid);
 		}
+
+        public int GetSkinIndex(string card_id)
+        {
+            foreach (string entry in card_skins ?? new string[0])
+            {
+                if (entry.StartsWith(card_id + ":") && int.TryParse(entry.Substring(card_id.Length + 1), out int index))
+                    return index;
+            }
+            return 0;
+        }
+
+        public void SetSkinIndex(string card_id, int index)
+        {
+            List<string> list = new List<string>(card_skins ?? new string[0]);
+            list.RemoveAll(entry => entry.StartsWith(card_id + ":"));
+            if (index > 0)
+                list.Add(card_id + ":" + index);
+            card_skins = list.ToArray();
+        }
 
         public bool HasReward(string reward_id)
         {

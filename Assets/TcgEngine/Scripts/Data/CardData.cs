@@ -117,6 +117,19 @@ namespace TcgEngine
             return skins != null && index > 0 && index < skins.Length ? skins[index] : null;
         }
 
+        //Skin puesta por el jugador: 0 = base. Solo vale si existe el arte y se ha reclamado
+        public int GetEquippedSkinIndex(UserData udata)
+        {
+            if (udata == null)
+                return 0;
+
+            int index = udata.GetSkinIndex(id);
+            int level = index * MasterySystem.LEVELS_PER_TIER;
+            CardSkinData skin = GetMasterySkin(level);
+            bool valid = skin != null && skin.illustration != null && udata.HasReward(MasterySystem.GetClaimKey(id, level));
+            return valid ? index : 0;
+        }
+
         public Sprite GetBoardArt(VariantData variant)
         {
             if (skins != null && skins.Length > 0 && skins[0] != null && skins[0].illustration != null)

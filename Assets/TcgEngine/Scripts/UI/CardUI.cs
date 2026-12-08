@@ -160,6 +160,19 @@ namespace TcgEngine.UI
                 gameObject.SetActive(true);
         }
 
+        //Pone el arte y el nombre de la skin elegida; la carta base si es la 0
+        public void ApplySkin(int index)
+        {
+            if (card == null)
+                return;
+
+            CardSkinData skin = index > 0 ? card.GetMasterySkin(index * MasterySystem.LEVELS_PER_TIER) : null;
+            if (card_image != null)
+                card_image.sprite = skin != null ? skin.illustration : card.GetFullArt(variant);
+            if (card_title != null)
+                card_title.text = (skin != null ? skin.title : card.GetTitle()).ToUpper();
+        }
+
         public void RefreshMastery()
         {
             if (card == null) return;
