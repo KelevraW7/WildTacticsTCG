@@ -74,7 +74,9 @@ namespace TcgEngine.UI
 
             //La X va dentro del círculo del marco
             Image close = ShopStyle.CreateImage("Close", box, new Vector2(320f, 383f), new Vector2(60f, 60f), style.close_button);
-            close.gameObject.AddComponent<Button>().onClick.AddListener(() => Hide());
+            Button close_btn = close.gameObject.AddComponent<Button>();
+            style.SetCloseHover(close_btn, close);
+            close_btn.onClick.AddListener(() => Hide());
 
             //Imagen del pack
             pack_ui.transform.SetParent(box, false);

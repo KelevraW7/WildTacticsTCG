@@ -142,10 +142,15 @@ namespace TcgEngine.UI
 
             Button btn = obj.GetComponent<Button>();
             if (btn != null)
-            {
-                btn.targetGraphic = image;
-                btn.transition = Selectable.Transition.ColorTint;
-            }
+                SetCloseHover(btn, image);
+        }
+
+        //La X cambia de imagen al pasar el ratón, como la de Maestrías
+        public void SetCloseHover(Button btn, Image image)
+        {
+            btn.targetGraphic = image;
+            btn.transition = Selectable.Transition.SpriteSwap;
+            btn.spriteState = new SpriteState { highlightedSprite = close_hover, pressedSprite = close_hover };
         }
 
         public void SkinFrame(Transform obj)

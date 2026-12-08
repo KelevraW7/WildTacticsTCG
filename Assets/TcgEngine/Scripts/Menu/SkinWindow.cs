@@ -38,9 +38,7 @@ namespace TcgEngine.UI
             Image close = ShopStyle.CreateImage("Close", frame.transform, new Vector2(741f, 330f), new Vector2(70f, 70f), style.close_button);
             close.preserveAspect = true;
             Button close_button = close.gameObject.AddComponent<Button>();
-            close_button.targetGraphic = close;
-            close_button.transition = Selectable.Transition.SpriteSwap;
-            close_button.spriteState = new SpriteState { highlightedSprite = style.close_hover, pressedSprite = style.close_hover };
+            style.SetCloseHover(close_button, close);
             close_button.onClick.AddListener(window.Close);
 
             window.content = ShopStyle.CreateRect("Content", frame.transform, Vector2.zero, frame.rectTransform.sizeDelta);
