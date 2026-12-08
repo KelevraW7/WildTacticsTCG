@@ -13,6 +13,7 @@ namespace TcgEngine.UI
         private const float SLOT_WIDTH = 250f;
         private const float SLOT_HEIGHT = 375f;
         private const float GAP = 36f;
+        private const string NOTE = "Las skins son solo estéticas: no cambian los valores ni las habilidades de la criatura.";
 
         private CardData card;
         private UnityAction on_change;
@@ -46,6 +47,35 @@ namespace TcgEngine.UI
             return window;
         }
 
+        //Pop-up que enseña la skin recién reclamada; se destruye al cerrarlo
+        public static void ShowUnlocked(Transform canvas, CardSkinData skin)
+        {
+            ShopStyle style = ShopStyle.Get();
+
+            RectTransform root = ShopStyle.CreateRect("SkinUnlocked", canvas, Vector2.zero, new Vector2(2600f, 1600f));
+            root.gameObject.AddComponent<Image>().color = ShopStyle.Dim; //Tapa lo que hay detrás
+
+            Image frame = ShopStyle.CreateImage("Frame", root, Vector2.zero, new Vector2(700f, 940f), style.panel_frame);
+
+            Text title = ShopStyle.CreateText("Title", frame.transform, new Vector2(0f, 405f), new Vector2(600f, 60f), style.title_font, 40, ShopStyle.Gold, FontStyle.Bold);
+            title.text = "¡NUEVA SKIN!";
+
+            Vector2 art_pos = new Vector2(0f, 70f);
+            Image border = ShopStyle.CreateImage("Border", frame.transform, art_pos, new Vector2(396f, 586f), null);
+            border.color = ShopStyle.Gold;
+            Image art = ShopStyle.CreateImage("Art", frame.transform, art_pos, new Vector2(386.7f, 580f), skin.illustration);
+            art.preserveAspect = true;
+
+            Text name = ShopStyle.CreateText("Name", frame.transform, new Vector2(0f, -258f), new Vector2(600f, 44f), style.title_font, 32, ShopStyle.Cream, FontStyle.Bold);
+            name.text = skin.title;
+
+            Text note = ShopStyle.CreateText("Note", frame.transform, new Vector2(0f, -318f), new Vector2(560f, 60f), style.text_font, 20, ShopStyle.Cream);
+            note.text = NOTE;
+
+            Button accept = style.CreateButton("Accept", frame.transform, new Vector2(0f, -394f), new Vector2(260f, 64f), "ACEPTAR", 26, true);
+            accept.onClick.AddListener(() => Destroy(root.gameObject));
+        }
+
         public void Show(CardData card, UnityAction on_change)
         {
             this.card = card;
@@ -68,6 +98,9 @@ namespace TcgEngine.UI
             ShopStyle style = ShopStyle.Get();
             Text title = ShopStyle.CreateText("Title", content, new Vector2(0f, 300f), new Vector2(1200f, 70f), style.title_font, 40, ShopStyle.Gold, FontStyle.Bold);
             title.text = "SKINS DE " + card.GetTitle().ToUpper();
+
+            Text note = ShopStyle.CreateText("Note", content, new Vector2(0f, -310f), new Vector2(1300f, 30f), style.text_font, 20, ShopStyle.Cream);
+            note.text = NOTE;
 
             UserData udata = Authenticator.Get()?.UserData;
             int equipped = card.GetEquippedSkinIndex(udata);

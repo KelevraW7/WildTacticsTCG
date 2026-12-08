@@ -92,6 +92,10 @@ namespace TcgEngine.UI
             //Avisos de la colección que hay detrás
             PokedexPanel.Get()?.OnRewardsChanged();
 
+            CardSkinData skin = GetSkinReward(_card_id, _level);
+            if (skin != null)
+                SkinWindow.ShowUnlocked(GetComponentInParent<Canvas>().rootCanvas.transform, skin);
+
             Debug.Log($"[Mastery] Reclamado nivel {_level} de {_card_id}");
         }
 
@@ -101,9 +105,14 @@ namespace TcgEngine.UI
         private void   MarkClaimed(UserData u) => u?.AddReward(ClaimKey());
         private string ClaimKey()              => MasterySystem.GetClaimKey(_card_id, _level);
 
+        private static CardSkinData GetSkinReward(string card_id, int level)
+        {
+            return MasterySystem.IsSkinLevel(level) ? CardData.Get(card_id)?.GetMasterySkin(level) : null;
+        }
+
         private static string GetRewardText(string card_id, int level)
         {
-            CardSkinData skin = MasterySystem.IsSkinLevel(level) ? CardData.Get(card_id)?.GetMasterySkin(level) : null;
+            CardSkinData skin = GetSkinReward(card_id, level);
             return skin != null ? skin.title : "Próximamente";
         }
     }
