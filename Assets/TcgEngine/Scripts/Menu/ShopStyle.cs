@@ -179,7 +179,7 @@ namespace TcgEngine.UI
             return dot;
         }
 
-        //Rojo con borde claro, dibujado por código para no depender de un sprite
+        //Punto rojo liso, dibujado por código para no depender de un sprite
         private static Sprite AlertCircle()
         {
             if (alert_circle != null)
@@ -195,7 +195,7 @@ namespace TcgEngine.UI
                 for (int y = 0; y < SIZE; y++)
                 {
                     float dist = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(SIZE * 0.5f, SIZE * 0.5f));
-                    Color color = Color.Lerp(fill, Cream, Mathf.Clamp01(dist - 26f));
+                    Color color = fill;
                     color.a = Mathf.Clamp01(SIZE * 0.5f - dist);
                     texture.SetPixel(x, y, color);
                 }
