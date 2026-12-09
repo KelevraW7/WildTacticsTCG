@@ -61,6 +61,11 @@ namespace TcgEngine.Client
         {
             _instance  = this;
             base_scale = transform.localScale;
+
+            //En la escena la imagen viene activa y sin sprite (un circulo blanco). Update no la apaga hasta que
+            //la partida esta lista, asi que se veia ese circulo un instante antes de salir el sorteo de la moneda
+            if (board_image != null)
+                board_image.enabled = false;
         }
 
         void Update()
