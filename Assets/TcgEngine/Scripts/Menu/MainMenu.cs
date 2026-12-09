@@ -69,15 +69,20 @@ namespace TcgEngine.UI
             ShopStyle.Place(box, Vector2.zero, new Vector2(640f, 420f));
             style.SkinFrame(box);
 
+            //La caja de la escena tiene un grupo de layout que recoloca a sus hijos: fuera, se coloca todo a mano
+            LayoutGroup layout = box.GetComponent<LayoutGroup>();
+            if (layout != null)
+                layout.enabled = false;
+
             Text title = ShopStyle.CreateText("Title", box, new Vector2(0f, 176f), new Vector2(560f, 60f), style.title_font, 34, ShopStyle.Gold, FontStyle.Bold);
             title.text = "PARTIDA ABANDONADA";
 
             //El texto antiguo (TMP) se sustituye por uno con la tipografía del kit
             if (pending_abandon_text != null)
                 pending_abandon_text.gameObject.SetActive(false);
-            pending_abandon_label = ShopStyle.CreateText("Message", panel, new Vector2(0f, 10f), new Vector2(540f, 140f), style.text_font, 30, ShopStyle.Cream);
+            pending_abandon_label = ShopStyle.CreateText("Message", box, new Vector2(0f, 10f), new Vector2(540f, 140f), style.text_font, 30, ShopStyle.Cream);
 
-            Transform ok = panel.Find("BtnOk");
+            Transform ok = box.Find("BtnOk");
             style.SkinButton(ok, new Vector2(280f, 84f), "ENTENDIDO", 26);
             ShopStyle.Place(ok, new Vector2(0f, -125f), new Vector2(280f, 84f));
         }
