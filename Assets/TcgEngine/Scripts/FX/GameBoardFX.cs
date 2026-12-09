@@ -62,6 +62,9 @@ namespace TcgEngine.FX
             if (iability != null)
             {
                 FXTool.DoFX(iability.board_fx, Vector3.zero);
+
+                if (iability.shake_duration > 0f && GameCamera.Get() != null)
+                    GameCamera.Get().Shake(iability.shake_intensity, iability.shake_duration);
             }
         }
 

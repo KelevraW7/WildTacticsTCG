@@ -44,6 +44,9 @@ namespace TcgEngine
         public AudioClip cast_audio;
         public AudioClip target_audio;
         public bool charge_target;
+        [Tooltip("Temblor de la camara al lanzar la habilidad (0 = sin temblor). Referencia: 8 = terremoto.")]
+        public float shake_intensity;
+        public float shake_duration;
 
         [Header("Text")]
         public string title;

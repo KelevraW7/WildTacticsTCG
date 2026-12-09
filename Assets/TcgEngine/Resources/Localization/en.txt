@@ -62,6 +62,7 @@ Ritual de sacrificio => Sacrificial Ritual
 Golpe del destino => Stroke of Fate
 Hachas de poder => Axes of Power
 Armadura de espinas => Thorn Armor
+Terremoto desgarrador => Rending Earthquake
 
 Cambia el tipo de una criatura, aliada o rival, a Fuego, Agua o Planta de forma permanente. No afecta a criaturas doradas. => Permanently changes the type of a creature, yours or your rival's, to Fire, Water or Plant. Does not affect golden creatures.
 Equipa a una criatura aliada, su próximo ataque inflige el doble de daño. => Equip one of your creatures: its next attack deals double damage.
@@ -77,6 +78,7 @@ Destruye una criatura aleatoria del rival. => Destroys a random enemy creature.
 Tira un dado y suma el resultado al daño de tu próximo ataque. => Roll a die and add the result to the damage of your next attack.
 Equipa a una criatura aliada con +2 de daño permanente. => Equip one of your creatures with a permanent +2 damage.
 Equipa a una criatura aliada: cada vez que reciba un ataque, el atacante pierde 2 de vida. => Equip one of your creatures: every time it is attacked, the attacker loses 2 health.
+Inflige 2 puntos de daño a todas las criaturas del campo de batalla, tanto tuyas como del rival. => Deals 2 damage to all creatures on the battlefield, both yours and your rival's.
 
 # Equipamientos
 Al recibir un ataque, resta 2 de vida al atacante. => When attacked, the attacker loses 2 health.

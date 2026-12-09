@@ -22,7 +22,7 @@ namespace TcgEngine.AI
     ///   · Facil   -> PlanRandom: carta al azar y objetivo al azar entre los validos, sin pensar.
     ///   · Medio / Dificil -> PlanLogical: evalua cada carta segun el estado de la partida y elige objetivo/elemento con logica.
     ///     Medio juega la primera carta util; Dificil juega la de mayor puntuacion.
-    /// Cartas cubiertas: ev_1, ev_5, ev_6, ev_7, ev_8, ev_9, ev_10, ev_11, ev_12, ev_13, ev_17, ev_19, ev_3, ev_16.
+    /// Cartas cubiertas: ev_1, ev_5, ev_6, ev_7, ev_8, ev_9, ev_10, ev_11, ev_12, ev_13, ev_17, ev_19, ev_3, ev_16, ev_34.
     /// </summary>
     public static class AIEventLogic
     {
@@ -112,6 +112,7 @@ namespace TcgEngine.AI
                 case "ev_17": return EvalEquip(g, me, opp, card, false);
                 case "ev_19": return EvalEquip(g, me, opp, card, true);
                 case "ev_1": return EvalTransmute(g, me, opp, card);
+                case "ev_34": return EvalQuake(g, me, opp, card);
             }
             return null; //Carta sin logica definida: la IA no la juega
         }
@@ -194,6 +195,34 @@ namespace TcgEngine.AI
             if (opp.cards_event_hand.Count > 0)
                 return MakePlan(g, card, Slot.None, 3f + opp.cards_event_hand.Count);
             return null;
+        }
+
+        //ev_34 Terremoto desgarrador: 2 de dano a TODAS las criaturas (tambien las mias). El caparazon
+        //y la invencibilidad absorben el golpe; solo se juega si el balance de dano y bajas es claramente favorable
+        private static AIEventPlan EvalQuake(Game g, Player me, Player opp, Card card)
+        {
+            float foe_score = QuakeScore(opp.cards_board);
+            float my_score = QuakeScore(me.cards_board);
+
+            float net = foe_score - my_score;
+            if (net >= 2f)
+                return MakePlan(g, card, Slot.None, net);
+            return null;
+        }
+
+        //Valor del golpe del terremoto sobre un tablero: 1 por punto de dano real, +2 por baja
+        private static float QuakeScore(List<Card> board)
+        {
+            float score = 0f;
+            foreach (Card c in board)
+            {
+                if (c.HasStatus(StatusType.Shell) || c.HasStatus(StatusType.Invincibility))
+                    continue;
+                score += Mathf.Min(2, c.GetHP());
+                if (c.GetHP() <= 2)
+                    score += 2f;
+            }
+            return score;
         }
 
         //ev_12 Tormenta arcana: destruye TODAS las criaturas con 3 o menos HP (tambien las mias)
