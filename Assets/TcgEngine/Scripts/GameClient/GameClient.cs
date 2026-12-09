@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Linq;
 using TcgEngine.Server;
 using TcgEngine.Gameplay;
+using TcgEngine.UI;
 
 
 namespace TcgEngine.Client
@@ -438,6 +439,20 @@ namespace TcgEngine.Client
 
             if (onConnectGame != null)
                 onConnectGame.Invoke();
+
+            //Contra la IA, antes de empezar se sortea con una moneda quien abre la partida
+            bool coin_toss = game_settings.game_type == GameType.Solo && !observe_mode && game_data.state == GameState.Connecting;
+            if (coin_toss)
+            {
+                int my_id = player_id;
+                bool shown = CoinTossUI.Show(player_starts =>
+                {
+                    game_settings.first_player = player_starts ? my_id : 1 - my_id;
+                    SendGameSettings();
+                });
+                if (shown)
+                    return;
+            }
 
             SendGameSettings();
         }

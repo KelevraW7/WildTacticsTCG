@@ -39,6 +39,7 @@ namespace TcgEngine
         public GameType game_type = GameType.Solo;      //Multiplayer? Solo? Observer?
         public GameMode game_mode = GameMode.Casual;    //Ranked or not? Other special game mode?
         public string level;                            //Adventure level ID
+        public int first_player = -1;                   //Quien empieza (id de jugador). -1 = lo decide el servidor. Solo se respeta en Solo
 
         public virtual bool IsHost()
         {
@@ -106,6 +107,7 @@ namespace TcgEngine
             serializer.SerializeValue(ref game_mode);
             serializer.SerializeValue(ref nb_players);
             serializer.SerializeValue(ref level);
+            serializer.SerializeValue(ref first_player);
         }
 
         public static string GetRankModeString(GameMode rank_mode)

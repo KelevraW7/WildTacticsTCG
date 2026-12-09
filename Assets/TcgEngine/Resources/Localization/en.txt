@@ -320,3 +320,15 @@ Primera victoria: ×2 => First win: ×2
 Primera del día  ×{0} => First of the day  ×{0}
 Criaturas vivas ({0}):  +{1} XP => Creatures alive ({0}):  +{1} XP
 Criaturas vivas ({0}): +{1} => Creatures alive ({0}): +{1}
+# Sorteo inicial (moneda)
+SORTEO INICIAL => Coin toss
+Elige una cara de la moneda => Pick a side of the coin
+BLANCA => White
+NEGRA => Black
+Has elegido cara blanca => You picked the white side
+Has elegido cara negra => You picked the black side
+La moneda ha hablado => The coin has spoken
+CARA BLANCA => White side
+CARA NEGRA => Black side
+¡Has acertado! Empiezas tú => You guessed right! You go first
+Has fallado. Empieza el rival => You guessed wrong. Your rival goes first

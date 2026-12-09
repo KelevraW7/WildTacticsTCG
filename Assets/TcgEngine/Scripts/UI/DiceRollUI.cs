@@ -64,7 +64,7 @@ namespace TcgEngine.UI
         }
 
         //Busca el panel TIPOS de la escena (aunque este oculto) para copiar su estilo
-        private static Transform FindTypesBox(out Transform canvas)
+        internal static Transform FindTypesBox(out Transform canvas)
         {
             foreach (UIPanel panel in Resources.FindObjectsOfTypeAll<UIPanel>())
             {
@@ -308,7 +308,7 @@ namespace TcgEngine.UI
                 AudioTool.Get().PlaySFX("dice", end ? fx.end_audio : fx.start_audio);
         }
 
-        private static void Stretch(RectTransform rect)
+        internal static void Stretch(RectTransform rect)
         {
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
@@ -316,7 +316,7 @@ namespace TcgEngine.UI
             rect.offsetMax = Vector2.zero;
         }
 
-        private static Image BuildImage(Transform parent, string name, Sprite sprite, Vector2 size, float y)
+        internal static Image BuildImage(Transform parent, string name, Sprite sprite, Vector2 size, float y)
         {
             GameObject obj = new GameObject(name, typeof(RectTransform), typeof(Image));
             obj.transform.SetParent(parent, false);
@@ -331,7 +331,7 @@ namespace TcgEngine.UI
         }
 
         //Texto nuevo con la tipografia de otro texto del panel
-        private static TMP_Text BuildText(Transform parent, string name, TMP_Text style, float size, Color color, float y, float height)
+        internal static TMP_Text BuildText(Transform parent, string name, TMP_Text style, float size, Color color, float y, float height)
         {
             GameObject obj = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
             obj.transform.SetParent(parent, false);

@@ -101,7 +101,10 @@ namespace TcgEngine.Gameplay
                 return;
 
             game_data.state = GameState.Play;
-            game_data.first_player = 0;   // Temporal: el jugador humano (índice 0) siempre empieza. TODO: reactivar Random cuando el panel de moneda esté completo
+            //Solo contra la IA decide el sorteo de la moneda (lo elige el cliente); en el resto de modos empieza el jugador 0
+            GameSettings settings = game_data.settings;
+            bool coin_toss = settings != null && settings.game_type == GameType.Solo && settings.first_player >= 0 && settings.first_player < settings.nb_players;
+            game_data.first_player = coin_toss ? settings.first_player : 0;
             game_data.current_player = game_data.first_player;
             game_data.turn_count = 1;
 
