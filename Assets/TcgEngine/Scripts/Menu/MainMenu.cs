@@ -34,6 +34,7 @@ namespace TcgEngine.UI
         [Tooltip("Texto informativo dentro del panel de abandono pendiente.")]
         public TMP_Text pending_abandon_text;
 
+        private Text pending_abandon_label;
         private bool starting = false;
         private Image collection_dot;
         private static bool open_shop_on_load = false;
@@ -49,8 +50,41 @@ namespace TcgEngine.UI
             GameClient.game_settings = GameSettings.Default;
         }
 
+        //Aviso de abandono con el aspecto del kit WildTactics (antes salía el cuadro azul por defecto)
+        private void ApplyAbandonStyle()
+        {
+            ShopStyle style = ShopStyle.Get();
+            if (pending_abandon_panel == null || style == null)
+                return;
+
+            Transform panel = pending_abandon_panel.transform;
+            Image dim = panel.GetComponent<Image>();
+            if (dim != null)
+            {
+                dim.sprite = null;
+                dim.color = ShopStyle.Dim;
+            }
+
+            Transform box = panel.Find("Box");
+            ShopStyle.Place(box, Vector2.zero, new Vector2(640f, 420f));
+            style.SkinFrame(box);
+
+            Text title = ShopStyle.CreateText("Title", box, new Vector2(0f, 176f), new Vector2(560f, 60f), style.title_font, 34, ShopStyle.Gold, FontStyle.Bold);
+            title.text = "PARTIDA ABANDONADA";
+
+            //El texto antiguo (TMP) se sustituye por uno con la tipografía del kit
+            if (pending_abandon_text != null)
+                pending_abandon_text.gameObject.SetActive(false);
+            pending_abandon_label = ShopStyle.CreateText("Message", panel, new Vector2(0f, 10f), new Vector2(540f, 140f), style.text_font, 30, ShopStyle.Cream);
+
+            Transform ok = panel.Find("BtnOk");
+            style.SkinButton(ok, new Vector2(280f, 84f), "ENTENDIDO", 26);
+            ShopStyle.Place(ok, new Vector2(0f, -125f), new Vector2(280f, 84f));
+        }
+
         private void Start()
         {
+            ApplyAbandonStyle();
             BlackPanel.Get().Show(true);
             AudioTool.Get().PlayMusic("music", music);
             AudioTool.Get().PlaySFX("ambience", ambience, 0.5f, true, true);
@@ -206,9 +240,11 @@ namespace TcgEngine.UI
             // Mostrar aviso
             if (pending_abandon_panel != null)
             {
-                if (pending_abandon_text != null)
-                    pending_abandon_text.text =
-                        "Cerraste una partida Competitiva.\nSe han descontado −50 WC.";
+                string message = "Cerraste una partida Competitiva.\nSe han descontado −50 WC.";
+                if (pending_abandon_label != null)
+                    pending_abandon_label.text = message;
+                else if (pending_abandon_text != null)
+                    pending_abandon_text.text = message;
                 pending_abandon_panel.Show();
             }
         }

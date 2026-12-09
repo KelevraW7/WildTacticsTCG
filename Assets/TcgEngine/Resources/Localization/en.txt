@@ -338,3 +338,6 @@ EMPIEZAS TÚ => YOU GO FIRST
 EMPIEZA TU RIVAL => YOUR RIVAL GOES FIRST
 Desvela tus criaturas y lanza el primer ataque => Reveal your creatures and launch the first attack
 Se desvelan tus criaturas antes de su ataque => Your creatures are revealed before their attack
+
+# Aviso de abandono
+PARTIDA ABANDONADA => FORFEITED MATCH
