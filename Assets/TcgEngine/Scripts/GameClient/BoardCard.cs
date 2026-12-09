@@ -67,6 +67,8 @@ namespace TcgEngine.Client
 
         private BoardCardFX card_fx;
         private bool hasPlayedSpawnFX = false;
+        private bool seen_first_state = false;
+        private bool spawned_hidden = false; //Nacio boca abajo: si el servidor la desvela, hay que lanzar el efecto de aparicion
 
         private Canvas canvas;
 
@@ -288,12 +290,26 @@ namespace TcgEngine.Client
                 // (e.g. NextStep() reveals face-down cards before ending a turn).
                 // BoardCard.SetCard() only runs on spawn/manual reveal, so we must
                 // mirror the icon visibility here whenever the flag changes.
+                if (!seen_first_state)
+                {
+                    seen_first_state = true;
+                    spawned_hidden = !card.revealed;
+                }
+
                 if (card.revealed != prev_revealed)
                 {
                     prev_revealed = card.revealed;
                     if (AttackIcon != null) AttackIcon.SetActive(card.revealed);
                     if (HpIcon != null) HpIcon.SetActive(card.revealed);
                     RefreshTraitIcons(card);
+
+                    // Desvelada por el servidor (p. ej. al empezar el rival): mismo efecto que al desvelarla a mano
+                    if (card.revealed && spawned_hidden && !hasPlayedSpawnFX && card_fx != null)
+                    {
+                        SetCard(card);
+                        card_fx.OnSpawn();
+                        hasPlayedSpawnFX = true;
+                    }
                 }
             }
 

@@ -69,6 +69,10 @@ namespace TcgEngine.Gameplay
         private int stale_turn_count = 0;
         private const int STALE_TURN_LIMIT = 14; // 7 turnos por jugador
 
+        // Si el rival empieza: espera antes de desvelar las cartas del jugador y pausa antes del primer turno
+        private const float OPENING_REVEAL_WAIT = 1.5f;
+        private const float OPENING_REVEAL_PAUSE = 1.8f;
+
         public GameLogic(bool is_ai)
         {
             //is_instant ignores all gameplay delays and process everything immediately, needed for AI prediction
@@ -115,7 +119,26 @@ namespace TcgEngine.Gameplay
             RefreshData();
             onGameStart?.Invoke();
 
-            StartTurn();
+            if (coin_toss && game_data.first_player != 0)
+            {
+                //Empieza el rival (sorteo): primero se desvelan las cartas del jugador (que salen boca abajo) y
+                //solo despues arranca el turno, asi el rival no ataca a ciegas una carta que aun no se ha visto
+                resolve_queue.SetDelay(OPENING_REVEAL_WAIT);
+                resolve_queue.AddCallback(() =>
+                {
+                    foreach (Card card in game_data.players[0].cards_board)
+                        card.revealed = true;
+                    RefreshData();
+
+                    resolve_queue.SetDelay(OPENING_REVEAL_PAUSE);
+                    resolve_queue.AddCallback(StartTurn);
+                });
+                resolve_queue.ResolveAll();
+            }
+            else
+            {
+                StartTurn();
+            }
         }
 
         private void WildAssignDecks()
