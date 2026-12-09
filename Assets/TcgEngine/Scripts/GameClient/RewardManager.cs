@@ -317,6 +317,7 @@ namespace TcgEngine.Client
             }
 
             reward_gained = true;
+            TcgEngine.UI.XpBarUI.Remember(udata); //El menu arranca ya con el nivel y la barra nuevos
             bool saved = await Authenticator.Get().SaveUserData();
             Debug.Log($"[RewardManager] GainSoloRewardsTest fin — xp_after={udata.xp} guardado={saved}");
         }

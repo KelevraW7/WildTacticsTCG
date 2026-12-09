@@ -27,14 +27,31 @@ namespace TcgEngine.UI
         public float refresh_interval = 5f;
 
         private float _timer = 0f;
+        private int _last_xp = -1;
+        private bool _has_data = false;
+
+        // Ultimo nivel mostrado: se conserva entre escenas para no enseñar un guion al volver al menu
+        private static string s_level = "";
+
+        public static void Remember(UserData udata)
+        {
+            if (udata != null)
+                s_level = udata.GetLevel().ToString();
+        }
 
         private void Start()
         {
+            if (level_text != null)
+                level_text.text = s_level;
             Refresh();
         }
 
         private void Update()
         {
+            UserData current = Authenticator.Get()?.UserData;
+            if (current != null && (!_has_data || current.xp != _last_xp))
+                Refresh();
+
             _timer += Time.deltaTime;
             if (_timer >= refresh_interval)
             {
@@ -50,12 +67,12 @@ namespace TcgEngine.UI
 
             UserData udata = Authenticator.Get()?.UserData;
             if (udata == null)
-            {
-                level_text.text = "—";
-                return;
-            }
+                return; //Se queda con el ultimo nivel conocido hasta que lleguen los datos
 
-            level_text.text = udata.GetLevel().ToString();
+            _has_data = true;
+            _last_xp = udata.xp;
+            Remember(udata);
+            level_text.text = s_level;
         }
     }
 }

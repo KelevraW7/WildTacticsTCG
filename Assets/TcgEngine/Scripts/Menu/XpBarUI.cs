@@ -47,21 +47,58 @@ namespace TcgEngine.UI
         private float _target_fill = 0f;
         private float _current_fill = 0f;
         private float _timer = 0f;
+        private float _age = 0f;
+        private int _last_xp = -1;
+        private bool _has_data = false;
+
+        // Ultimo valor mostrado: sobrevive al cambio de escena (p. ej. al volver al menu tras una partida)
+        // para que la barra y el nivel salgan ya en su sitio mientras llegan los datos del usuario
+        private static bool s_has_cache = false;
+        private static float s_progress = 0f;
+        private static string s_label = "";
+
+        // Durante estos segundos tras abrir el menu, un cambio de XP se aplica de golpe en vez de animarse
+        private const float snap_window = 3f;
 
         // ── Unity lifecycle ───────────────────────────────────────────────────
 
         private void Start()
         {
             BuildTicks();
-            Refresh();
 
-            if (fill_image != null)
-                fill_image.fillAmount = _target_fill;
-            _current_fill = _target_fill;
+            if (s_has_cache)
+            {
+                _target_fill = _current_fill = s_progress;
+                if (fill_image != null)
+                    fill_image.fillAmount = s_progress;
+                if (xp_label != null)
+                    xp_label.text = s_label;
+            }
+
+            Refresh();
+        }
+
+        // Guarda el nivel y el XP actuales para el siguiente menu. Se llama tambien al terminar una partida.
+        public static void Remember(UserData udata)
+        {
+            if (udata == null) return;
+            int lvl = udata.GetLevel();
+            int pct = Mathf.RoundToInt(udata.GetXpProgress() * 100f);
+            s_progress = udata.GetXpProgress();
+            s_label = $"Nv.{lvl}   {udata.GetXpInCurrentLevel()} / {udata.GetXpNeededForNextLevel()} XP ({pct}%)";
+            s_has_cache = true;
+            LevelBadgeUI.Remember(udata);
         }
 
         private void Update()
         {
+            _age += Time.deltaTime;
+
+            // Los datos pueden llegar unos frames despues de abrir el menu: se aplican en cuanto aparecen
+            UserData current = Authenticator.Get()?.UserData;
+            if (current != null && (!_has_data || current.xp != _last_xp))
+                Refresh();
+
             _timer += Time.deltaTime;
             if (_timer >= refresh_interval)
             {
@@ -87,15 +124,21 @@ namespace TcgEngine.UI
             UserData udata = Authenticator.Get()?.UserData;
             if (udata == null) return;
 
+            bool snap = !_has_data || _age < snap_window;
+            _has_data = true;
+            _last_xp = udata.xp;
+
             _target_fill = udata.GetXpProgress();
+            Remember(udata);
 
             if (xp_label != null)
+                xp_label.text = s_label;
+
+            if (snap)
             {
-                int lvl     = udata.GetLevel();
-                int current = udata.GetXpInCurrentLevel();
-                int needed  = udata.GetXpNeededForNextLevel();
-                int pct     = Mathf.RoundToInt(udata.GetXpProgress() * 100f);
-                xp_label.text = $"Nv.{lvl}   {current} / {needed} XP ({pct}%)";
+                _current_fill = _target_fill;
+                if (fill_image != null)
+                    fill_image.fillAmount = _target_fill;
             }
         }
 
