@@ -75,6 +75,11 @@ namespace TcgEngine.UI
             if (shadow_sprite == null)
                 shadow_sprite = DrawShadow();
 
+            //Va en el canvas superior (TopCanvas): la pantalla de carga de la partida vive ahi y, si el pop-up
+            //estuviera en el canvas de paneles, quedaria tapado por ella y sin poder hacer clic
+            if (GameUI.Get() != null && GameUI.Get().top_canvas != null)
+                canvas = GameUI.Get().top_canvas.transform;
+
             GameObject obj = new GameObject("CoinTossPopup", typeof(RectTransform), typeof(CanvasGroup));
             obj.transform.SetParent(canvas, false);
             obj.transform.SetAsLastSibling();
