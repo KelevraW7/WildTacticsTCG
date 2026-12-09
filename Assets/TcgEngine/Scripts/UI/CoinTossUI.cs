@@ -12,30 +12,43 @@ namespace TcgEngine.UI
     /// Pop-up del sorteo inicial (solo contra la IA). Mismo marco que el de la tirada de dado, sin boton de cerrar.
     /// El jugador elige una cara (blanca o negra), se lanza la moneda y, si acierta, empieza el.
     /// Las caras se leen de Resources/Coin/coin_white.png y coin_black.png; si faltan se dibujan por codigo.
+    ///
+    /// La moneda se dibuja como un disco con grosor: una cara delante, otra detras y una pila de capas oscuras
+    /// en medio que forman el canto. Al girar sobre el eje horizontal cada capa se aplasta con el coseno del
+    /// angulo y se desplaza con el seno, asi se ve el canto asomar igual que en una moneda real.
     /// </summary>
 
     public class CoinTossUI : MonoBehaviour
     {
         private const float fade_in_time = 0.2f;
         private const float flip_time = 1.9f;
-        private const float hold_time = 2.4f;
+        private const float bounce_time = 0.65f;
+        private const float hold_time = 2.2f;
         private const float fade_out_time = 0.3f;
 
         private const float box_width = 650f;
         private const float box_height = 640f;
         private const float coin_y = 12f;
-        private const float flip_height = 150f;
+        private const float coin_size = 230f;
+        private const float coin_thickness = 24f;   //Grosor visible del canto, en pixeles
+        private const int edge_layers = 12;
+        private const float flip_height = 100f;
+        private const float shadow_y = -112f;
 
         private const int WHITE = 0;
         private const int BLACK = 1;
 
         private static CoinTossUI current;
         private static Sprite[] coins;
+        private static Sprite shadow_sprite;
 
         private CanvasGroup group;
-        private RectTransform coin;
-        private Image coin_image;
         private Image glow_image;
+        private Image shadow_image;
+        private RectTransform coin;             //Raiz de la moneda: posicion, inclinacion y zoom
+        private Image[] edge;                   //Capas del canto
+        private Image face_front;               //Cara que mira al jugador al empezar (blanca)
+        private Image face_back;                //Cara de atras (negra)
         private GameObject choice_root;
         private TMP_Text subtitle_text;
         private TMP_Text result_text;
@@ -59,6 +72,8 @@ namespace TcgEngine.UI
 
             if (coins == null || coins[0] == null || coins[1] == null)
                 coins = LoadCoins();
+            if (shadow_sprite == null)
+                shadow_sprite = DrawShadow();
 
             GameObject obj = new GameObject("CoinTossPopup", typeof(RectTransform), typeof(CanvasGroup));
             obj.transform.SetParent(canvas, false);
@@ -114,9 +129,10 @@ namespace TcgEngine.UI
             glow_image.enabled = glow != null;
             glow_image.color = new Color(1f, 1f, 1f, 0f);
 
-            coin_image = DiceRollUI.BuildImage(box, "Coin", coins[WHITE], new Vector2(260f, 260f), coin_y);
-            coin = coin_image.rectTransform;
-            coin_image.gameObject.SetActive(false);
+            shadow_image = DiceRollUI.BuildImage(box, "Shadow", shadow_sprite, new Vector2(coin_size * 0.95f, 40f), shadow_y);
+            shadow_image.preserveAspect = false;
+
+            BuildCoin(box);
 
             result_text = DiceRollUI.BuildText(box, "Result", title_text, 64f, new Color(1f, 0.84f, 0.45f), -208f, 90f);
             caption_text = DiceRollUI.BuildText(box, "Caption", subtitle_text, 26f, Color.white, -274f, 40f);
@@ -127,6 +143,72 @@ namespace TcgEngine.UI
             DiceRollUI.Stretch(choice_root.GetComponent<RectTransform>());
             BuildChoice(title_text, WHITE, -140f, "BLANCA");
             BuildChoice(title_text, BLACK, 140f, "NEGRA");
+
+            SetPose(0f, 0f, 0f, 1f);
+            coin.gameObject.SetActive(false);
+            shadow_image.gameObject.SetActive(false);
+        }
+
+        //Raiz + capas del canto + las dos caras (las caras van las ultimas para quedar por encima)
+        private void BuildCoin(Transform box)
+        {
+            coin = DiceRollUI.BuildImage(box, "Coin", null, new Vector2(coin_size, coin_size), coin_y).rectTransform;
+            Destroy(coin.GetComponent<Image>());
+
+            edge = new Image[edge_layers];
+            for (int i = 0; i < edge_layers; i++)
+            {
+                edge[i] = DiceRollUI.BuildImage(coin, "Edge" + i, coins[WHITE], new Vector2(coin_size, coin_size), 0f);
+                float shade = Mathf.Lerp(0.32f, 0.55f, Mathf.Abs(i / (edge_layers - 1f) - 0.5f) * -2f + 1f); //Mas claro en el centro del canto
+                edge[i].color = new Color(shade, shade * 0.95f, shade * 0.88f, 1f);
+            }
+
+            face_back = DiceRollUI.BuildImage(coin, "FaceBlack", coins[BLACK], new Vector2(coin_size, coin_size), 0f);
+            face_front = DiceRollUI.BuildImage(coin, "FaceWhite", coins[WHITE], new Vector2(coin_size, coin_size), 0f);
+        }
+
+        //Coloca la moneda: angle = giro sobre el eje horizontal (0 = cara blanca de frente, PI = cara negra)
+        private void SetPose(float angle, float lift, float roll, float zoom)
+        {
+            float cos = Mathf.Cos(angle);
+            float sin = Mathf.Sin(angle);
+            bool white_up = cos >= 0f;
+            float scale_y = Mathf.Max(0.015f, Mathf.Abs(cos));
+            float half = coin_thickness * 0.5f;
+
+            coin.anchoredPosition = new Vector2(0f, coin_y + lift);
+            coin.localRotation = Quaternion.Euler(0f, 0f, roll);
+            coin.localScale = Vector3.one * zoom;
+
+            //La cara que mira al jugador se queda arriba del todo y se oscurece un poco al ir de canto
+            Image visible = white_up ? face_front : face_back;
+            Image hidden = white_up ? face_back : face_front;
+            visible.gameObject.SetActive(true);
+            hidden.gameObject.SetActive(false);
+            visible.transform.SetAsLastSibling();
+
+            float v = 0.7f + 0.3f * scale_y;
+            visible.color = new Color(v, v, v, 1f);
+            PlaceLayer(visible.rectTransform, white_up ? half : -half, sin, scale_y);
+
+            for (int i = 0; i < edge_layers; i++)
+            {
+                float z = Mathf.Lerp(-half, half, i / (edge_layers - 1f));
+                edge[i].sprite = visible.sprite; //Mismo contorno que la cara visible
+                PlaceLayer(edge[i].rectTransform, z, sin, scale_y);
+            }
+
+            //La sombra se encoge y se aclara cuanto mas alto vuela la moneda
+            float height = Mathf.Clamp01(lift / flip_height);
+            shadow_image.rectTransform.localScale = new Vector3(Mathf.Lerp(1f, 0.55f, height), Mathf.Lerp(1f, 0.6f, height), 1f);
+            shadow_image.color = new Color(0f, 0f, 0f, Mathf.Lerp(0.55f, 0.2f, height));
+        }
+
+        //z = profundidad de la capa dentro del grosor. Al girar, la profundidad se proyecta en vertical con el seno
+        private static void PlaceLayer(RectTransform layer, float z, float sin, float scale_y)
+        {
+            layer.anchoredPosition = new Vector2(0f, -z * sin);
+            layer.localScale = new Vector3(1f, scale_y, 1f);
         }
 
         private void BuildChoice(TMP_Text style, int side, float x, string label)
@@ -175,30 +257,42 @@ namespace TcgEngine.UI
             bool wins = result == choice;
 
             subtitle_text.text = choice == WHITE ? "Has elegido cara blanca" : "Has elegido cara negra";
-            coin_image.gameObject.SetActive(true);
+            coin.gameObject.SetActive(true);
+            shadow_image.gameObject.SetActive(true);
+            SetPose(0f, 0f, 0f, 1f);
             PlaySound(false);
 
             //Media vueltas pares: cae blanca. Impares: cae negra
             int half_turns = result == WHITE ? 8 : 9;
+            float final_angle = half_turns * Mathf.PI;
+
+            //Vuelo: sube y baja en parabola mientras gira cada vez mas despacio
             float t = 0f;
             while (t < flip_time)
             {
                 t += Time.unscaledDeltaTime;
                 float k = Mathf.Clamp01(t / flip_time);
-                float spin = 1f - Mathf.Pow(1f - k, 2.2f); //Va frenando
-                float cos = Mathf.Cos(spin * half_turns * Mathf.PI);
+                float spin = 1f - Mathf.Pow(1f - k, 2.2f);
                 float arc = 4f * k * (1f - k);
-
-                coin_image.sprite = cos >= 0f ? coins[WHITE] : coins[BLACK];
-                float grow = 1f + 0.3f * arc;
-                coin.localScale = new Vector3(grow, Mathf.Max(0.04f, Mathf.Abs(cos)) * grow, 1f); //De canto cuando cos = 0
-                coin.anchoredPosition = new Vector2(0f, coin_y + flip_height * arc);
+                float roll = Mathf.Sin(k * Mathf.PI * 3f) * 7f * (1f - k);   //Se bambolea un poco en el aire
+                SetPose(spin * final_angle, flip_height * arc, roll, 1f + 0.25f * arc);
                 yield return null;
             }
 
-            coin_image.sprite = coins[result];
-            coin.localScale = Vector3.one;
-            coin.anchoredPosition = new Vector2(0f, coin_y);
+            //Cae y rebota dos veces, con un pequeno cabeceo hasta quedarse plana
+            t = 0f;
+            while (t < bounce_time)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(t / bounce_time);
+                float decay = 1f - k;
+                float lift = 34f * Mathf.Abs(Mathf.Sin(k * Mathf.PI * 2f)) * decay * decay;
+                float wobble = 0.4f * Mathf.Sin(k * Mathf.PI * 7f) * decay;
+                SetPose(final_angle + wobble, lift, 0f, 1f);
+                yield return null;
+            }
+
+            SetPose(final_angle, 0f, 0f, 1f);
             subtitle_text.text = "La moneda ha hablado";
             result_text.text = result == WHITE ? "CARA BLANCA" : "CARA NEGRA";
             caption_text.text = wins ? "¡Has acertado! Empiezas tú" : "Has fallado. Empieza el rival";
@@ -209,7 +303,7 @@ namespace TcgEngine.UI
             {
                 t += Time.unscaledDeltaTime;
                 float punch = t < 0.3f ? Mathf.Sin(t / 0.3f * Mathf.PI) : 0f;
-                coin.localScale = Vector3.one * (1f + 0.15f * punch);
+                SetPose(final_angle, 0f, 0f, 1f + 0.12f * punch);
                 result_text.rectTransform.localScale = Vector3.one * (1f + 0.3f * punch);
 
                 //Destello al caer y despues un brillo que late suave
@@ -255,14 +349,59 @@ namespace TcgEngine.UI
             for (int i = 0; i < 2; i++)
             {
                 Texture2D texture = Resources.Load<Texture2D>("Coin/" + files[i]);
-                if (texture == null)
-                    texture = DrawCoin(i == WHITE);
+                texture = texture != null ? WithMipmaps(texture) : DrawCoin(i == WHITE);
                 result[i] = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
             }
             return result;
         }
 
-        //Moneda provisional: borde dorado, anillo interior y cara blanca o negra
+        //El PNG es de 1254 px y la moneda se ve a unos 250: se reduce a una copia de 512 con mipmaps para que el
+        //borde no salga dentado aunque la textura se haya importado sin mipmaps (por ejemplo como Sprite)
+        private static Texture2D WithMipmaps(Texture2D source)
+        {
+            if (source.mipmapCount > 1)
+                return source;
+
+            const int size = 512;
+            RenderTexture temp = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            temp.filterMode = FilterMode.Bilinear;
+            Graphics.Blit(source, temp);
+
+            RenderTexture previous = RenderTexture.active;
+            RenderTexture.active = temp;
+            Texture2D copy = new Texture2D(size, size, TextureFormat.RGBA32, true);
+            copy.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+            copy.wrapMode = TextureWrapMode.Clamp;
+            copy.filterMode = FilterMode.Trilinear;
+            copy.Apply(true);
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(temp);
+            return copy;
+        }
+
+        //Mancha suave para la sombra de la moneda
+        private static Sprite DrawShadow()
+        {
+            const int size = 64;
+            Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            Color[] pixels = new Color[size * size];
+            float center = (size - 1) * 0.5f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Mathf.Sqrt((x - center) * (x - center) + (y - center) * (y - center)) / center;
+                    float a = Mathf.Clamp01(1f - d);
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, a * a);
+                }
+            }
+            texture.SetPixels(pixels);
+            texture.wrapMode = TextureWrapMode.Clamp;
+            texture.Apply(false);
+            return Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f));
+        }
+
+        //Moneda provisional (solo si faltan los PNG): borde dorado, anillo interior y cara blanca o negra
         private static Texture2D DrawCoin(bool white)
         {
             const int size = 256;
