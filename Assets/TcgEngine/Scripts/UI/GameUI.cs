@@ -71,6 +71,10 @@ namespace TcgEngine.UI
 
             if (quit_btn != null)
                 quit_btn.text = GameClient.game_settings.IsOnlinePlayer() ? "Resign" : "Quit";
+
+            //El botón de pasar turno se ajusta al texto (en inglés es más corto que en español)
+            if (pass_turn_button != null && pass_turn_button.GetComponent<FitButtonToText>() == null)
+                pass_turn_button.AddComponent<FitButtonToText>();
         }
 
         void Update()
