@@ -59,19 +59,19 @@ namespace TcgEngine.UI
 
             if (history.type == GameAction.PlayCard)
             {
-                string text = icard.title + " was played";
+                string text = "Se jugó " + icard.title;
                 SetLine(icard, variant, text);
             }
 
             if (history.type == GameAction.Move)
             {
-                string text = icard.title + " moved";
+                string text = icard.title + " se movió";
                 SetLine(icard, variant, text);
             }
 
             if (history.type == GameAction.Attack && itarget != null)
             {
-                string text = icard.title + " attacked " + itarget.title;
+                string text = icard.title + " atacó a " + itarget.title;
                 SetLine(icard, variant, text);
             }
 
@@ -79,19 +79,19 @@ namespace TcgEngine.UI
             {
                 if (iability.target == AbilityTarget.SelectTarget && itarget != null)
                 {
-                    string text = icard.title + " casted " + iability.GetTitle() + " on " + itarget.title;
+                    string text = icard.title + " lanzó " + iability.GetTitle() + " sobre " + itarget.title;
                     SetLine(icard, variant, text);
                 }
                 else
                 {
-                    string text = icard.title + " casted " + iability.GetTitle();
+                    string text = icard.title + " lanzó " + iability.GetTitle();
                     SetLine(icard, variant, text);
                 }
             }
 
             if (history.type == GameAction.SecretTriggered)
             {
-                string text = icard.title + " was triggered";
+                string text = "Se activó " + icard.title;
                 SetLine(icard, variant, text);
             }
 

@@ -341,5 +341,13 @@ EMPIEZA TU RIVAL => YOUR RIVAL GOES FIRST
 Desvela tus criaturas y lanza el primer ataque => Reveal your creatures and launch the first attack
 Se desvelan tus criaturas antes de su ataque => Your creatures are revealed before their attack
 
+# Historial de acciones (barra derecha de la partida)
+Se jugó {0} => {0} was played
+{0} se movió => {0} moved
+{0} atacó a {1} => {0} attacked {1}
+{0} lanzó {1} sobre {2} => {0} cast {1} on {2}
+{0} lanzó {1} => {0} cast {1}
+Se activó {0} => {0} was triggered
+
 # Aviso de abandono
 PARTIDA ABANDONADA => FORFEITED MATCH
