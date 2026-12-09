@@ -15,6 +15,7 @@ namespace TcgEngine.UI
         public TMP_Text label;
         public float padding = 18f;     //Margen a cada lado del texto
         public float min_width = 100f;
+        public float text_offset_y = -2f;   //Las mayúsculas quedan algo altas dentro de la línea; se baja un poco
 
         private RectTransform rect;
         private float full_width;
@@ -36,9 +37,10 @@ namespace TcgEngine.UI
                 RectTransform text_rect = label.rectTransform;
                 text_rect.anchorMin = Vector2.zero;
                 text_rect.anchorMax = Vector2.one;
-                text_rect.offsetMin = Vector2.zero;
-                text_rect.offsetMax = Vector2.zero;
+                text_rect.offsetMin = new Vector2(0f, text_offset_y);
+                text_rect.offsetMax = new Vector2(0f, text_offset_y);
                 label.horizontalAlignment = HorizontalAlignmentOptions.Center;
+                label.verticalAlignment = VerticalAlignmentOptions.Middle; //En la escena iba arriba, compensado con un desplazamiento
             }
         }
 
