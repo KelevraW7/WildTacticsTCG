@@ -170,7 +170,15 @@ namespace TcgEngine.UI
 
         private void OnGameStart()
         {
-
+            //Cartel de quien empieza (solo contra la IA, donde hay sorteo). Si empieza el rival dura lo mismo que la
+            //espera del servidor antes de su primer turno (se desvelan las cartas del jugador); si no, un poco menos
+            Game data = GameClient.Get().GetGameData();
+            if (GameClient.game_settings.game_type == GameType.Solo && data != null)
+            {
+                bool player_starts = data.first_player == GameClient.Get().GetPlayerID();
+                float duration = player_starts ? 2.6f : TcgEngine.Gameplay.GameLogic.OPENING_REVEAL_WAIT + TcgEngine.Gameplay.GameLogic.OPENING_REVEAL_PAUSE;
+                OpeningBannerUI.Show(player_starts, duration);
+            }
         }
 
         private void OnNewTurn(int player_id)

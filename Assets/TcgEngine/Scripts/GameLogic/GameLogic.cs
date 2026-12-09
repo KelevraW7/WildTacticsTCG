@@ -70,8 +70,8 @@ namespace TcgEngine.Gameplay
         private const int STALE_TURN_LIMIT = 14; // 7 turnos por jugador
 
         // Si el rival empieza: espera antes de desvelar las cartas del jugador y pausa antes del primer turno
-        private const float OPENING_REVEAL_WAIT = 1.5f;
-        private const float OPENING_REVEAL_PAUSE = 1.8f;
+        public const float OPENING_REVEAL_WAIT = 1.5f;
+        public const float OPENING_REVEAL_PAUSE = 1.8f;
 
         public GameLogic(bool is_ai)
         {
