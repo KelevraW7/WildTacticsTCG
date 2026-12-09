@@ -29,9 +29,23 @@ namespace TcgEngine
             int index = UnityEngine.Random.Range(0, candidates.Count);
             Card chosen = candidates[index];
 
+            //Los huecos del tablero solo se rellenan cuando muere una criatura. Si el mazo estaba vacio en ese
+            //momento, el hueco se quedo libre: esta carta es la que lo ocupa, en vez de esperar en el mazo
+            bool deck_was_empty = player.cards_deck.Count == 0;
+
             player.RemoveCardFromAllGroups(chosen);
             player.cards_deck.Add(chosen);
             chosen.Clear();
+
+            if (deck_was_empty)
+            {
+                List<Slot> empty_slots = player.GetEmptySlots();
+                if (empty_slots.Count > 0)
+                {
+                    Slot free_slot = empty_slots[0];
+                    logic.ResolveQueue.AddCallback(() => logic.DrawCardToBoard(player, free_slot));
+                }
+            }
         }
     }
 }
